@@ -27,6 +27,10 @@ public class EnemyMovement : MonoBehaviour, IMovement
     [SerializeField] private float stuckTimeWindow = 0.4f;
     [SerializeField] private float escapeDuration = 0.5f;
 
+    [Header("Bounce")]
+    [Tooltip("Solo para enemigos que rebotan (caracol): choca contra los colliders físicos de obstacleLayers aunque no estén en el NavMesh.")]
+    [SerializeField] private bool bounceOffPhysicsObstacles = false;
+
     private static readonly float[] AvoidanceProbeAngles =
         {
             0f, 20f, -20f, 40f, -40f, 60f, -60f, 80f, -80f,
@@ -431,6 +435,21 @@ public class EnemyMovement : MonoBehaviour, IMovement
         if (!handled)
             blocked = PhysicsClamp(from, desired, out next, out normal);
 
+        else if (bounceOffPhysicsObstacles && reportWallHits
+                 && PhysicsClamp(from, next, out Vector2 physNext, out Vector2 physNormal))
+        {
+            Vector2 moveDir = (next - from).sqrMagnitude > 0.000001f
+                ? (next - from).normalized
+                : steered.normalized;
+
+            // Solo cuenta si la piedra está de frente. Si la roza de costado, sigue de largo.
+            if (Vector2.Dot(physNormal, -moveDir) > 0.5f)
+            {
+                next = physNext;
+                normal = Cardinal(physNormal); // el caracol vive en 4 direcciones: normal limpia
+                blocked = true;
+            }
+        }
         if (steerAroundRocks && !reportWallHits)
             next = KeepBodyOffObstacles(from, next, speedOverride);
 

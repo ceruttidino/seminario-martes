@@ -327,6 +327,7 @@ MonoBehaviour:
   stuckDistanceThreshold: 0.15
   stuckTimeWindow: 0.4
   escapeDuration: 0.5
+  bounceOffPhysicsObstacles: 1
 --- !u!114 &3955632396312354887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,6 +362,7 @@ MonoBehaviour:
     dangerFraction: 0.85
     hitWidthFraction: 0.8
     playerFeetOffset: {x: 0, y: 0}
+    usePlayerCollider: 1
     slowPercent: 0
     slowLinger: 0.2
 --- !u!114 &6028116143686986758
