@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,12 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject controlsPanel;
 
     private bool isPaused = false;
+
+    private void Awake()
+    {
+        Cursor.visible = isPaused;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
 
     public void OnPause(InputAction.CallbackContext context)
     {
@@ -40,27 +47,24 @@ public class PauseMenu : MonoBehaviour
     public void Pause()
     {
         if (GameOverManager.IsOpen || VictoryManager.IsOpen) return;
-
         PauseMainMenu();
         pausePanel.SetActive(true);
         pausePanel.transform.SetAsLastSibling();
         GamePause.SetPaused(true, "pause_menu");
         isPaused = true;
         Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        Cursor.visible = isPaused;
     }
 
     public void Resume()
     {
         if (GameOverManager.IsOpen || VictoryManager.IsOpen) return;
-
         pausePanel.SetActive(false);
         PauseMainMenu();
         GamePause.SetPaused(false);
         isPaused = false;
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = isPaused;
     }
 
     public void QuitToMenu()
@@ -89,4 +93,6 @@ public class PauseMenu : MonoBehaviour
         settingsPanel.SetActive(false);
         controlsPanel.SetActive(false);
     }
+
+
 }
