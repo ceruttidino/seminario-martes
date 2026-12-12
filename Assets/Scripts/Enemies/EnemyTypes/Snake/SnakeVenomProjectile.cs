@@ -37,6 +37,10 @@ public sealed class SnakeVenomProjectile : MonoBehaviour
     private ContactFilter2D solidFilter;
     private readonly Collider2D[] solidBuffer = new Collider2D[16];
 
+    private TrailRenderer trailRenderer;
+    private float trailDuration = 0.3f;
+    private float trailWidth = 0.2f;
+
     public static SnakeVenomProjectile Spawn(Vector2 position, Vector2 direction, Sprite[] frames, float fps,
         float speed, float lifetime, float damage, PoisonousSnake owner, Transform parent)
     {
@@ -82,6 +86,16 @@ public sealed class SnakeVenomProjectile : MonoBehaviour
         // Si el dueño muere, la pantalla de "causa de muerte" igual sabe quien disparo.
         if (snake != null)
             DamageOwner.Assign(gameObject, snake.gameObject);
+
+
+        //QUIEN CREO ESTO? NO ENTIENDO NADA AAAAAAAAAAAAAAAAAAAAAAA   -atentamente Gian
+        trailRenderer = gameObject.AddComponent<TrailRenderer>();
+        trailRenderer.time = trailDuration;
+        trailRenderer.startWidth = trailWidth;
+        trailRenderer.endWidth = 0;
+        trailRenderer.startColor = Color.darkMagenta;
+        trailRenderer.material = new Material(Shader.Find("Sprites/Default")); ;
+
     }
 
     private void Update()
