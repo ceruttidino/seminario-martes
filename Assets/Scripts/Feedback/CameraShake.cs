@@ -1,10 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
+[DefaultExecutionOrder(2000)]
 public class CameraShake : MonoBehaviour
 {
-    [SerializeField] private float defaultDuration = 0.14f;
-    [SerializeField] private float defaultMagnitude = 0.11f;
+    [SerializeField] private float defaultDuration = 0.2f;
+    [SerializeField] private float defaultMagnitude = 0.34f;
 
     private Vector3 restLocalPosition;
     private Coroutine shakeRoutine;

@@ -63,6 +63,9 @@ public class RoomInstance : MonoBehaviour
     private Dictionary<DoorDirection, Transform> spawnPointLookup = new Dictionary<DoorDirection, Transform>();
     private Dictionary<DoorDirection, RoomDoor> doorLookup = new Dictionary<DoorDirection, RoomDoor>();
 
+    public bool IsBossRoom =>
+        currentNode != null && currentNode.information != null && currentNode.information.type == RoomType.Boss;
+
     public Transform DefaultSpawnPoint => defaultSpawnPoint;
     public bool IsInCombat => combatActive || awaitingEnemySpawn || HasLivingEnemies();
 

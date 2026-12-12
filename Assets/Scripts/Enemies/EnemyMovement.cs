@@ -127,7 +127,8 @@ public class EnemyMovement : MonoBehaviour, IMovement
         directionalSheets = GetComponent<RegeneratingRat>() != null;
         steerAroundRocks = directionalSheets
                            || GetComponent<VanishingOwl>() != null
-                           || GetComponent<HungryAnt>() != null; // CAMBIADO: + HungryAnt
+                           || GetComponent<HungryAnt>() != null
+                           || GetComponent<SlimeTrailSpawner>() != null;
         if (steerAroundRocks)
         {
             bodyRadius = MeasureBodyRadius();
@@ -397,7 +398,16 @@ public class EnemyMovement : MonoBehaviour, IMovement
             Vector2 freed = ExtrudeFromRocks(from);
             if ((freed - from).sqrMagnitude > 0.0001f)
             {
+                Vector2 push = separation;
                 separation = Vector2.zero;
+                if (push.sqrMagnitude > 0.0001f)
+                {
+                    Vector2 aside = Vector2.ClampMagnitude(push, 0.2f);
+                    Vector2 pushed = freed + aside;
+                    if (!TryGetOverlappedRock(pushed, bodyRadius * 0.55f, out _))
+                        freed = pushed;
+                }
+
                 rb.MovePosition(freed);
                 Velocity = Vector2.zero;
                 wasBlocked = true;
@@ -405,10 +415,10 @@ public class EnemyMovement : MonoBehaviour, IMovement
             }
         }
 
-        Vector2 extra = separation * 0.35f;
+        Vector2 extra = separation * 0.85f;
         separation = Vector2.zero;
-        if (extra.magnitude > 0.12f)
-            extra = extra.normalized * 0.12f;
+        if (extra.magnitude > 0.22f)
+            extra = extra.normalized * 0.22f;
 
         if (steered.sqrMagnitude < 0.0001f || speedOverride <= 0f)
         {

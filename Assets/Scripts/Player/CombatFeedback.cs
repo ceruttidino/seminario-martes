@@ -83,6 +83,8 @@ public class CombatFeedback : MonoBehaviour
     public void AddTrauma(float amount)
     {
         trauma = Mathf.Clamp01(trauma + amount);
+        float magnitude = Mathf.Lerp(0.22f, 0.48f, Mathf.Clamp01(amount));
+        CameraShake.Play(0.2f, magnitude);
     }
 
     /// <summary>Empujoncito de cámara en la dirección del golpe. Es lo que hace que el golpe "pese".</summary>

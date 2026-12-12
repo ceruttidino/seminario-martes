@@ -173,4 +173,52 @@ public class LootPickup : MonoBehaviour
 
         TabMenuUI.Instance.ShowPickup(icon, label, amount);
     }
+
+    public bool TryInspect(out Sprite icon, out string title, out string body)
+    {
+        icon = null;
+        title = null;
+        body = null;
+        if (collected || lootItem == null)
+            return false;
+
+        if (lootItem.lootType == LootType.Upgrade && lootItem.upgradeSO != null)
+        {
+            UpgradeSO real = lootItem.upgradeSO.Canonical;
+            icon = real.icon != null ? real.icon : lootItem.icon;
+            title = TabMenuUI.EnglishItemName(real.upgradeName);
+            body = string.IsNullOrWhiteSpace(real.description) ? "Mejora." : real.description.Trim().Trim('\'');
+            return true;
+        }
+
+        icon = lootItem.icon;
+        if (icon == null)
+        {
+            SpriteRenderer renderer = GetComponentInChildren<SpriteRenderer>();
+            if (renderer != null)
+                icon = renderer.sprite;
+        }
+
+        switch (lootItem.lootType)
+        {
+            case LootType.Scrap:
+                title = "Scrap";
+                body = "Chatarra. Se gasta en la tienda.";
+                break;
+            case LootType.Key:
+                title = "Lockpick";
+                body = "Ganzúa. Abre la puerta de la tienda.";
+                break;
+            case LootType.Health:
+                title = "Heart";
+                body = "Corazón. Recupera vida si te falta.";
+                break;
+            default:
+                title = TabMenuUI.EnglishItemName(lootItem.itemName);
+                body = "Objeto.";
+                break;
+        }
+
+        return true;
+    }
 }

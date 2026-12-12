@@ -551,8 +551,12 @@ public class HungryAnt : MonoBehaviour
             playerFilterReady = true;
         }
 
-        // El jugador recibe daño si su cuerpo toca el circulo del ataque (el cuello barre todo ese radio).
-        int count = Physics2D.OverlapCircle(BodyCenter(), aoeRadius, playerFilter, hitBuffer);
+        // El jugador recibe daño si toca el cuerpo o el círculo del giro.
+        float radius = aoeRadius;
+        if (bodyCollider != null && bodyCollider.enabled)
+            radius = Mathf.Max(radius, Mathf.Max(bodyCollider.bounds.extents.x, bodyCollider.bounds.extents.y) + 0.45f);
+
+        int count = Physics2D.OverlapCircle(BodyCenter(), radius, playerFilter, hitBuffer);
         for (int i = 0; i < count; i++)
         {
             Collider2D hit = hitBuffer[i];

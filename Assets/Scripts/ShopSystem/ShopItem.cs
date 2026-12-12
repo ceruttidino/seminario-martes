@@ -51,4 +51,41 @@ public class ShopItem : MonoBehaviour
                 break;
         }
     }
+
+    public bool TryInspect(out Sprite icon, out string title, out string body)
+    {
+        icon = null;
+        title = null;
+        body = null;
+        if (purchased || data == null || data.effect == null)
+            return false;
+
+        LootItem effect = data.effect;
+        if (effect.lootType == LootType.Upgrade && effect.upgradeSO != null)
+        {
+            UpgradeSO real = effect.upgradeSO.Canonical;
+            icon = real.icon != null ? real.icon : effect.icon;
+            title = TabMenuUI.EnglishItemName(real.upgradeName);
+            body = (string.IsNullOrWhiteSpace(real.description) ? "Mejora." : real.description.Trim().Trim('\''))
+                + "\nPrecio: " + data.price + " scrap.";
+            return true;
+        }
+
+        icon = effect.icon;
+        title = string.IsNullOrWhiteSpace(data.itemName) ? "Item" : TabMenuUI.EnglishItemName(data.itemName);
+        switch (effect.lootType)
+        {
+            case LootType.Health:
+                body = "Recupera vida.\nPrecio: " + data.price + " scrap.";
+                break;
+            case LootType.Key:
+                body = "Ganzúa para la puerta de la tienda.\nPrecio: " + data.price + " scrap.";
+                break;
+            default:
+                body = "Precio: " + data.price + " scrap.";
+                break;
+        }
+
+        return true;
+    }
 }

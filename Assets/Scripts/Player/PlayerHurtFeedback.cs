@@ -96,6 +96,7 @@ public class PlayerHurtFeedback : MonoBehaviour
     {
         CombatFeedback fx = CombatFeedback.Instance;
         Vector2 direction = GetKnockbackDirection();
+        EnemySummon.PlayBloodSpray(transform.position, lethal ? 2.3f : 1.15f);
 
         StopFeedback();
 

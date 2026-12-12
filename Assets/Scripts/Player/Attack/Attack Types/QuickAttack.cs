@@ -185,7 +185,9 @@ public class QuickAttack : MonoBehaviour, IAttack
         float angle = DirectionToAngle(attackDirection);
 
         LayerMask combinedMask = enemyLayer | trashLayer;
-        Collider2D[] hits = Physics2D.OverlapBoxAll(attackCenter, attackBoxSize, angle, combinedMask);
+        Collider2D[] ahead = Physics2D.OverlapBoxAll(attackCenter, attackBoxSize, angle, combinedMask);
+        Collider2D[] around = Physics2D.OverlapCircleAll(transform.position, 0.95f, combinedMask);
+        Collider2D[] hits = MergeHits(ahead, around);
 
         // CAMBIADO: la resolución del impacto ahora es compartida (y no golpea dos veces al mismo enemigo)
         AttackHitResolver.HitResult result = AttackHitResolver.Resolve(
@@ -259,6 +261,22 @@ public class QuickAttack : MonoBehaviour, IAttack
     public void IncreaseRange(float percent)
     {
         attackBoxSize *= 1f + percent / 100f;
+    }
+
+    private static Collider2D[] MergeHits(Collider2D[] ahead, Collider2D[] around)
+    {
+        if (around == null || around.Length == 0)
+            return ahead;
+        if (ahead == null || ahead.Length == 0)
+            return around;
+
+        Collider2D[] merged = new Collider2D[ahead.Length + around.Length];
+        int count = 0;
+        for (int i = 0; i < ahead.Length; i++)
+            merged[count++] = ahead[i];
+        for (int i = 0; i < around.Length; i++)
+            merged[count++] = around[i];
+        return merged;
     }
 
     private void SpawnAttackVfx(Vector2 direction)

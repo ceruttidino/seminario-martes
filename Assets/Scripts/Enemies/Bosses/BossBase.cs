@@ -39,10 +39,28 @@ public abstract class BossBase : MonoBehaviour
 
     private IEnumerator BeginAfterSummon()
     {
-        EnemySummon.PlaySmoke(transform.position);
+        EnemySummon.PlaySmoke(transform.position, SmokeScale());
         yield return new WaitForSeconds(EnemySummon.Delay);
         SetSummonVisible(true);
         StartCoroutine(BossRoutine());
+    }
+
+    private float SmokeScale()
+    {
+        float maxSize = 0f;
+        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (renderer == null || renderer.sprite == null)
+                continue;
+
+            Vector3 size = Vector3.Scale(renderer.sprite.bounds.size, renderer.transform.lossyScale);
+            maxSize = Mathf.Max(maxSize, Mathf.Max(Mathf.Abs(size.x), Mathf.Abs(size.y)));
+        }
+
+        if (maxSize < 0.2f)
+            return 2.2f;
+
+        return Mathf.Clamp(maxSize / 1.05f, 1.6f, 4.4f);
     }
 
     private void SetSummonVisible(bool visible)

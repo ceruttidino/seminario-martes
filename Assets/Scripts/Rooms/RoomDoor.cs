@@ -65,6 +65,12 @@ public class RoomDoor : MonoBehaviour
     public bool IsAnimating => isAnimating;
     public bool UsesBranchUnlockSfx => currentDoorType != RoomType.Shop && currentDoorType != RoomType.Boss;
 
+    private bool BelongsToBossRoom()
+    {
+        RoomInstance room = GetComponentInParent<RoomInstance>();
+        return room != null && room.IsBossRoom;
+    }
+
     private bool IsShopDoor => currentDoorType == RoomType.Shop;
     private bool IsBossDoor => currentDoorType == RoomType.Boss;
     private bool leadsToBuffRoom;
@@ -223,6 +229,9 @@ public class RoomDoor : MonoBehaviour
 
     public void SetDoorType(RoomType type, RoomNode node)
     {
+        if (BelongsToBossRoom())
+            type = RoomType.Boss;
+
         if (currentDoorType == RoomType.Shop && type == RoomType.Normal) return;
         if (currentDoorType == RoomType.Boss && type == RoomType.Normal) return;
 
@@ -291,7 +300,7 @@ public class RoomDoor : MonoBehaviour
         if (frames != null && frames.Length > 0 && frames[0] != null)
             return frames[0];
 
-        return combatClosedSprite;
+        return bossDoorSprite != null ? bossDoorSprite : (BelongsToBossRoom() ? null : combatClosedSprite);
     }
 
     private Sprite GetBossOpenSprite()
@@ -303,12 +312,15 @@ public class RoomDoor : MonoBehaviour
             if (last != null) return last;
         }
 
-        return bossDoorSprite != null ? bossDoorSprite : combatOpenSprite;
+        return bossDoorSprite != null ? bossDoorSprite : (BelongsToBossRoom() ? spriteRenderer.sprite : combatOpenSprite);
     }
 
     private void UpdateDoorVisual()
     {
         if (spriteRenderer == null) return;
+
+        if (BelongsToBossRoom())
+            currentDoorType = RoomType.Boss;
 
         if (isLocked)
         {

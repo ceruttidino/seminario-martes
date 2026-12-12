@@ -110,4 +110,22 @@ public class UpgradePickup : MonoBehaviour
         else
             Destroy(gameObject);
     }
+
+    public bool TryInspect(out Sprite icon, out string title, out string body)
+    {
+        icon = null;
+        title = null;
+        body = null;
+        if (collected || upgradeToGrant == null)
+            return false;
+
+        UpgradeSO real = claimed != null ? claimed : UpgradeRegistry.Resolve(upgradeToGrant);
+        if (real == null)
+            return false;
+
+        icon = real.icon;
+        title = TabMenuUI.EnglishItemName(real.upgradeName);
+        body = string.IsNullOrWhiteSpace(real.description) ? "Mejora." : real.description.Trim().Trim('\'');
+        return true;
+    }
 }

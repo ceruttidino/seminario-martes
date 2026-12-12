@@ -58,7 +58,7 @@ public class EnemySeparation : MonoBehaviour
         EnemyMovement movement = GetComponent<EnemyMovement>();
         if (movement != null)
         {
-            movement.AddSeparation(separation * push * 0.05f);
+            movement.AddSeparation(separation * push * 0.22f);
             return;
         }
 

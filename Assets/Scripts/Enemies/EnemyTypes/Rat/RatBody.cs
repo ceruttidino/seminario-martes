@@ -9,12 +9,45 @@ public class RatBody : MonoBehaviour, IDamageable
     private float reducedHealth;
     private bool regenerating;
     private HitShake hitShake;
+    private SpriteRenderer[] renderers;
+    private Color[] baseColors;
 
     private void Awake()
     {
         hitShake = GetComponent<HitShake>();
         if (hitShake == null)
             hitShake = gameObject.AddComponent<HitShake>();
+
+        renderers = GetComponentsInChildren<SpriteRenderer>(true);
+        baseColors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+            baseColors[i] = renderers[i] != null ? renderers[i].color : Color.white;
+    }
+
+    private void Update()
+    {
+        if (regenerating)
+            return;
+
+        timer -= Time.deltaTime;
+        PulseRed();
+
+        if (timer <= 0f)
+            StartCoroutine(RegenerateRoutine());
+    }
+
+    private void PulseRed()
+    {
+        float pulse = 0.35f + 0.65f * Mathf.PingPong(Time.time * 3.2f, 1f);
+        Color hot = new Color(1f, 0.18f, 0.16f, 1f);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] == null || !renderers[i].enabled)
+                continue;
+
+            Color from = i < baseColors.Length ? baseColors[i] : Color.white;
+            renderers[i].color = Color.Lerp(from, hot, pulse);
+        }
     }
 
     public void Init(float time, float reducedHp)
@@ -58,16 +91,6 @@ public class RatBody : MonoBehaviour, IDamageable
             if (colliders[i] != null)
                 colliders[i].enabled = true;
         }
-    }
-
-    private void Update()
-    {
-        if (regenerating) return;
-
-        timer -= Time.deltaTime;
-
-        if (timer <= 0f)
-            StartCoroutine(RegenerateRoutine());
     }
 
     private IEnumerator RegenerateRoutine()
@@ -115,6 +138,7 @@ public class RatBody : MonoBehaviour, IDamageable
         if (room != null)
             room.HandleEnemyDeath();
 
+        EnemySummon.PlayBloodSpray(transform.position, 1.35f);
         BloodPool.Spawn(transform.position, GetComponentInParent<RoomInstance>()?.transform);
         Destroy(gameObject);
     }

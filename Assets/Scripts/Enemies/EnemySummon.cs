@@ -107,8 +107,9 @@ public static class EnemySummon
         }
     }
 
-    public static void PlaySmoke(Vector3 position)
+    public static void PlaySmoke(Vector3 position, float scale = 1f)
     {
+        scale = Mathf.Max(0.5f, scale);
         GameObject go = new GameObject("SummonSmoke");
         go.transform.position = position;
 
@@ -117,19 +118,19 @@ public static class EnemySummon
         main.duration = Delay;
         main.loop = false;
         main.startLifetime = 0.95f;
-        main.startSpeed = new ParticleSystem.MinMaxCurve(0.06f, 0.2f);
-        main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(0.06f * scale, 0.2f * scale);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.08f * scale, 0.16f * scale);
         main.startColor = new Color(0.92f, 0.04f, 0.04f, 0.92f);
         main.gravityModifier = -0.28f;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
-        main.maxParticles = 520;
+        main.maxParticles = Mathf.RoundToInt(520f * Mathf.Lerp(1f, 1.8f, Mathf.Clamp01((scale - 1f) / 2.5f)));
 
         ParticleSystem.EmissionModule emission = particles.emission;
-        emission.rateOverTime = 320f;
+        emission.rateOverTime = 320f * Mathf.Lerp(1f, 1.45f, Mathf.Clamp01((scale - 1f) / 2.5f));
 
         ParticleSystem.ShapeModule shape = particles.shape;
         shape.shapeType = ParticleSystemShapeType.Circle;
-        shape.radius = 0.32f;
+        shape.radius = 0.32f * scale;
 
         ParticleSystem.SizeOverLifetimeModule size = particles.sizeOverLifetime;
         size.enabled = true;
@@ -191,6 +192,42 @@ public static class EnemySummon
 
         particles.Play(true);
         Object.Destroy(go, 0.7f);
+    }
+
+    public static void PlayBloodSpray(Vector3 position, float scale = 1f)
+    {
+        scale = Mathf.Max(0.6f, scale);
+        PlayBloodHit(position);
+
+        GameObject go = new GameObject("BloodSpray");
+        go.transform.position = position;
+
+        ParticleSystem particles = CreateStoppedParticles(go);
+        ParticleSystem.MainModule main = particles.main;
+        main.duration = 0.35f;
+        main.loop = false;
+        main.startLifetime = 0.38f;
+        main.startSpeed = 1.8f * scale;
+        main.startSize = 0.14f * scale;
+        main.startColor = new Color(0.62f, 0.02f, 0.03f, 1f);
+        main.gravityModifier = 1.1f;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.maxParticles = 40;
+
+        ParticleSystem.EmissionModule emission = particles.emission;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)Mathf.RoundToInt(10f * scale)) });
+
+        ParticleSystem.ShapeModule shape = particles.shape;
+        shape.shapeType = ParticleSystemShapeType.Circle;
+        shape.radius = 0.12f * scale;
+
+        ParticleSystemRenderer renderer = go.GetComponent<ParticleSystemRenderer>();
+        renderer.sortingOrder = 12;
+        renderer.material = new Material(Shader.Find("Sprites/Default"));
+
+        particles.Play(true);
+        Object.Destroy(go, 0.9f);
     }
 
     private static ParticleSystem CreateStoppedParticles(GameObject go)
