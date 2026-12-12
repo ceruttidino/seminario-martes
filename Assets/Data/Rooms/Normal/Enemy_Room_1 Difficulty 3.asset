@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomInformation
   roomID: Enemy_Room_1 Difficulty 3
   type: 1
-  prefab: {fileID: 5081486977560716221, guid: 3fd06a9c66474604089f60c5b1e8a847, type: 3}
+  prefab: {fileID: 5081486977560716221, guid: 41b902b93b5b8e44f868398fb5963201, type: 3}
   doorSource: 0
   manualDoors: 
   detectedDoors: 

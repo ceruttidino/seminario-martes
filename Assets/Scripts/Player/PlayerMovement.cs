@@ -94,9 +94,13 @@ public class PlayerMovement : MonoBehaviour
     {
         GamePause.GameplayFrozen -= FreezeMovement;
 
-        // Si el script se apaga a mitad del cavado, Unity corta la corrutina y el flag quedaba en true para siempre.
         isDigging = false;
         digLockUntil = 0f;
+
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead)
+            return;
+
         if (animator != null)
             animator.ResetTrigger("Dig");
     }
@@ -215,6 +219,14 @@ public class PlayerMovement : MonoBehaviour
 
     public void Move(InputAction.CallbackContext context)
     {
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead)
+        {
+            moveInput = Vector2.zero;
+            moveDirection = Vector2.zero;
+            return;
+        }
+
         if (GamePause.IsGameplayFrozen)
         {
             moveInput = Vector2.zero;
@@ -232,6 +244,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleMovement()
     {
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead)
+        {
+            if (rb != null)
+                rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (knockbackTimer > 0f && !GamePause.IsGameplayFrozen)
         {
             StepKnockback();

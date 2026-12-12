@@ -125,9 +125,8 @@ public class RoomAtmosphere : MonoBehaviour
 
     public static Sprite UiSprite()
     {
-        Sprite sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/UISprite.psd");
-        if (sprite != null)
-            return sprite;
+        if (cachedUiSprite != null)
+            return cachedUiSprite;
 
         Texture2D texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
         Color[] pixels = new Color[16];
@@ -135,6 +134,9 @@ public class RoomAtmosphere : MonoBehaviour
             pixels[i] = Color.white;
         texture.SetPixels(pixels);
         texture.Apply();
-        return Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
+        cachedUiSprite = Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
+        return cachedUiSprite;
     }
+
+    static Sprite cachedUiSprite;
 }

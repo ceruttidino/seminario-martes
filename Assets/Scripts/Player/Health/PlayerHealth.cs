@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
@@ -157,11 +158,40 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         OnPlayerDeath?.Invoke();
     }
 
+    private void LateUpdate()
+    {
+        if (!IsDead || animator == null)
+            return;
+
+        if (animator.IsInTransition(0))
+            return;
+
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName("Raccoon_DeathAnim"))
+            animator.Play("Raccoon_DeathAnim", 0, 0f);
+    }
+
+    public bool DeathAnimationFinished()
+    {
+        if (animator == null)
+            return true;
+
+        if (animator.IsInTransition(0))
+            return false;
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        return state.IsName("Raccoon_DeathAnim") && state.normalizedTime >= 0.98f;
+    }
+
     private void PlayDeathAnimation()
     {
         if (animator == null || string.IsNullOrEmpty(deathTrigger)) return;
 
+        animator.ResetTrigger("Attack");
+        animator.ResetTrigger("AreaAttack");
+        animator.ResetTrigger("Dig");
+        animator.ResetTrigger("TakeBuff");
         animator.SetTrigger(deathTrigger);
+        animator.Play("Raccoon_DeathAnim", 0, 0f);
     }
 
     private void DisablePlayerControls()
@@ -171,6 +201,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         if (TryGetComponent<QuickAttack>(out var quick)) quick.enabled = false;   // NUEVO
         if (TryGetComponent<AreaAttack>(out var area)) area.enabled = false;      // NUEVO
         if (TryGetComponent<PlayerDash>(out var dash)) dash.enabled = false;
+        if (TryGetComponent<PlayerAim>(out var aim)) aim.enabled = false;
+
+        PlayerInput input = GetComponent<PlayerInput>();
+        if (input != null)
+            input.enabled = false;
 
         if (TryGetComponent<Rigidbody2D>(out var rb))
         {

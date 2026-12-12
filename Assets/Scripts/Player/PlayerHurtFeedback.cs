@@ -102,16 +102,12 @@ public class PlayerHurtFeedback : MonoBehaviour
 
         if (lethal)
         {
-            // Muerte: congelamiento y shake al máximo, silueta + viñeta fuerte, sin empuje ni parpadeo
-            HitStopManager.Play(lethalHitStopDuration); // CAMBIADO: directo, no depende de que exista CombatFeedback
+            HitStopManager.Play(lethalHitStopDuration);
             if (fx != null)
                 fx.AddTrauma(lethalShakeTrauma);
 
-            if (vignetteEnabled) // NUEVO
+            if (vignetteEnabled)
                 ScreenVignetteFlash.Play(vignetteColor, lethalVignetteAlpha, lethalVignetteDuration);
-
-            if (isActiveAndEnabled) // NUEVO
-                feedbackRoutine = StartCoroutine(FeedbackRoutine(0f, false));
 
             PlaySound();
             return;

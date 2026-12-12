@@ -23,7 +23,7 @@ public class GameOverManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     [Header("Timing")]
-    [Tooltip("Segundos entre la muerte y la pantalla de Game Over. Igualalo a la duración de la animación de muerte.")]
+    [Tooltip("Segundos mínimos entre la muerte y la pantalla de Game Over. Si la animación de muerte dura más, el fundido espera a que termine.")]
     [SerializeField] private float deathScreenDelay = 1.5f;
 
     [Header("Killer Portrait")]
@@ -87,10 +87,17 @@ public class GameOverManager : MonoBehaviour
 
     private IEnumerator ShowAfterDelay()
     {
-        // Realtime: el hit stop del PlayerHurtFeedback puede frenar timeScale y no queremos que alargue la espera.
-        // El juego NO se pausa durante la espera: si se pausara, el Animator congelaría la animación de muerte.
-        if (deathScreenDelay > 0f)
-            yield return new WaitForSecondsRealtime(deathScreenDelay);
+        float elapsed = 0f;
+        float maxWait = Mathf.Max(deathScreenDelay, 3f);
+        while (elapsed < maxWait)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            bool animationDone = playerHealth == null || playerHealth.DeathAnimationFinished();
+            if (animationDone && elapsed >= deathScreenDelay)
+                break;
+
+            yield return null;
+        }
 
         OpenScreen();
     }

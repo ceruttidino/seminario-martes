@@ -99,6 +99,8 @@ public class QuickAttack : MonoBehaviour, IAttack
 
     public bool CanExecute()
     {
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead) return false;
         if (GamePause.IsGameplayFrozen) return false;
         if (playerDash != null && playerDash.IsDashing) return false;
         if (playerMovement != null && playerMovement.IsActionLocked) return false;

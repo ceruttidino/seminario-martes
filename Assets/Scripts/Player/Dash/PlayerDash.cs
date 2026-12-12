@@ -88,6 +88,10 @@ public class PlayerDash : MonoBehaviour
 
     private void Update()
     {
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead)
+            return;
+
         if (GamePause.IsGameplayFrozen) return;
 
         if (WasDashPressed())

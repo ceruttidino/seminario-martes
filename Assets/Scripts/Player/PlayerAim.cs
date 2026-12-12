@@ -26,6 +26,10 @@ public class PlayerAim : MonoBehaviour
 
     private void Update()
     {
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && health.IsDead)
+            return;
+
         ReadAimInput();
     }
 

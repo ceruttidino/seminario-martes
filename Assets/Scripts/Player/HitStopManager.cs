@@ -15,7 +15,7 @@ public class HitStopManager : MonoBehaviour
     // ---------------- AJUSTES (se cambian acá, en el código) ----------------
 
     /// <summary>Muestra en la Console qué pasa con cada golpe. Ponelo en false cuando ya funcione.</summary>
-    public static bool DebugLogs = true;
+    public static bool DebugLogs = false;
 
     // Velocidad del juego durante el freeze. NO usar 0: GamePause toma timeScale 0 como pausa.
     private const float StopTimeScale = 0.02f;
