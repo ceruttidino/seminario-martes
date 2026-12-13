@@ -33,6 +33,8 @@ public class MutantSpiderBoss : BossBase
     [SerializeField] private float ceilingHeight = 8f;
     [SerializeField] private GameObject poisonWarningPrefab;
     [SerializeField] private float warningDuration = 0.8f;
+    [Tooltip("Tiempo que la Araña carga el salto en el piso antes de subir al techo. Durante la carga se le puede pegar, pero no muerde.")]
+    [SerializeField] private float jumpChargeDuration = 0.5f;
 
     [Header("Web Attack")]
     [SerializeField] private GameObject webProjectilePrefab;
@@ -55,6 +57,8 @@ public class MutantSpiderBoss : BossBase
 
     [Header("Melee")]
     [SerializeField] private EnemyAttack enemyAttack;
+    [Tooltip("Pausa quieta mirando al jugador ANTES de que arranque la animacion de ataque (aviso para el jugador). 0 = ataca apenas entra en rango.")]
+    [SerializeField] private float meleeTelegraph = 0.35f;
     [Tooltip("Tiempo entre que arranca la animacion de ataque y el golpe real. Ajustar al frame de impacto del clip (frame / sample rate).")]
     [SerializeField] private float meleeWindup = 0.25f;
     [Tooltip("Tiempo quieta despues del golpe antes de volver a moverse.")]
@@ -188,11 +192,11 @@ public class MutantSpiderBoss : BossBase
 
     // Separacion (entre superficies de colliders) a la que la Araña se detiene frente al jugador.
     private const float MeleeStopGap = 0.1f;
-    private const float MeleeTelegraph = 0.35f;
     private Collider2D playerBodyCollider;
     private bool meleeActive;
     private bool isMeleeAttacking;
     private bool isWebAttacking;
+    private bool isChargingJump;
 
     private void Update()
     {
@@ -204,7 +208,7 @@ public class MutantSpiderBoss : BossBase
 
     private void TryStartMelee()
     {
-        if (isDead || isOnCeiling || isWebAttacking || enemyAttack == null || !enemyAttack.enabled)
+        if (isDead || isOnCeiling || isWebAttacking || isChargingJump || enemyAttack == null || !enemyAttack.enabled)
             return;
 
         if (!enemyAttack.CanAttack() || !enemyAttack.HasTargetInReach())
@@ -219,7 +223,7 @@ public class MutantSpiderBoss : BossBase
         StopMovement();
 
         float waited = 0f;
-        while (waited < MeleeTelegraph)
+        while (waited < meleeTelegraph)
         {
             if (isDead || isOnCeiling)
             {
@@ -248,15 +252,29 @@ public class MutantSpiderBoss : BossBase
             animator.Update(0f);
         }
 
+        // Windup: la animacion ya arranco; el golpe recien sale en el frame de impacto.
+        float windupTimer = 0f;
+        while (windupTimer < meleeWindup)
+        {
+            if (isDead || isOnCeiling)
+            {
+                isMeleeAttacking = false;
+                yield break;
+            }
+
+            StopMovement();
+            windupTimer += Time.deltaTime;
+            yield return null;
+        }
+
         Vector2 slashDirection = player != null
             ? (Vector2)player.position - (Vector2)transform.position
             : lastMoveDirection;
         EnemyMeleeSlash.Spawn(transform.position, slashDirection, SpiderSlashRadius(), 0.42f);
 
+        // TryAttack vuelve a chequear el alcance: si el jugador se corrió durante el windup, lo esquivó.
         if (!isDead && !isOnCeiling && enemyAttack.TryAttack())
             AudioManager.PlaySpiderMelee();
-
-        yield return new WaitForSeconds(meleeWindup);
 
         yield return new WaitForSeconds(meleeRecovery);
 
@@ -468,10 +486,37 @@ public class MutantSpiderBoss : BossBase
         StopMovement();
         groundedPosition = transform.position;
 
+        // Carga del salto: sigue en el piso (se le puede pegar) pero no muerde
+        isChargingJump = true;
+        FacePlayer();
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Jump");
+            animator.SetTrigger("JumpCharge");
+        }
+
+        float chargeTimer = 0f;
+        while (chargeTimer < jumpChargeDuration)
+        {
+            if (isDead)
+            {
+                isChargingJump = false;
+                yield break;
+            }
+
+            StopMovement();
+            chargeTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        isChargingJump = false;
+
+        // Despegue: sube al techo con la animacion de salto
         SetCeilingState(true);
 
         if (animator != null)
-            animator.SetTrigger("Disappear");
+            animator.SetTrigger("Jump");
 
         Vector3 ceilingPosition = groundedPosition + Vector3.up * ceilingHeight;
         yield return MoveAndFade(groundedPosition, ceilingPosition, 1f, 0f, disappearDuration);
@@ -668,6 +713,7 @@ public class MutantSpiderBoss : BossBase
         meleeActive = false;
         isMeleeAttacking = false;
         isWebAttacking = false;
+        isChargingJump = false;
         AudioManager.StopLoop();
         StopBoss();
         StopMovement();

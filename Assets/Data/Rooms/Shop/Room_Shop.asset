@@ -17,6 +17,6 @@ MonoBehaviour:
   prefab: {fileID: 5081486977560716221, guid: 7a7659ffefe07944387eb2cb9e8782bf, type: 3}
   doorSource: 0
   manualDoors: 
-  detectedDoors: 
+  detectedDoors: Up, Down, Left, Right
   challengeId: 
   challengeDoorSprite: {fileID: 0}

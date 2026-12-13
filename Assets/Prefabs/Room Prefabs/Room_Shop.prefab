@@ -2508,7 +2508,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   currentDoorType: 0
   normalDoorSprite: {fileID: 0}
-  shopDoorSprite: {fileID: 0}
+  shopDoorSprite: {fileID: 21300000, guid: 34e4c5f7022f2b04e85b0b9f1d59ea77, type: 3}
   buffDoorSprite: {fileID: 21300000, guid: a7d0e11b4c2f4a0e9b6d3f1a8c5e2042, type: 3}
   bossDoorSprite: {fileID: 0}
   lockedDoorSprite: {fileID: 0}
@@ -3603,7 +3603,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   currentDoorType: 0
   normalDoorSprite: {fileID: 0}
-  shopDoorSprite: {fileID: 0}
+  shopDoorSprite: {fileID: 21300000, guid: 34e4c5f7022f2b04e85b0b9f1d59ea77, type: 3}
   buffDoorSprite: {fileID: 21300000, guid: a7d0e11b4c2f4a0e9b6d3f1a8c5e2042, type: 3}
   bossDoorSprite: {fileID: 0}
   lockedDoorSprite: {fileID: 0}
@@ -4173,7 +4173,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   currentDoorType: 0
   normalDoorSprite: {fileID: 0}
-  shopDoorSprite: {fileID: 0}
+  shopDoorSprite: {fileID: 21300000, guid: 34e4c5f7022f2b04e85b0b9f1d59ea77, type: 3}
   buffDoorSprite: {fileID: 21300000, guid: a7d0e11b4c2f4a0e9b6d3f1a8c5e2042, type: 3}
   bossDoorSprite: {fileID: 0}
   lockedDoorSprite: {fileID: 0}
@@ -4866,7 +4866,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   currentDoorType: 0
   normalDoorSprite: {fileID: 0}
-  shopDoorSprite: {fileID: 0}
+  shopDoorSprite: {fileID: 21300000, guid: 34e4c5f7022f2b04e85b0b9f1d59ea77, type: 3}
   buffDoorSprite: {fileID: 21300000, guid: a7d0e11b4c2f4a0e9b6d3f1a8c5e2042, type: 3}
   bossDoorSprite: {fileID: 0}
   lockedDoorSprite: {fileID: 0}
