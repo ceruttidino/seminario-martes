@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine; // CAMBIADO: se sacó el using de Regex que no se usaba
+using UnityEngine;
 
 public class RoomInstance : MonoBehaviour
 {
@@ -17,15 +17,15 @@ public class RoomInstance : MonoBehaviour
     [SerializeField][Range(0f, 100f)] private float chanceToHaveDiggingSpots = 30f;
     private bool diggingSpotsGenerated = false;
 
-    [Header("Enemies")] // CAMBIADO
+    [Header("Enemies")]
     [Tooltip("Grupos de enemigos de esta room. Cada grupo: qué enemigo, cuántos y en qué spawn points.")]
-    [SerializeField] private List<EnemySpawnGroup> enemyGroups = new List<EnemySpawnGroup>(); // NUEVO
+    [SerializeField] private List<EnemySpawnGroup> enemyGroups = new List<EnemySpawnGroup>();
     [Tooltip("Si hay más enemigos que spawn points, los que se repiten aparecen en un círculo de este radio alrededor del punto.")]
-    [SerializeField] private float spawnSpread = 0.45f; // NUEVO
+    [SerializeField] private float spawnSpread = 0.45f;
     [Tooltip("Opcional: capas sólidas (paredes, rocas). Si se asignan, los enemigos repartidos evitan aparecer encima de ellas.")]
-    [SerializeField] private LayerMask spawnBlockingLayers; // NUEVO
+    [SerializeField] private LayerMask spawnBlockingLayers;
 
-    [Header("Enemies (Legacy: un solo tipo)")] // CAMBIADO: se mantiene para no romper las rooms viejas
+    [Header("Enemies (Legacy: un solo tipo)")]
     [Tooltip("Solo se usa si la lista 'Enemy Groups' de arriba está vacía.")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform[] enemySpawnPoints;
@@ -46,19 +46,19 @@ public class RoomInstance : MonoBehaviour
     private List<RoomReward> Rewards => rewardTable != null ? rewardTable.rewards : possibleRewards;
     private List<ObjectBuffSO> RewardBuffs => rewardTable != null ? rewardTable.possibleBuffs : possibleRewardBuffs;
 
-    private bool enemiesSpawned = false; // CAMBIADO: se sacó 'currentEnemies', que no se usaba
+    private bool enemiesSpawned = false;
     private bool combatActive = false;
     private bool checkingCombatClear = false;
     private bool awaitingEnemySpawn = false;
 
-    // NUEVO: un enemigo a spawnear (qué prefab y en qué posición exacta)
+    // un enemigo a spawnear (qué prefab y en qué posición exacta)
     private struct EnemySpawnEntry
     {
         public GameObject prefab;
         public Vector3 position;
     }
 
-    private static readonly Collider2D[] spawnCheckBuffer = new Collider2D[1]; // NUEVO
+    private static readonly Collider2D[] spawnCheckBuffer = new Collider2D[1];
 
     private Dictionary<DoorDirection, Transform> spawnPointLookup = new Dictionary<DoorDirection, Transform>();
     private Dictionary<DoorDirection, RoomDoor> doorLookup = new Dictionary<DoorDirection, RoomDoor>();
@@ -69,7 +69,7 @@ public class RoomInstance : MonoBehaviour
     public Transform DefaultSpawnPoint => defaultSpawnPoint;
     public bool IsInCombat => combatActive || awaitingEnemySpawn || HasLivingEnemies();
 
-    // NUEVO: direcciones de las RoomDoor que tiene el prefab. RoomInformation las usa para
+    // direcciones de las RoomDoor que tiene el prefab. RoomInformation las usa para
     // saber qué puertas tiene la room sin que haya que cargarlas a mano en el asset.
     public IEnumerable<DoorDirection> PrefabDoorDirections
     {
@@ -85,7 +85,7 @@ public class RoomInstance : MonoBehaviour
         }
     }
 
-    // NUEVO: true si la room tiene enemigos configurados (grupos, legacy o enemigos puestos a mano en el prefab).
+    // true si la room tiene enemigos configurados (grupos, legacy o enemigos puestos a mano en el prefab).
     // Lo usa DungeonFloorConfig para avisar si pusiste una room con enemigos en "Connector Rooms".
     public bool HasEnemySetup
     {
@@ -121,7 +121,7 @@ public class RoomInstance : MonoBehaviour
             gameObject.AddComponent<RoomPathGrid>();
     }
 
-    // NUEVO: mantiene los grupos coherentes (máx >= mín) y les pone un título legible en el Inspector
+    // mantiene los grupos coherentes (máx >= mín) y les pone un título legible en el Inspector
     private void OnValidate()
     {
         if (enemyGroups == null) return;
@@ -331,7 +331,6 @@ public class RoomInstance : MonoBehaviour
         foreach (EnemyHealth existing in GetComponentsInChildren<EnemyHealth>(true))
             RegisterEnemy(existing);
 
-        // CAMBIADO: antes se chequeaba solo enemyPrefab + enemySpawnPoints.
         // Ahora se arma el plan completo (todos los grupos) y se decide con eso.
         List<EnemySpawnEntry> plan = BuildSpawnPlan();
 
@@ -348,10 +347,9 @@ public class RoomInstance : MonoBehaviour
         combatActive = true;
         awaitingEnemySpawn = true;
         LockDoors();
-        StartCoroutine(SpawnEnemiesDelayed(plan)); // CAMBIADO: recibe el plan
+        StartCoroutine(SpawnEnemiesDelayed(plan));
     }
 
-    // CAMBIADO: antes recorría enemySpawnPoints con un solo prefab. Ahora recibe el plan con todos los grupos.
     private IEnumerator SpawnEnemiesDelayed(List<EnemySpawnEntry> plan)
     {
         List<GameObject> heldExisting = new List<GameObject>();
@@ -364,7 +362,7 @@ public class RoomInstance : MonoBehaviour
             heldExisting.Add(existing.gameObject);
         }
 
-        foreach (EnemySpawnEntry entry in plan) // CAMBIADO: humo en la posición exacta de cada enemigo
+        foreach (EnemySpawnEntry entry in plan)
             EnemySummon.PlaySmoke(entry.position);
 
         float start = Time.time;
@@ -377,7 +375,7 @@ public class RoomInstance : MonoBehaviour
                 EnemySummon.Release(held);
         }
 
-        foreach (EnemySpawnEntry entry in plan) // CAMBIADO: cada entrada tiene su propio prefab
+        foreach (EnemySpawnEntry entry in plan)
         {
             GameObject enemyGO = Instantiate(entry.prefab, entry.position, Quaternion.identity, transform);
             RegisterEnemy(enemyGO);
@@ -391,7 +389,6 @@ public class RoomInstance : MonoBehaviour
             EndCombat();
     }
 
-    // NUEVO
     /// <summary>
     /// Arma la lista de enemigos a spawnear: recorre cada grupo, sortea su cantidad y le asigna posiciones.
     /// Si la lista de grupos está vacía, usa los campos legacy (un solo tipo en todos los puntos).
@@ -424,7 +421,6 @@ public class RoomInstance : MonoBehaviour
         return plan;
     }
 
-    // NUEVO
     private void AddGroupToPlan(GameObject prefab, int count, Transform[] spawnPoints, bool randomize,
                                 List<EnemySpawnEntry> plan, Dictionary<Transform, int> pointUses)
     {
@@ -474,7 +470,6 @@ public class RoomInstance : MonoBehaviour
         }
     }
 
-    // NUEVO
     /// <summary>
     /// El primer enemigo en un punto aparece justo encima. Los siguientes se reparten en un círculo
     /// alrededor (ángulo dorado: quedan parejos y no se enciman).
@@ -499,7 +494,6 @@ public class RoomInstance : MonoBehaviour
         return center;
     }
 
-    // NUEVO
     private bool IsSpawnSpotFree(Vector3 position)
     {
         if (spawnBlockingLayers.value == 0)
@@ -882,7 +876,7 @@ public class RoomInstance : MonoBehaviour
         }
     }
 
-    // NUEVO: colores para distinguir los spawn points de cada grupo en la escena
+    // colores para distinguir los spawn points de cada grupo en la escena
     private static readonly Color[] GroupGizmoColors =
     {
         new Color(1f, 0.3f, 0.3f),   // rojo
@@ -914,7 +908,7 @@ public class RoomInstance : MonoBehaviour
             }
         }
 
-        // NUEVO: spawn points de enemigos, un color por grupo + círculo de reparto
+        // spawn points de enemigos, un color por grupo + círculo de reparto
         if (enemyGroups != null)
         {
             for (int g = 0; g < enemyGroups.Count; g++)

@@ -24,7 +24,7 @@ public class DungeonLayout
     private bool preferRoomsWithSpareDoor;
     private RoomInformation forcedSelection;
 
-    // NUEVO: rooms conectoras (sin enemigos)
+    // rooms conectoras (sin enemigos)
     private readonly List<RoomInformation> connectorRooms = new List<RoomInformation>();
     private readonly List<RoomInformation> remainingConnectorRooms = new List<RoomInformation>();
     private readonly HashSet<RoomInformation> connectorSet = new HashSet<RoomInformation>();
@@ -35,11 +35,11 @@ public class DungeonLayout
     private int expectedNormalRooms = 1;
     private bool forceConnectorNext;
 
-    /// <summary>NUEVO: cuántas conectoras salieron hasta ahora en este nivel.</summary>
+    /// <summary>Cuántas conectoras salieron hasta ahora en este nivel.</summary>
     public int ConnectorsGenerated => connectorsGenerated;
-    /// <summary>NUEVO: cuántas conectoras tienen que salir en este nivel.</summary>
+    /// <summary>Cuántas conectoras tienen que salir en este nivel.</summary>
     public int ConnectorTarget => connectorTarget;
-    /// <summary>NUEVO: true si todavía no salió el mínimo de conectoras.</summary>
+    /// <summary>True si todavía no salió el mínimo de conectoras.</summary>
     public bool ConnectorsBelowMinimum => connectorsGenerated < connectorMinimum;
 
     public RoomNode StartNode { get; private set; }
@@ -55,7 +55,7 @@ public class DungeonLayout
         preferRoomsWithSpareDoor = false;
         forcedSelection = null;
 
-        // NUEVO: sin conectoras hasta que alguien llame a SetConnectorRooms (así el resto del código que usa Build no cambia)
+        // sin conectoras hasta que alguien llame a SetConnectorRooms (así el resto del código que usa Build no cambia)
         connectorRooms.Clear();
         remainingConnectorRooms.Clear();
         connectorSet.Clear();
@@ -70,7 +70,7 @@ public class DungeonLayout
         {
             foreach (RoomInformation room in normalRooms)
             {
-                // CAMBIADO: las puertas ahora salen de room.Doors (detectadas del prefab).
+                // las puertas ahora salen de room.Doors (detectadas del prefab).
                 // Además se ignora cualquier room que no sea Normal, por si quedó en la lista equivocada.
                 if (room == null || room.prefab == null || room.type != RoomType.Normal || room.Doors.Count == 0)
                     continue;
@@ -150,8 +150,8 @@ public class DungeonLayout
         MarkGenerated(roomType);
         createdNew = true;
 
-        if (roomType == RoomType.Normal) normalRoomsCreated++;      // NUEVO
-        if (connectorSet.Contains(selected)) connectorsGenerated++; // NUEVO
+        if (roomType == RoomType.Normal) normalRoomsCreated++;
+        if (connectorSet.Contains(selected)) connectorsGenerated++;
 
         return newNode;
     }
@@ -202,11 +202,11 @@ public class DungeonLayout
                 return forced.prefab != null && forced.HasDoor(requiredEntrance) ? forced : null;
             }
 
-            // NUEVO: el DungeonManager pidió una conectora sí o sí (para llegar al mínimo)
+            // el DungeonManager pidió una conectora sí o sí (para llegar al mínimo)
             if (forceConnectorNext)
                 return PickConnectorWithDoor(requiredEntrance);
 
-            // NUEVO: a veces, en lugar de una room normal sale una conectora
+            // a veces, en lugar de una room normal sale una conectora
             if (ShouldPlaceConnector())
             {
                 RoomInformation connector = PickConnectorWithDoor(requiredEntrance);
@@ -272,7 +272,7 @@ public class DungeonLayout
         return PickFromPool(remainingNormalRooms, requiredEntrance);
     }
 
-    // ---------------- NUEVO: ROOMS CONECTORAS ----------------
+    // ---------------- ROOMS CONECTORAS ----------------
 
     /// <summary>
     /// Se llama justo después de Build. 'target' = cuántas conectoras salen en este nivel (ya sorteado),
@@ -393,7 +393,7 @@ public class DungeonLayout
         // para poder colgar esas rooms sin inventar puertas.
         if (preferRoomsWithSpareDoor)
         {
-            List<RoomInformation> spacious = valid.FindAll(room => room.Doors.Count >= 2); // CAMBIADO: room.Doors
+            List<RoomInformation> spacious = valid.FindAll(room => room.Doors.Count >= 2);
             if (spacious.Count > 0)
                 valid = spacious;
         }

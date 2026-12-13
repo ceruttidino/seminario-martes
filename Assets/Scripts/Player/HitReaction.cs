@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// NUEVO (archivo completo)
 // Va en el ROOT de cada enemigo (y opcionalmente en tachos/objetos rompibles).
 // Hace: knockback con caída suave, stun corto, flash blanco, squash y trigger de animación de "hit".
 //
@@ -67,8 +66,8 @@ public class HitReaction : MonoBehaviour
     private static readonly RaycastHit2D[] castHits = new RaycastHit2D[4];
     private const float Skin = 0.02f;
 
-    private RoomPathGrid roomGrid;      // NUEVO
-    private bool roomGridSearched;      // NUEVO
+    private RoomPathGrid roomGrid;
+    private bool roomGridSearched;
 
     /// <summary>
     /// Material "de verdad" de un sprite del enemigo. El golpe final llega con el material de flash blanco puesto
@@ -197,7 +196,7 @@ public class HitReaction : MonoBehaviour
 
         if (rb.bodyType == RigidbodyType2D.Dynamic)
         {
-            // NUEVO: si el próximo paso cae en un tile de vacío, el empuje se corta en el borde
+            // si el próximo paso cae en un tile de vacío, el empuje se corta en el borde
             if (IsOverVoid(rb.position + velocity * Time.fixedDeltaTime))
             {
                 rb.linearVelocity = Vector2.zero;
@@ -236,7 +235,7 @@ public class HitReaction : MonoBehaviour
             }
         }
 
-        // NUEVO: si el paso cae en un tile de vacío, el empuje se corta en el borde
+        // si el paso cae en un tile de vacío, el empuje se corta en el borde
         Vector2 target = rb.position + dir * distance;
         if (IsOverVoid(target))
         {
@@ -247,7 +246,7 @@ public class HitReaction : MonoBehaviour
         rb.MovePosition(target);
     }
 
-    // NUEVO: los enemigos que NO usan EnemyMovement también respetan los vacíos al ser empujados
+    // los enemigos que NO usan EnemyMovement también respetan los vacíos al ser empujados
     // (los que sí lo usan ya los respetan adentro de EnemyMovement)
     private bool IsOverVoid(Vector2 point)
     {
@@ -257,7 +256,7 @@ public class HitReaction : MonoBehaviour
             roomGridSearched = true;
         }
 
-        return roomGrid != null && roomGrid.IsVoidTile(point); // CAMBIADO: solo tiles de vacío
+        return roomGrid != null && roomGrid.IsVoidTile(point);
     }
 
     // ---------------- FLASH ----------------

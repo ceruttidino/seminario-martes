@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// NUEVO (archivo completo)
 // Squash & stretch con resorte. Ponerlo en el objeto VISUAL (el que tiene el SpriteRenderer),
 // idealmente un hijo "Visual", para no escalar los colliders.
 // Respeta el flip por escala negativa (localScale.x = -1).

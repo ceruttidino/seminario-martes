@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-// CAMBIADO (archivo completo)
 // ÚNICA fuente de verdad de un nivel: qué rooms salen en ese nivel y qué tan largo es.
 // Un asset por nivel (Create > Dungeon > Floor Config), en orden en la lista "Floors" del DungeonManager.
 // Ya no hay valores "generales" ni fallbacks: lo que no está acá, no sale en este nivel.
@@ -29,13 +28,13 @@ public class DungeonFloorConfig : ScriptableObject
     [Tooltip("Room de buff / Connection Room (tipo Normal). Sale una por nivel.")]
     public RoomInformation buffRoom;
 
-    [Header("Rooms conectoras (sin enemigos)")] // NUEVO
+    [Header("Rooms conectoras (sin enemigos)")]
     [Tooltip("Rooms de paso SIN enemigos (tipo Normal). Van solo acá: NO las pongas también en 'Normal Rooms'.")]
-    public List<RoomInformation> connectorRooms = new List<RoomInformation>(); // NUEVO
+    public List<RoomInformation> connectorRooms = new List<RoomInformation>();
     [Tooltip("Mínimo de rooms conectoras por nivel. Si al final del nivel no salieron, el generador las fuerza.")]
-    [Min(0)] public int minConnectorRooms = 0; // NUEVO
+    [Min(0)] public int minConnectorRooms = 0;
     [Tooltip("Máximo de rooms conectoras por nivel. En cada partida sale una cantidad al azar entre el mínimo y el máximo.")]
-    [Min(0)] public int maxConnectorRooms = 2; // NUEVO
+    [Min(0)] public int maxConnectorRooms = 2;
 
     [Header("Largo del nivel")]
     [Tooltip("Rooms normales que se generan antes de que pueda aparecer la Shop")]
@@ -43,13 +42,13 @@ public class DungeonFloorConfig : ScriptableObject
     [Tooltip("Rooms normales que se generan después de la Shop antes de que pueda aparecer el Boss")]
     [Min(1)] public int roomsBeforeBoss = 5;
     [Tooltip("Rooms normales que todavía se pueden generar DESPUÉS de que aparece el Boss (ramas para explorar). 0 = el nivel deja de crecer apenas sale el Boss.")]
-    [Min(0)] public int extraRoomsAfterBoss = 2; // NUEVO: tope del nivel (antes crecía para siempre)
+    [Min(0)] public int extraRoomsAfterBoss = 2;
 
-    // NUEVO: cuántas rooms normales tiene más o menos el nivel (incluye las conectoras).
+    // cuántas rooms normales tiene más o menos el nivel (incluye las conectoras).
     // El generador lo usa para repartir las conectoras a lo largo del nivel en vez de amontonarlas al principio.
     public int ExpectedNormalRooms => roomsBeforeShop + roomsBeforeBoss + extraRoomsAfterBoss;
 
-    // NUEVO: sortea cuántas conectoras salen en esta partida (entre mínimo y máximo, ambos incluidos)
+    // sortea cuántas conectoras salen en esta partida (entre mínimo y máximo, ambos incluidos)
     public int RollConnectorCount()
     {
         int max = Mathf.Max(minConnectorRooms, maxConnectorRooms);
@@ -67,8 +66,8 @@ public class DungeonFloorConfig : ScriptableObject
         CheckSingle(shopRoom, RoomType.Shop, "Shop Room", required: false, sb);
         CheckList(challengeRooms, RoomType.Challenge, "Challenge Rooms", required: false, sb);
         CheckSingle(buffRoom, RoomType.Normal, "Buff Room", required: false, sb);
-        CheckList(connectorRooms, RoomType.Normal, "Connector Rooms", required: minConnectorRooms > 0, sb); // NUEVO
-        CheckConnectors(sb); // NUEVO
+        CheckList(connectorRooms, RoomType.Normal, "Connector Rooms", required: minConnectorRooms > 0, sb);
+        CheckConnectors(sb);
 
         problems = sb.ToString();
         return problems.Length == 0;
@@ -115,7 +114,7 @@ public class DungeonFloorConfig : ScriptableObject
             sb.AppendLine($"- '{room.name}' no tiene puertas.");
     }
 
-    // NUEVO: reglas propias de las conectoras
+    // reglas propias de las conectoras
     private void CheckConnectors(StringBuilder sb)
     {
         if (maxConnectorRooms < minConnectorRooms)
@@ -143,7 +142,7 @@ public class DungeonFloorConfig : ScriptableObject
 
     private void OnValidate()
     {
-        if (maxConnectorRooms < minConnectorRooms) // NUEVO: el máximo nunca queda por debajo del mínimo
+        if (maxConnectorRooms < minConnectorRooms)
             maxConnectorRooms = minConnectorRooms;
 
         if (!Validate(out string problems))

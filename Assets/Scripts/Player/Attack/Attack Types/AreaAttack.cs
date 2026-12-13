@@ -8,7 +8,7 @@ public class AreaAttack : MonoBehaviour, IAttack
     [SerializeField] private Animator animator;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDash playerDash;
-    [SerializeField] private SquashStretch playerSquash; // NUEVO
+    [SerializeField] private SquashStretch playerSquash;
 
     [Header("Area Attack")]
     [SerializeField] private float damage = 20f;
@@ -16,31 +16,31 @@ public class AreaAttack : MonoBehaviour, IAttack
     [SerializeField] private float radius = 2f;
     [SerializeField] private float attackActiveDuration = 0.3f;
 
-    [Header("Feel - Knockback")] // NUEVO
+    [Header("Feel - Knockback")]
     [Tooltip("Más fuerte que el quick attack: es el golpe pesado")]
-    [SerializeField] private float knockbackForce = 15f; // NUEVO
+    [SerializeField] private float knockbackForce = 15f;
 
-    [Header("Feel - Hit Stop / Camera")] // NUEVO
-    [SerializeField] private float hitStopDuration = 0.08f; // NUEVO
-    [SerializeField] private float hitStopPerExtraEnemy = 0.01f; // NUEVO
-    [SerializeField] private float shakeTraumaOnHit = 0.45f; // NUEVO
+    [Header("Feel - Hit Stop / Camera")]
+    [SerializeField] private float hitStopDuration = 0.08f;
+    [SerializeField] private float hitStopPerExtraEnemy = 0.01f;
+    [SerializeField] private float shakeTraumaOnHit = 0.45f;
     [Tooltip("La explosión sacude un poco aunque no pegue a nadie")]
-    [SerializeField] private float shakeTraumaOnWhiff = 0.2f; // NUEVO
-    [SerializeField] private Vector2 attackSquash = new Vector2(1.3f, 0.75f); // NUEVO
+    [SerializeField] private float shakeTraumaOnWhiff = 0.2f;
+    [SerializeField] private Vector2 attackSquash = new Vector2(1.3f, 0.75f);
     [Tooltip("El ataque pesado 'planta' al player un instante (camina más lento)")]
-    [SerializeField] private float attackSlowDuration = 0.25f; // NUEVO
+    [SerializeField] private float attackSlowDuration = 0.25f;
 
     [Header("Attack VFX")]
     [SerializeField] private GameObject attackVfxPrefab;
     [SerializeField] private float vfxLifetime = 0.5f;
     [SerializeField] private bool vfxFollowsPlayer = true;
 
-    [Header("Spin Slash VFX")] // NUEVO
+    [Header("Spin Slash VFX")]
     [Tooltip("Prefab con SpinSlashVfx (slash de 360°). Convive con el Attack VFX de arriba: si no querés el viejo, dejalo vacío.")]
-    [SerializeField] private GameObject spinSlashPrefab; // NUEVO
+    [SerializeField] private GameObject spinSlashPrefab;
     [Tooltip("Corrige dónde está el 'centro' del player. Si el pivot del sprite está en los pies, subilo (ej: 0, 0.4).")]
-    [SerializeField] private Vector2 spinSlashCenterOffset = Vector2.zero; // NUEVO
-    [SerializeField] private float spinSlashLifetime = 0.4f; // NUEVO
+    [SerializeField] private Vector2 spinSlashCenterOffset = Vector2.zero;
+    [SerializeField] private float spinSlashLifetime = 0.4f;
 
     [SerializeField] private AudioSource sfxSource;
 
@@ -60,7 +60,7 @@ public class AreaAttack : MonoBehaviour, IAttack
         if (playerDash == null)
             playerDash = GetComponent<PlayerDash>();
 
-        if (playerSquash == null) // NUEVO
+        if (playerSquash == null)
             playerSquash = GetComponentInChildren<SquashStretch>();
     }
 
@@ -113,13 +113,13 @@ public class AreaAttack : MonoBehaviour, IAttack
             animator.SetTrigger("AreaAttack");
         }
 
-        SpawnAttackVfx(); // CAMBIADO: antes solo salía si había Animator asignado
-        SpawnSpinSlash(); // NUEVO
+        SpawnAttackVfx();
+        SpawnSpinSlash();
 
-        if (playerSquash != null) // NUEVO
+        if (playerSquash != null)
             playerSquash.Punch(attackSquash);
 
-        if (playerMovement != null) // NUEVO: sin lunge, solo slow
+        if (playerMovement != null)
             playerMovement.ApplyAttackLunge(Vector2.zero, 0f, 0f, attackSlowDuration);
 
         Performed?.Invoke(transform.position, radius);
@@ -127,14 +127,14 @@ public class AreaAttack : MonoBehaviour, IAttack
         LayerMask combinedMask = enemyLayer | trashLayer;
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius, combinedMask);
 
-        // CAMBIADO: resolución compartida. Knockback radial (alejando del centro de la explosión)
+        // resolución compartida. Knockback radial (alejando del centro de la explosión)
         Vector2 origin = transform.position;
         AttackHitResolver.HitResult result = AttackHitResolver.Resolve(
             hits, origin, damage, knockbackForce,
             c => (Vector2)c.transform.position - origin);
 
-        // NUEVO: feedback
-        CombatFeedback fx = CombatFeedback.Instance; // CAMBIADO: ya no corta acá si es null (cortaba también el hit stop)
+        // feedback
+        CombatFeedback fx = CombatFeedback.Instance;
 
         if (result.AnyHit)
         {
@@ -142,15 +142,15 @@ public class AreaAttack : MonoBehaviour, IAttack
                 ? hitStopDuration + Mathf.Max(0, result.enemiesHit - 1) * hitStopPerExtraEnemy
                 : hitStopDuration * 0.5f;
 
-            HitStopManager.Play(stop); // CAMBIADO: directo a HitStopManager, funciona aunque no haya CombatFeedback
+            HitStopManager.Play(stop);
 
-            if (fx != null) // CAMBIADO
+            if (fx != null)
             {
                 fx.AddTrauma(shakeTraumaOnHit);
                 fx.PlayHitSound();
             }
         }
-        else if (fx != null) // CAMBIADO
+        else if (fx != null)
         {
             fx.AddTrauma(shakeTraumaOnWhiff);
         }
@@ -188,7 +188,7 @@ public class AreaAttack : MonoBehaviour, IAttack
 
         GameObject vfx = Instantiate(attackVfxPrefab, transform.position, Quaternion.identity);
 
-        // NUEVO: el VFX escala con el radio (si agarrás upgrades de rango, el efecto lo refleja).
+        // el VFX escala con el radio (si agarrás upgrades de rango, el efecto lo refleja).
         // Asume que el prefab está hecho para radio = 2 (el valor por defecto).
         vfx.transform.localScale *= radius / 2f;
 
@@ -199,7 +199,6 @@ public class AreaAttack : MonoBehaviour, IAttack
             Destroy(vfx, vfxLifetime);
     }
 
-    // NUEVO
     private void SpawnSpinSlash()
     {
         if (spinSlashPrefab == null) return;

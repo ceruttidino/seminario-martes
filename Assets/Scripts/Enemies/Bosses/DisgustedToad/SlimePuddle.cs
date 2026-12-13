@@ -6,11 +6,11 @@ public class SlimePuddle : MonoBehaviour
     [SerializeField] private SpriteRenderer visual;
     [SerializeField] private float defaultRadius = 5f;
 
-    [Header("Ajuste del área")] // NUEVO
+    [Header("Ajuste del área")]
     [Tooltip("Qué parte del ancho del sprite es baba visible (sin bordes transparentes). 1 = el sprite completo.")]
-    [SerializeField][Range(0.3f, 1f)] private float spriteContentFill = 1f; // NUEVO
+    [SerializeField][Range(0.3f, 1f)] private float spriteContentFill = 1f;
     [Tooltip("Margen a favor del jugador: 0.9 = el daño empieza un 10% adentro del borde.")]
-    [SerializeField][Range(0.5f, 1f)] private float hitRadiusMultiplier = 0.9f; // NUEVO
+    [SerializeField][Range(0.5f, 1f)] private float hitRadiusMultiplier = 0.9f;
 
     [Header("Efecto")]
     [SerializeField] private int damage = 1;

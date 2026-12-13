@@ -127,6 +127,7 @@ public class ChallengeRoomController : MonoBehaviour
             if (challengeFinished)
                 yield break;
 
+            waveReached = wave + 1;
             yield return SpawnWave();
 
             while (!challengeFinished && HasLivingEnemies())
@@ -312,6 +313,7 @@ public class ChallengeRoomController : MonoBehaviour
         challengeFinished = true;
         pendingWaveSpawns = 0;
         ChallengeRunState.MarkCompleted(ChallengeRunState.Supercontainer);
+        GameMetrics.ChallengeFinished("supercontainer", won ? "win" : "fail", waveReached);
 
         if (container != null)
             container.Destroyed -= FailChallenge;

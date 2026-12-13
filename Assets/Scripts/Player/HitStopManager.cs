@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// NUEVO (archivo completo)
 // HIT STOP: cuando un golpe del jugador conecta, el juego se frena unos milisegundos.
 //
 // NO hay que ponerlo en ninguna escena: se crea solo al arrancar el juego

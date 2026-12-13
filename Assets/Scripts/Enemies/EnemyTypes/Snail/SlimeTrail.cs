@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// NUEVO (archivo completo)
 // Configuración de la baba. Se edita desde el SlimeTrailSpawner del caracol.
 [System.Serializable]
 public class SlimeTrailSettings
@@ -51,7 +50,7 @@ public class SlimeTrailSettings
     public Vector2 playerFeetOffset = Vector2.zero;
     [Tooltip("Usa el collider físico del player (el que choca con las paredes), no solo un punto en sus pies. " +
              "Sin esto, la baba pegada a la pared no dañaba: el player no puede acercar sus pies tanto a la pared como el caracol.")]
-    public bool usePlayerCollider = true; // NUEVO
+    public bool usePlayerCollider = true;
 
     [Header("Slow (opcional)")]
     [Tooltip("0 = no ralentiza (como antes). 0.3 = 30% más lento mientras está encima.")]
@@ -60,7 +59,6 @@ public class SlimeTrailSettings
     public float slowLinger = 0.2f;
 }
 
-// NUEVO (archivo completo)
 // La baba en sí: una línea continua (LineRenderer) que sigue al caracol.
 // Cada tramo tiene su edad: se desparrama al salir, se seca desde la cola y desaparece.
 // El daño se calcula midiendo la distancia de los pies del player a la línea
@@ -93,7 +91,7 @@ public class SlimeTrail : MonoBehaviour
     private Transform player;
     private IDamageable playerDamageable;
     private PlayerSlowStatus playerSlow;
-    private Collider2D[] playerColliders; // NUEVO: colliders físicos del player (no triggers)
+    private Collider2D[] playerColliders;
     private float nextDamageTime;
 
     private static Material fallbackMaterial;
@@ -349,7 +347,7 @@ public class SlimeTrail : MonoBehaviour
             if (DistanceToSegment(point, a.position, b.position) <= radius)
                 return true;
 
-            // NUEVO: además del punto de los pies, se mide contra el collider del player.
+            // además del punto de los pies, se mide contra el collider del player.
             // Así la baba que quedó pegada a la pared también daña.
             if (TouchesPlayerCollider(a.position, b.position, radius))
                 return true;
@@ -358,7 +356,6 @@ public class SlimeTrail : MonoBehaviour
         return false;
     }
 
-    // NUEVO
     private bool TouchesPlayerCollider(Vector2 a, Vector2 b, float radius)
     {
         if (!settings.usePlayerCollider || playerColliders == null)
@@ -392,7 +389,6 @@ public class SlimeTrail : MonoBehaviour
         return false;
     }
 
-    // NUEVO
     private static Vector2 ClosestPointOnSegment(Vector2 p, Vector2 a, Vector2 b)
     {
         Vector2 ab = b - a;
@@ -424,7 +420,7 @@ public class SlimeTrail : MonoBehaviour
         playerDamageable = go.GetComponent<IDamageable>();
         playerSlow = go.GetComponent<PlayerSlowStatus>();
 
-        // NUEVO: solo los colliders físicos (los que chocan con las paredes), no los triggers
+        // solo los colliders físicos (los que chocan con las paredes), no los triggers
         Collider2D[] all = go.GetComponentsInChildren<Collider2D>(true);
         int solid = 0;
         foreach (Collider2D col in all)

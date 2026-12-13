@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// CAMBIADO (archivo completo)
 // Describe UNA room: qué es (tipo), qué prefab usa y qué puertas tiene.
 // Ya NO dice en qué nivel aparece: eso se decide SOLO en los DungeonFloorConfig.
 //
@@ -63,7 +62,7 @@ public class RoomInformation : ScriptableObject
         return GetDoors().Contains(direction);
     }
 
-    // NUEVO: para armar rooms por código (lo usa DungeonGenerationVerify). Pasa la room a modo Manual.
+    // para armar rooms por código (lo usa DungeonGenerationVerify). Pasa la room a modo Manual.
     public void SetManualDoors(params DoorDirection[] doors)
     {
         doorSource = DoorSource.Manual;

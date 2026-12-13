@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// CAMBIADO (archivo completo)
 // Antes: elegía una dirección al azar (cualquier ángulo) y la seguía 2-4 segundos. Si llegaba a la pared antes,
 // se quedaba empujando contra ella el resto del tiempo y se deslizaba por el borde: por eso vivía en los bordes.
 // Ahora:
@@ -13,7 +12,7 @@ public class SnailMoveState : IEnemyState
     private const float TrailPausedDuration = 2.5f;
     private const float TrailCycleDuration = TrailActiveDuration + TrailPausedDuration;
 
-    // NUEVO: ajustes del movimiento
+    // ajustes del movimiento
     private const float EdgeMargin = 1.2f;          // distancia a la pared que trata de no cruzar
     private const float MinLegDistance = 1f;        // tramo mínimo en una dirección
     private const float MaxLegDistance = 3f;        // tramo máximo en una dirección
@@ -21,7 +20,7 @@ public class SnailMoveState : IEnemyState
     private const float StuckCheckInterval = 0.25f; // cada cuánto revisa si quedó trabado
     private const float StuckMinMove = 0.03f;       // si en ese tiempo avanzó menos que esto, está trabado
 
-    // NUEVO: las únicas 4 direcciones posibles
+    // las únicas 4 direcciones posibles
     private static readonly Vector2[] Cardinals = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
     private static readonly Vector2[] candidateBuffer = new Vector2[4];
 
@@ -32,11 +31,11 @@ public class SnailMoveState : IEnemyState
     private SlimeTrailSpawner slimeTrailSpawner;
 
     private Vector2 direction;
-    private float legDistanceLeft;   // NUEVO: cuánto le falta recorrer en esta dirección
-    private float legTimer;          // NUEVO: reemplaza a changeDirTimer
-    private Vector2 lastPosition;    // NUEVO
-    private Vector2 stuckCheckPosition; // NUEVO
-    private float stuckTimer;        // NUEVO
+    private float legDistanceLeft;
+    private float legTimer;
+    private Vector2 lastPosition;
+    private Vector2 stuckCheckPosition;
+    private float stuckTimer;
 
     private float trailCycleTimer;
     private bool isTrailActive;
@@ -51,9 +50,9 @@ public class SnailMoveState : IEnemyState
 
     public void Enter()
     {
-        lastPosition = enemyTransform.position;   // NUEVO
-        stuckCheckPosition = lastPosition;        // NUEVO
-        stuckTimer = 0f;                          // NUEVO
+        lastPosition = enemyTransform.position;
+        stuckCheckPosition = lastPosition;
+        stuckTimer = 0f;
 
         PickNewDirection(Vector2.zero);
 
@@ -71,7 +70,7 @@ public class SnailMoveState : IEnemyState
     {
         MoveAlong(direction);
 
-        // CAMBIADO: el tramo termina por distancia recorrida (o por tiempo, como respaldo)
+        // el tramo termina por distancia recorrida (o por tiempo, como respaldo)
         Vector2 position = enemyTransform.position;
         legDistanceLeft -= Vector2.Distance(position, lastPosition);
         lastPosition = position;
@@ -80,14 +79,13 @@ public class SnailMoveState : IEnemyState
         if (legDistanceLeft <= 0f || legTimer <= 0f)
             PickNewDirection(direction);
 
-        CheckStuck(position); // NUEVO
+        CheckStuck(position);
 
         UpdateTrailCycle();
     }
 
     public void OnWallHit(Vector2 normal)
     {
-        // CAMBIADO: antes usaba la normal tal cual (podía ser diagonal) y le sumaba un poco de ruido.
         // Ahora se aleja de la pared en X o en Y.
         Vector2 away = ToCardinal(normal);
         if (away == Vector2.zero)
@@ -97,7 +95,7 @@ public class SnailMoveState : IEnemyState
         MoveAlong(direction);
     }
 
-    // ---------------- NUEVO: elegir dirección ----------------
+    // ---------------- elegir dirección ----------------
 
     /// <summary>
     /// Elige una de las 4 direcciones que tenga lugar para un tramo completo sin meterse en el borde.
@@ -188,7 +186,7 @@ public class SnailMoveState : IEnemyState
         return true;
     }
 
-    // NUEVO: si no avanza (piedra, otro enemigo, borde del NavMesh), cambia de dirección
+    // si no avanza (piedra, otro enemigo, borde del NavMesh), cambia de dirección
     private void CheckStuck(Vector2 position)
     {
         stuckTimer += Time.deltaTime;

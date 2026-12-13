@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// NUEVO (archivo completo)
 // Slash en forma de semicírculo dibujado por código (LineRenderer).
 // Barre el arco rápido, después se "cierra" desde la cola y se desvanece.
 // El arco mira hacia +X local: QuickAttack ya lo rota hacia la dirección del ataque

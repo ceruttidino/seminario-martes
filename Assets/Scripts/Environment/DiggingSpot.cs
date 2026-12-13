@@ -159,8 +159,10 @@ public class DiggingSpot : MonoBehaviour, IInteractable
             return;
         }
 
-        if (Random.Range(0f, 100f) <= chanceToFindLoot)
-            SpawnLoot();
+        if (Random.Range(0f, 100f) <= chanceToFindLoot && SpawnLoot())
+            GameMetrics.DigCompleted("loot");
+        else
+            GameMetrics.DigCompleted("empty");
 
         ShowHole();
     }
@@ -328,14 +330,14 @@ public class DiggingSpot : MonoBehaviour, IInteractable
         return true;
     }
 
-    private void SpawnLoot()
+    private bool SpawnLoot()
     {
         var options = new List<DropEntry>();
         if (heartDrop.prefab != null) options.Add(heartDrop);
         if (keyDrop.prefab != null) options.Add(keyDrop);
         if (scrapDrop.prefab != null) options.Add(scrapDrop);
 
-        if (options.Count == 0) return;
+        if (options.Count == 0) return false;
 
         DropEntry chosen = options[Random.Range(0, options.Count)];
         int amount = Random.Range(1, maxItems + 1);
@@ -355,6 +357,8 @@ public class DiggingSpot : MonoBehaviour, IInteractable
             if (roomParent != null)
                 spawned.transform.SetParent(roomParent, true);
         }
+
+        return true;
     }
 
     private void OnDrawGizmosSelected()

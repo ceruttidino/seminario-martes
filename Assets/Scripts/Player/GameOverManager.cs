@@ -20,7 +20,7 @@ public class GameOverManager : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
     [Tooltip("Nombre EXACTO de la escena del menú principal (tiene que estar en Build Settings).")]
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string mainMenuSceneName = "Main Menu";
 
     [Header("Timing")]
     [Tooltip("Segundos mínimos entre la muerte y la pantalla de Game Over. Si la animación de muerte dura más, el fundido espera a que termine.")]
@@ -162,6 +162,7 @@ public class GameOverManager : MonoBehaviour
     {
         IsOpen = false;
         GamePause.SetPaused(false);
+        GameMetrics.MarkRestart();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -179,9 +180,10 @@ public class GameOverManager : MonoBehaviour
             return;
         }
 
-        // Mismo orden que RestartLevel: despausar ANTES de cargar, si no el menú arranca con timeScale = 0.
+        // Despausar antes de cargar: si no, el menú arranca con timeScale = 0.
         IsOpen = false;
         GamePause.SetPaused(false);
+        GameMetrics.QuitRun("quit");
         SceneManager.LoadScene(mainMenuSceneName);
     }
 

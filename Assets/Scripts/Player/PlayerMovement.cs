@@ -41,11 +41,11 @@ public class PlayerMovement : MonoBehaviour
     [Header("Feel")]
     [SerializeField] private bool instantStop = false;
 
-    [Header("Attack Feel")] // NUEVO
+    [Header("Attack Feel")]
     [Tooltip("Multiplicador de velocidad mientras dura el slow del ataque (1 = sin slow)")]
-    [SerializeField, Range(0.1f, 1f)] private float attackMoveMultiplier = 0.75f; // NUEVO
+    [SerializeField, Range(0.1f, 1f)] private float attackMoveMultiplier = 0.75f;
 
-    // NUEVO: lunge del ataque (pasito hacia adelante). No bloquea acciones, así se puede encadenar golpes.
+    // lunge del ataque (pasito hacia adelante). No bloquea acciones, así se puede encadenar golpes.
     private float lungeTimer;
     private float lungeDuration;
     private Vector2 lungeVelocity;
@@ -114,7 +114,7 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = Vector2.zero;
         moveDirection = Vector2.zero;
-        CancelAttackMovement(); // NUEVO
+        CancelAttackMovement();
 
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
@@ -151,7 +151,7 @@ public class PlayerMovement : MonoBehaviour
         if (direction.sqrMagnitude < 0.0001f)
             direction = -lastFacingDirection;
 
-        CancelAttackMovement(); // NUEVO: un knockback recibido corta el lunge
+        CancelAttackMovement();
 
         duration = Mathf.Max(0.05f, duration);
         knockbackTotal = duration;
@@ -177,7 +177,6 @@ public class PlayerMovement : MonoBehaviour
             animator.SetFloat("Speed", 0f);
     }
 
-    // NUEVO
     /// <summary>
     /// Lo llaman los ataques: da un impulso corto hacia 'direction' (lunge) que se funde con el input del jugador,
     /// y aplica un slow de 'slowDuration' segundos para que el golpe tenga peso.
@@ -197,7 +196,6 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = lungeVelocity;
     }
 
-    // NUEVO
     private void CancelAttackMovement()
     {
         lungeTimer = 0f;
@@ -206,7 +204,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Stun(float duration)
     {
-        CancelAttackMovement(); // NUEVO
+        CancelAttackMovement();
         stunTimer = Mathf.Max(stunTimer, duration);
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
@@ -270,13 +268,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (playerDash != null && playerDash.IsDashing)
         {
-            CancelAttackMovement(); // CAMBIADO: el dash corta el lunge para que no "reviva" al terminar
+            CancelAttackMovement();
             return;
         }
 
         float speedMultiplier = slowStatus != null ? slowStatus.SpeedMultiplier : 1f;
 
-        // NUEVO: slow mientras ataca
+        // slow mientras ataca
         if (attackSlowTimer > 0f)
         {
             attackSlowTimer -= Time.fixedDeltaTime;
@@ -285,7 +283,7 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2 targetVelocity = moveInput * moveSpeed * speedMultiplier;
 
-        // NUEVO: lunge. Arranca con el impulso y se funde suave con la velocidad que pide el input
+        // lunge. Arranca con el impulso y se funde suave con la velocidad que pide el input
         if (lungeTimer > 0f)
         {
             lungeTimer -= Time.fixedDeltaTime;

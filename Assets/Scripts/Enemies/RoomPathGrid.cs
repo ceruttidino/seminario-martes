@@ -69,7 +69,7 @@ public class RoomPathGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// NUEVO: true SOLO si hay un tile del Tilemap de vacío en ese punto (no mira el tilemap de piso).
+    /// True solo si hay un tile del Tilemap de vacío en ese punto (no mira el tilemap de piso).
     /// Lo usan los enemigos: más estricto que IsOverVoid, así un piso armado con otro tilemap no los frena.
     /// </summary>
     public bool IsVoidTile(Vector2 world)

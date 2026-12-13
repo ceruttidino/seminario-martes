@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-// NUEVO (archivo completo). TIENE QUE IR EN UNA CARPETA LLAMADA "Editor" (ej: Assets/Scripts/Editor/).
+// TIENE QUE IR EN UNA CARPETA LLAMADA "Editor" (ej: Assets/Scripts/Editor/).
 //
 // Crea los RoomInformation automáticamente a partir de los prefabs de rooms:
 // seleccionás los prefabs en la ventana Project > clic derecho > Dungeon > Crear Room Information.

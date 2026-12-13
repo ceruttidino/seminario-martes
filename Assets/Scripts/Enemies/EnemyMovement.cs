@@ -1,14 +1,14 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Tilemaps; // NUEVO: para reconocer el collider de los tiles de vacío
+using UnityEngine.Tilemaps;
 
 public class EnemyMovement : MonoBehaviour, IMovement
 {
     [SerializeField] private float speed = 3f;
     public float Speed => speed;
     private Rigidbody2D rb;
-    private HitReaction hitReaction; // NUEVO
+    private HitReaction hitReaction;
 
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -79,10 +79,9 @@ public class EnemyMovement : MonoBehaviour, IMovement
     private float slideTimer;
     private float slideDuration;
 
-    // NUEVO: vacíos. La grilla de la room ya sabe dónde hay tiles de vacío (es la misma que usa el player).
+    // vacíos. La grilla de la room ya sabe dónde hay tiles de vacío (es la misma que usa el player).
     private RoomPathGrid roomGrid;
     private bool roomGridSearched;
-    // CAMBIADO: antes era un radio de búsqueda (0.25) y la malla está a otra altura (Z): nunca la encontraba.
     // Ahora se busca con el radio normal del NavMesh y esto es la distancia PLANA (X/Y) máxima aceptada.
     private const float SafeGroundTolerance = 0.25f;
 
@@ -96,7 +95,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        hitReaction = GetComponent<HitReaction>(); // NUEVO
+        hitReaction = GetComponent<HitReaction>();
 
         if (animator == null)
         {
@@ -121,7 +120,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
         // La rata y el búho se traban contra las piedras con el agente chico.
         // Los dos rodean por una esquina libre. El resto conserva el recorrido anterior.
-        // CAMBIADO: la hormiga también. El NavMesh está bakeado con un radio diminuto (0.02), así que con el agente
+        // la hormiga también. El NavMesh está bakeado con un radio diminuto (0.02), así que con el agente
         // el CENTRO de la hormiga podía llegar al borde de la piedra y medio cuerpo quedaba adentro (parecía que la
         // atravesaba). Este modo mide el cuerpo real y lo mantiene afuera de las piedras.
         directionalSheets = GetComponent<RegeneratingRat>() != null;
@@ -329,7 +328,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
     private void ApplySlide()
     {
-        // NUEVO: si ya está sobre un vacío o fuera de la malla, primero vuelve a piso firme
+        // si ya está sobre un vacío o fuera de la malla, primero vuelve a piso firme
         if (TryRescueToSafeGround(rb.position, out Vector2 rescued))
         {
             slideTimer = 0f;
@@ -364,7 +363,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
             next = free;
         }
 
-        // NUEVO: un golpe nunca lo puede dejar sobre un vacío ni fuera de la malla: se frena en el borde
+        // un golpe nunca lo puede dejar sobre un vacío ni fuera de la malla: se frena en el borde
         if (!IsSafeGround(next))
         {
             next = from;
@@ -384,7 +383,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
         Vector2 from = rb.position;
 
-        // NUEVO: si ya está sobre un vacío o fuera de la malla (por lo que sea), vuelve al piso firme más cercano
+        // si ya está sobre un vacío o fuera de la malla (por lo que sea), vuelve al piso firme más cercano
         if (TryRescueToSafeGround(from, out Vector2 rescued))
         {
             separation = Vector2.zero;
@@ -466,7 +465,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
         if (steerAroundRocks && BodyInsideRock(next))
             next = from;
 
-        // NUEVO: nunca da un paso hacia un vacío ni afuera de la malla
+        // nunca da un paso hacia un vacío ni afuera de la malla
         if (!IsSafeGround(next))
             next = from;
 
@@ -484,16 +483,16 @@ public class EnemyMovement : MonoBehaviour, IMovement
         wasBlocked = blocked;
     }
 
-    // ---------------- NUEVO: VACÍOS ----------------
+    // ---------------- VACÍOS ----------------
 
     /// <summary>¿Se puede estar parado acá? No tiene que ser un tile de vacío y tiene que estar sobre la malla.</summary>
     private bool IsSafeGround(Vector2 point)
     {
         RoomPathGrid grid = GetRoomGrid();
-        if (grid != null && grid.IsVoidTile(point)) // CAMBIADO: solo tiles de vacío (antes IsOverVoid)
+        if (grid != null && grid.IsVoidTile(point))
             return false;
 
-        // CAMBIADO: radio normal del NavMesh + distancia medida solo en X/Y (ignora la altura del bake)
+        // radio normal del NavMesh + distancia medida solo en X/Y (ignora la altura del bake)
         if (DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady)
         {
             if (!DungeonNavMesh.SampleWalkable(point, out Vector2 onMesh))
@@ -524,7 +523,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 if (!IsSafeGround(candidate))
                     continue;
 
-                if (DungeonNavMesh.SampleWalkable(candidate, out Vector2 onMesh) && IsSafeGround(onMesh)) // CAMBIADO: radio normal
+                if (DungeonNavMesh.SampleWalkable(candidate, out Vector2 onMesh) && IsSafeGround(onMesh))
                     candidate = onMesh;
 
                 rescued = candidate;
@@ -587,7 +586,6 @@ public class EnemyMovement : MonoBehaviour, IMovement
             if (!TryGetOverlappedRock(position, bodyRadius * 0.72f, out Collider2D rock))
                 return position;
 
-            // CAMBIADO: antes se usaba el centro del collider. Con colliders grandes (un tilemap, una pared larga)
             // ese centro puede quedar en cualquier lado y empujaba al enemigo en la dirección equivocada.
             // Ahora se usa el punto del borde más cercano; el centro queda solo de respaldo.
             Vector2 away = position - rock.ClosestPoint(position);
@@ -616,12 +614,11 @@ public class EnemyMovement : MonoBehaviour, IMovement
                     if (TryGetOverlappedRock(candidate, bodyRadius * 0.55f, out _))
                         continue;
 
-                    if (!IsSafeGround(candidate)) // NUEVO: nunca lo saca de la piedra hacia un vacío
+                    if (!IsSafeGround(candidate))
                         continue;
 
                     if (DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady)
                     {
-                        // CAMBIADO: antes buscaba con radio 0.3 y, por la altura del bake, casi nunca encontraba la malla.
                         // Ahora radio normal + distancia plana.
                         if (!DungeonNavMesh.SampleWalkable(candidate, out Vector2 onMesh)
                             || (onMesh - candidate).sqrMagnitude > 0.3f * 0.3f)
@@ -639,7 +636,6 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
             if (!freed)
             {
-                // CAMBIADO: antes lo empujaba igual, sin mirar dónde caía. Como esto corre en cada paso,
                 // lo iba arrastrando frame a frame hasta afuera del mapa (el bug de la rata y el vacío).
                 Vector2 pushed = position + away * (bodyRadius + 0.05f);
                 return IsSafeGround(pushed) ? pushed : position;
@@ -663,7 +659,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 continue;
             if (col.transform == transform || col.transform.IsChildOf(transform))
                 continue;
-            if (IsTerrainCollider(col)) // NUEVO: el vacío no es una piedra (lo maneja la malla)
+            if (IsTerrainCollider(col))
                 continue;
 
             rock = col;
@@ -696,7 +692,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 away = Vector2.up;
 
             Vector2 pushed = from + away.normalized * travel;
-            return IsSafeGround(pushed) ? pushed : from; // CAMBIADO: no lo empuja hacia un vacío
+            return IsSafeGround(pushed) ? pushed : from;
         }
 
         Vector2 step = next - from;

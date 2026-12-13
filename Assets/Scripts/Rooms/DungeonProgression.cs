@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// CAMBIADO (archivo completo): ya NO es un componente (sacalo del GameObject del DungeonManager).
+// ya NO es un componente (sacalo del GameObject del DungeonManager).
 // Solo lleva la cuenta de rooms generadas en el nivel actual y decide cuándo toca Shop y Boss.
 // El largo de cada nivel viene del DungeonFloorConfig (roomsBeforeShop / roomsBeforeBoss).
 public class DungeonProgression
@@ -10,21 +10,21 @@ public class DungeonProgression
     private bool bossSpawned;
     private int roomsBeforeShop = 7;
     private int roomsBeforeBoss = 5;
-    private int extraRoomsAfterBoss;     // NUEVO
-    private int normalRoomsAfterBoss;    // NUEVO
+    private int extraRoomsAfterBoss;
+    private int normalRoomsAfterBoss;
 
     /// <summary>
-    /// NUEVO: false cuando el nivel ya llegó a su tope (salió el boss y se usaron las rooms extra).
+    /// False cuando el nivel ya llegó a su tope (salió el boss y se usaron las rooms extra).
     /// Antes no existía y el nivel crecía para siempre mientras se exploraba.
     /// </summary>
     public bool CanCreateNormalRoom => !bossSpawned || normalRoomsAfterBoss < extraRoomsAfterBoss;
 
     /// <summary>Se llama al empezar cada nivel con los valores de su FloorConfig.</summary>
-    public void Configure(int beforeShop, int beforeBoss, bool hasShop, int extraAfterBoss = 0) // CAMBIADO: + extraAfterBoss
+    public void Configure(int beforeShop, int beforeBoss, bool hasShop, int extraAfterBoss = 0)
     {
         currentNormalRoomsCount = 0;
-        normalRoomsAfterBoss = 0;                         // NUEVO
-        extraRoomsAfterBoss = Mathf.Max(0, extraAfterBoss); // NUEVO
+        normalRoomsAfterBoss = 0;
+        extraRoomsAfterBoss = Mathf.Max(0, extraAfterBoss);
         bossSpawned = false;
         roomsBeforeShop = Mathf.Max(1, beforeShop);
         roomsBeforeBoss = Mathf.Max(1, beforeBoss);
@@ -54,7 +54,7 @@ public class DungeonProgression
         switch (roomType)
         {
             case RoomType.Normal:
-                if (bossSpawned) normalRoomsAfterBoss++; // CAMBIADO: después del boss cuenta contra el tope
+                if (bossSpawned) normalRoomsAfterBoss++;
                 else currentNormalRoomsCount++;
                 break;
 

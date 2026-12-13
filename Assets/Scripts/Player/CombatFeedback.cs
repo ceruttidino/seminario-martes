@@ -1,18 +1,17 @@
-using UnityEngine; // CAMBIADO: ya no hace falta System.Collections (no hay corrutina)
+using UnityEngine;
 
-// NUEVO (archivo completo)
 // Centraliza el "juice" del combate: camera shake, camera kick,
 // partículas de impacto y sonido de impacto.
-// CAMBIADO: el HIT STOP ahora lo hace HitStopManager (se crea solo, no depende de esta escena).
+// el HIT STOP ahora lo hace HitStopManager (se crea solo, no depende de esta escena).
 // HitStop() e IsHitStopped siguen existiendo para no romper a los scripts que ya los usan.
 // Poner UNO por escena (por ejemplo en un GameObject "CombatFeedback").
 [DefaultExecutionOrder(1000)] // corre después de los scripts de cámara
 public class CombatFeedback : MonoBehaviour
 {
     public static CombatFeedback Instance { get; private set; }
-    public static bool IsHitStopped => HitStopManager.IsActive; // CAMBIADO: ahora lo informa HitStopManager
+    public static bool IsHitStopped => HitStopManager.IsActive;
 
-    // ELIMINADO: los campos de Hit Stop (hitStopEnabled, maxHitStop, hitStopTimeScale). Ahora están en HitStopManager.
+    // los campos de Hit Stop (hitStopEnabled, maxHitStop, hitStopTimeScale). Ahora están en HitStopManager.
 
     [Header("Camera Shake")]
     [Tooltip("Ideal: la Main Camera como HIJA de un 'CameraRig'. Tu script de rooms mueve el rig, esto sacude la cámara.")]
@@ -43,7 +42,7 @@ public class CombatFeedback : MonoBehaviour
     private Vector3 lastPosOffset;
     private float lastAngle;
 
-    // ELIMINADO: hitStopEndRealtime y timeScaleBeforeHitStop
+    // hitStopEndRealtime y timeScaleBeforeHitStop
     private float lastHitSoundTime = -999f;
 
     private void Awake()
@@ -64,7 +63,7 @@ public class CombatFeedback : MonoBehaviour
 
     private void OnDestroy()
     {
-        // CAMBIADO: el timeScale ya no se toca acá (lo maneja HitStopManager)
+        // el timeScale ya no se toca acá (lo maneja HitStopManager)
         if (Instance == this)
             Instance = null;
     }
@@ -74,7 +73,7 @@ public class CombatFeedback : MonoBehaviour
     /// <summary>Congela el juego unos milisegundos. Si ya hay uno activo, lo extiende (no se apilan).</summary>
     public void HitStop(float duration)
     {
-        HitStopManager.Play(duration); // CAMBIADO: delega en HitStopManager (ELIMINADO: HitStopRoutine)
+        HitStopManager.Play(duration);
     }
 
     // ---------------- CAMERA ----------------

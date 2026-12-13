@@ -214,6 +214,9 @@ public class ItemInspectCard : MonoBehaviour
         if (string.IsNullOrEmpty(text))
             return "";
 
-        return text.Replace("+", "<color=#8DFF9A>+</color>").Replace("-", "<color=#FF8A8A>-</color>");
+        return System.Text.RegularExpressions.Regex.Replace(
+            text,
+            @"(?<=^|\s)[+-]",
+            match => match.Value == "+" ? "<color=#8DFF9A>+</color>" : "<color=#FF8A8A>-</color>");
     }
 }

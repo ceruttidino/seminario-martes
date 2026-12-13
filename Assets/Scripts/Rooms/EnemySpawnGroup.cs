@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// NUEVO (archivo completo)
 // Un "grupo" de enemigos dentro de una room: qué enemigo, cuántos y dónde aparecen.
 // RoomInstance tiene una lista de estos, así una room puede mezclar varios tipos.
 [System.Serializable]

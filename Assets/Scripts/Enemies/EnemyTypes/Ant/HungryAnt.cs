@@ -32,13 +32,13 @@ public class HungryAnt : MonoBehaviour
     [SerializeField] private float minStillTime = 1.2f;
     [SerializeField] private float maxStillTime = 2.4f;
 
-    [Header("Decisiones de movimiento")] // NUEVO
+    [Header("Decisiones de movimiento")]
     [Tooltip("Distancia a las paredes que la hormiga no elige como destino. Sin esto, los tramos de 6-7 tiles casi siempre terminaban en un borde o una esquina.")]
-    [SerializeField] private float edgeMargin = 1f; // NUEVO
+    [SerializeField] private float edgeMargin = 1f;
     [Tooltip("Cada cuánto revisa si quedó trabada mientras camina.")]
-    [SerializeField] private float stuckCheckTime = 0.4f; // NUEVO
+    [SerializeField] private float stuckCheckTime = 0.4f;
     [Tooltip("Si en ese tiempo avanzó menos que esto, está trabada: corta el tramo y elige otra dirección.")]
-    [SerializeField] private float stuckMinDistance = 0.12f; // NUEVO
+    [SerializeField] private float stuckMinDistance = 0.12f;
 
     [Header("Deteccion y ataque (GDD)")]
     [Tooltip("GDD: rango de deteccion de 1.5 metros.")]
@@ -115,7 +115,7 @@ public class HungryAnt : MonoBehaviour
     private Vector2 lastPosition;
     private WalkFacing facing = WalkFacing.Front;
 
-    // NUEVO: decisiones de movimiento
+    // decisiones de movimiento
     private HitReaction hitReaction;
     private float bodyRadius = 0.3f;
     private Vector2 lastWanderDir;     // hacia dónde fue el último tramo (para no ir y volver)
@@ -163,7 +163,7 @@ public class HungryAnt : MonoBehaviour
         if (legacyAnimator != null)
             legacyAnimator.enabled = false;
 
-        // NUEVO: tamaño real del cuerpo y capas que bloquean (las mismas que usa EnemyMovement)
+        // tamaño real del cuerpo y capas que bloquean (las mismas que usa EnemyMovement)
         hitReaction = GetComponent<HitReaction>();
         if (bodyCollider != null)
             bodyRadius = Mathf.Clamp(Mathf.Max(bodyCollider.bounds.extents.x, bodyCollider.bounds.extents.y), 0.2f, 0.55f);
@@ -364,8 +364,8 @@ public class HungryAnt : MonoBehaviour
         state = AntState.Wandering;
         wanderTravelled = 0f;
         lastPosition = rb != null ? rb.position : (Vector2)transform.position;
-        stuckCheckPos = lastPosition; // NUEVO
-        stuckTimer = 0f;              // NUEVO
+        stuckCheckPos = lastPosition;
+        stuckTimer = 0f;
 
         // Tiempo maximo del tramo (por si se traba): el doble de lo que tardaria + un margen.
         stateTimer = (wanderDistance / Mathf.Max(0.1f, wanderSpeed)) * 2f + 1.5f;
@@ -393,7 +393,7 @@ public class HungryAnt : MonoBehaviour
             return;
         }
 
-        // NUEVO: si no avanza (pared, piedra, otro enemigo), no se queda empujando: corta el tramo,
+        // si no avanza (pared, piedra, otro enemigo), no se queda empujando: corta el tramo,
         // se frena un instante y el próximo tramo evita esa dirección.
         if (CheckStuck(position, dt))
         {
@@ -625,7 +625,6 @@ public class HungryAnt : MonoBehaviour
     }
     // ================================================================= movimiento autonomo
 
-    // CAMBIADO: antes agarraba el PRIMER destino que encontraba (y si caía afuera lo "pegaba" al borde de la malla,
     // por eso terminaba en bordes y esquinas). Ahora prueba muchos destinos, descarta los malos y se queda con el mejor:
     //  - tiene que quedar lejos de las paredes (zona segura de la room),
     //  - el cuerpo entero tiene que pasar en línea recta (no solo una línea finita que roza las piedras),
@@ -718,7 +717,7 @@ public class HungryAnt : MonoBehaviour
         return false;
     }
 
-    // NUEVO: interior de la room (el del NavMesh) achicado por el margen + el tamaño del cuerpo
+    // interior de la room (el del NavMesh) achicado por el margen + el tamaño del cuerpo
     private bool TryGetSafeArea(out Rect safe)
     {
         safe = default;
@@ -744,7 +743,7 @@ public class HungryAnt : MonoBehaviour
         return true;
     }
 
-    // NUEVO: 0 = pegado al borde de la zona segura, 1 = en el medio
+    // 0 = pegado al borde de la zona segura, 1 = en el medio
     private static float Clearance01(Vector2 point, Rect safe)
     {
         float toEdge = Mathf.Min(
@@ -755,7 +754,7 @@ public class HungryAnt : MonoBehaviour
         return Mathf.Clamp01(toEdge / half);
     }
 
-    // NUEVO: ¿pasa el cuerpo ENTERO de 'from' a 'to' en línea recta?
+    // ¿pasa el cuerpo ENTERO de 'from' a 'to' en línea recta?
     private bool BodyPathIsClear(Vector2 from, Vector2 to, RoomPathGrid grid)
     {
         bool navReady = DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady;
@@ -800,7 +799,7 @@ public class HungryAnt : MonoBehaviour
         return true;
     }
 
-    // NUEVO: true si en el último 'stuckCheckTime' casi no avanzó
+    // true si en el último 'stuckCheckTime' casi no avanzó
     private bool CheckStuck(Vector2 position, float dt)
     {
         // Golpeada o empujada no cuenta como trabada

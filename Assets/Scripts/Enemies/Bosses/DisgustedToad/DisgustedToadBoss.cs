@@ -44,11 +44,11 @@ public class DisgustedToadBoss : BossBase
     [SerializeField] private float landingDamageRadiusTiles = 1.1f;
     [SerializeField] private int landingDamage = 1;
     [SerializeField] private bool invulnerableInAir = true;
-    [SerializeField] private int contactDamage = 1;                 // NUEVO
+    [SerializeField] private int contactDamage = 1;
     [Tooltip("Distancia extra al borde del cuerpo para el daño por contacto.")]
-    [SerializeField] private float contactRangeTiles = 0.4f;        // NUEVO
+    [SerializeField] private float contactRangeTiles = 0.4f;
     [Tooltip("Cuánto separa al jugador del borde del cuerpo si le cae encima.")]
-    [SerializeField] private float landingPushMargin = 0.35f;       // NUEVO
+    [SerializeField] private float landingPushMargin = 0.35f;
 
     [Header("Ataque 2 - Lengua")]
     [SerializeField] private ToadTongue tongue;
@@ -67,8 +67,8 @@ public class DisgustedToadBoss : BossBase
     [SerializeField] private float slimeFlightTime = 0.8f;
     [SerializeField] private float afterSpitRecovery = 0.6f;
 
-    [Header("Debug")]                                        // NUEVO
-    [SerializeField] private bool logAttackChoice = true;    // NUEVO
+    [Header("Debug")]
+    [SerializeField] private bool logAttackChoice = true;
 
     private Vector3 baseVisualPos = Vector3.zero;
     private Vector3 baseVisualScale = Vector3.one;
@@ -175,16 +175,16 @@ public class DisgustedToadBoss : BossBase
     {
         if (player == null || tongue == null)
         {
-            if (logAttackChoice) // NUEVO
+            if (logAttackChoice)
                 Debug.Log($"[Toad] Baba: {(player == null ? "no encontró al jugador" : "no tiene ToadTongue asignada")}");
             return ToadAttackType.SlimeBurst;
         }
 
         float distance = Vector2.Distance(rb.position, player.position);
-        float threshold = tongueMinDistanceTiles * tileSize;                                                     // CAMBIADO
-        ToadAttackType chosen = distance >= threshold ? ToadAttackType.TongueLash : ToadAttackType.SlimeBurst;   // CAMBIADO
+        float threshold = tongueMinDistanceTiles * tileSize;
+        ToadAttackType chosen = distance >= threshold ? ToadAttackType.TongueLash : ToadAttackType.SlimeBurst;
 
-        if (logAttackChoice) // NUEVO
+        if (logAttackChoice)
             Debug.Log($"[Toad] Distancia: {distance:F1} u ({distance / tileSize:F1} tiles). Lengua desde {threshold:F1} u → {chosen}");
 
         return chosen;
@@ -206,7 +206,7 @@ public class DisgustedToadBoss : BossBase
             float t = 0f;
             while (t < landingRecovery && !isDead)
             {
-                TryContactDamage(); // CAMBIADO: antes enemyAttack.TryAttack() cada frame, sin control de apilado
+                TryContactDamage();
                 t += Time.deltaTime;
                 yield return null;
             }
@@ -303,7 +303,7 @@ public class DisgustedToadBoss : BossBase
         if (shadow != null && !airborne) shadow.localScale = baseShadowScale;
     }
 
-    private void TryLandingDamage(Vector2 landPosition) // CAMBIADO
+    private void TryLandingDamage(Vector2 landPosition)
     {
         if (player == null) return;
 
@@ -313,10 +313,9 @@ public class DisgustedToadBoss : BossBase
         if (landingDamage > 0)
             BossPlayerUtils.DamagePlayer(player.gameObject, landingDamage);
 
-        PushPlayerOut(landPosition); // NUEVO: que no quede atrapado debajo del sapo
+        PushPlayerOut(landPosition);
     }
 
-    // NUEVO
     private void TryContactDamage()
     {
         if (player == null || contactDamage <= 0 || isAirborne) return;
@@ -326,7 +325,6 @@ public class DisgustedToadBoss : BossBase
             BossPlayerUtils.DamagePlayer(player.gameObject, contactDamage);
     }
 
-    // NUEVO
     private void PushPlayerOut(Vector2 center)
     {
         Rigidbody2D playerRb = player.GetComponent<Rigidbody2D>();
@@ -349,7 +347,6 @@ public class DisgustedToadBoss : BossBase
         }
     }
 
-    // NUEVO
     private float GetBodyRadius()
     {
         CircleCollider2D circle = bodyCollider as CircleCollider2D;
@@ -570,7 +567,7 @@ public class DisgustedToadBoss : BossBase
         return room != null ? room.transform : transform.parent;
     }
 
-    // NUEVO: seleccioná el sapo en la escena para ver los rangos
+    // seleccioná el sapo en la escena para ver los rangos
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1f, 0.3f, 0.6f);   // rosa: distancia mínima para la lengua

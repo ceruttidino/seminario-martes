@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// CAMBIADO (archivo completo): un solo sistema de rooms.
+// un solo sistema de rooms.
 // Todo lo que sale en cada nivel se define en los DungeonFloorConfig de la lista "Floors".
 // Se sacaron: las listas generales de rooms (start, normales, shop, bosses, boss final, challenges, buff),
 // el filtro por 'level', maxFloor y la referencia al componente DungeonProgression.
@@ -15,7 +15,7 @@ public class DungeonManager : MonoBehaviour
     [SerializeField] private Transform roomParent;
     [SerializeField] private ScreenFader screenFader;
 
-    [Header("Niveles")] // CAMBIADO: única configuración de rooms
+    [Header("Niveles")]
     [Tooltip("Un FloorConfig por nivel, en orden (elemento 0 = nivel 1). La cantidad de elementos define cuántos niveles tiene el juego.")]
     [SerializeField] private List<DungeonFloorConfig> floors = new List<DungeonFloorConfig>();
 
@@ -25,7 +25,7 @@ public class DungeonManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private MinimapUI minimapUI;
 
-    private readonly DungeonProgression progression = new DungeonProgression(); // CAMBIADO: ya no es un componente
+    private readonly DungeonProgression progression = new DungeonProgression();
 
     private DungeonLayout dungeonLayout;
     private RoomNode currentNode;
@@ -41,7 +41,7 @@ public class DungeonManager : MonoBehaviour
     private readonly List<RoomInformation> usedBosses = new List<RoomInformation>();
 
     public int CurrentFloor => currentFloor;
-    public int MaxFloor => Mathf.Max(1, floors != null ? floors.Count : 0); // CAMBIADO: la cantidad de niveles manda
+    public int MaxFloor => Mathf.Max(1, floors != null ? floors.Count : 0);
     public bool IsFinalFloor => currentFloor >= MaxFloor;
     public RoomInstance CurrentRoom => currentRoomInstance;
 
@@ -96,17 +96,17 @@ public class DungeonManager : MonoBehaviour
         if (config.startRoom == null)
             return;
 
-        progression.Configure(config.roomsBeforeShop, config.roomsBeforeBoss, config.shopRoom != null, config.extraRoomsAfterBoss); // CAMBIADO: + tope después del boss
+        progression.Configure(config.roomsBeforeShop, config.roomsBeforeBoss, config.shopRoom != null, config.extraRoomsAfterBoss);
 
         RoomInformation boss = PickBoss(config);
 
         dungeonLayout = new DungeonLayout();
         dungeonLayout.Build(config.startRoom, config.normalRooms, config.shopRoom, boss, config.challengeRooms, config.buffRoom);
 
-        // NUEVO: rooms conectoras (sin enemigos). Se sortea cuántas salen en este nivel, entre el mínimo y el máximo.
+        // rooms conectoras (sin enemigos). Se sortea cuántas salen en este nivel, entre el mínimo y el máximo.
         dungeonLayout.SetConnectorRooms(config.connectorRooms, config.RollConnectorCount(), config.minConnectorRooms, config.ExpectedNormalRooms);
         Debug.Log($"[DungeonManager] {config.floorName}: van a salir {dungeonLayout.ConnectorTarget} room(s) conectora(s) " +
-                  $"(mín {config.minConnectorRooms}, máx {config.maxConnectorRooms}).", config); // NUEVO
+                  $"(mín {config.minConnectorRooms}, máx {config.maxConnectorRooms}).", config);
 
         currentNode = dungeonLayout.StartNode;
         currentNode.isCurrentRoom = true;
@@ -123,7 +123,6 @@ public class DungeonManager : MonoBehaviour
             currentNode.spawnedInstance.ConfigureDoors(currentNode);
     }
 
-    // CAMBIADO: antes la primera room se creaba siempre por arriba. Ahora usa Up si la start room
     // la tiene y si no, cualquier otra puerta de la start room.
     private RoomNode CreateFirstRoom(RoomInformation startRoom)
     {
@@ -153,7 +152,7 @@ public class DungeonManager : MonoBehaviour
         return null;
     }
 
-    // CAMBIADO: un solo método para elegir boss (antes había boss por defecto, pool y boss final aparte).
+    // un solo método para elegir boss (antes había boss por defecto, pool y boss final aparte).
     private RoomInformation PickBoss(DungeonFloorConfig config)
     {
         List<RoomInformation> pool = new List<RoomInformation>();
@@ -458,13 +457,13 @@ public class DungeonManager : MonoBehaviour
 
             RoomType type = progression.GetNextRoomType();
 
-            // NUEVO: si el nivel ya llegó a su tope, no se crean más rooms normales (esa puerta queda cerrada)
+            // si el nivel ya llegó a su tope, no se crean más rooms normales (esa puerta queda cerrada)
             if (type == RoomType.Normal && !progression.CanCreateNormalRoom)
                 continue;
 
             RoomNode newNode = dungeonLayout.CreateNextRoom(node, dir, type, out bool createdNew);
 
-            if (newNode == null && progression.CanCreateNormalRoom) // CAMBIADO: el respaldo a Normal también respeta el tope
+            if (newNode == null && progression.CanCreateNormalRoom)
                 newNode = dungeonLayout.CreateNextRoom(node, dir, RoomType.Normal, out createdNew);
 
             if (newNode != null && createdNew)
@@ -486,9 +485,9 @@ public class DungeonManager : MonoBehaviour
         bool bossMissing = !progression.HasSpawnedBoss();
         bool challengeMissing = HasPendingChallenges() && !challengeSpawned;
         bool buffMissing = config != null && config.buffRoom != null && !buffRoomSpawned;
-        bool connectorMissing = dungeonLayout != null && dungeonLayout.ConnectorsBelowMinimum; // NUEVO
+        bool connectorMissing = dungeonLayout != null && dungeonLayout.ConnectorsBelowMinimum;
 
-        return shopMissing || bossMissing || challengeMissing || buffMissing || connectorMissing; // CAMBIADO: + connectorMissing
+        return shopMissing || bossMissing || challengeMissing || buffMissing || connectorMissing;
     }
 
     /// <summary>
@@ -506,12 +505,11 @@ public class DungeonManager : MonoBehaviour
         if (!challengeSpawned)
             TryForceChallengeRoom();
 
-        // NUEVO: si el nivel ya llegó a su largo (toca el boss) y todavía no salió el mínimo de conectoras, se fuerzan.
+        // si el nivel ya llegó a su largo (toca el boss) y todavía no salió el mínimo de conectoras, se fuerzan.
         // Antes de eso no se fuerzan: así salen repartidas por el nivel y no todas pegadas al principio.
         if (dungeonLayout.ConnectorsBelowMinimum && (progression.IsBossDue || progression.HasSpawnedBoss()))
             TryForceConnectorRooms();
 
-        // CAMBIADO: antes el boss se forzaba con 10 rooms fijas. Ahora cuando el nivel ya llegó a su largo.
         if (progression.IsBossDue)
             TryAttachEssential(RoomType.Boss, farthestFirst: true);
     }
@@ -543,7 +541,7 @@ public class DungeonManager : MonoBehaviour
         return false;
     }
 
-    // NUEVO: cuelga conectoras de puertas libres hasta llegar al mínimo del nivel
+    // cuelga conectoras de puertas libres hasta llegar al mínimo del nivel
     private void TryForceConnectorRooms()
     {
         foreach (RoomNode host in HostsForEssentials(farthestFirst: false))

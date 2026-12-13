@@ -69,7 +69,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         if (GetComponent<PlayerWalkableClamp>() == null)
             gameObject.AddComponent<PlayerWalkableClamp>();
 
-        if (hurtFeedback == null) // NUEVO: lo busca solo si te olvidaste de asignarlo
+        if (hurtFeedback == null)
             hurtFeedback = GetComponent<PlayerHurtFeedback>();
 
         if (animator == null)
@@ -118,12 +118,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         UpdateHearts(playerHealth);
         GameMetrics.PlayerDamaged(damage, LastDamageSource != null ? LastDamageSource.Name : "unknown", playerHealth, playerMaxHealth);
 
-        // CAMBIADO: si está el PlayerHurtFeedback, él hace el feedback visual (silueta + parpadeo).
+        // si está el PlayerHurtFeedback, él hace el feedback visual (silueta + parpadeo).
         // Antes los dos titilaban a la vez durante todos los iFrames y se pisaban.
         if (damageFlash != null && hurtFeedback == null)
             damageFlash.Flash(iFrames);
 
-        // CAMBIADO: antes solo era CameraShake.Play(). Ahora, si está el PlayerHurtFeedback,
         // hace hit stop + shake + knockback + parpadeo (y no se sacude la cámara dos veces).
         // Se llama ANTES de Die() para que el feedback de muerte salga antes de desactivar los controles.
         bool lethal = playerHealth <= 0;
@@ -133,7 +132,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
             CameraShake.Play();
 
         CancelInvoke(nameof(DesInvul));
-        if (lethal) // CAMBIADO: usa la variable de arriba (mismo resultado que antes)
+        if (lethal)
         {
             Die();
         }
@@ -198,8 +197,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
     {
         if (TryGetComponent<PlayerMovement>(out var movement)) movement.enabled = false;
         if (TryGetComponent<PlayerAttack>(out var attack)) attack.enabled = false;
-        if (TryGetComponent<QuickAttack>(out var quick)) quick.enabled = false;   // NUEVO
-        if (TryGetComponent<AreaAttack>(out var area)) area.enabled = false;      // NUEVO
+        if (TryGetComponent<QuickAttack>(out var quick)) quick.enabled = false;
+        if (TryGetComponent<AreaAttack>(out var area)) area.enabled = false;
         if (TryGetComponent<PlayerDash>(out var dash)) dash.enabled = false;
         if (TryGetComponent<PlayerAim>(out var aim)) aim.enabled = false;
 

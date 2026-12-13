@@ -9,7 +9,7 @@ public class VictoryManager : MonoBehaviour
 
     [Header("Scenes")]
     [Tooltip("Nombre exacto de la escena del menú principal (tiene que estar en Build Settings).")]
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string mainMenuSceneName = "Main Menu";
 
     [Header("Victory UI (pisos intermedios)")]
     [SerializeField] private GameObject victoryScreen;
@@ -123,6 +123,7 @@ public class VictoryManager : MonoBehaviour
 
         creditsScreen.SetActive(true);
         BringToFront(creditsScreen);
+        GameMetrics.CreditsOpened();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -151,6 +152,7 @@ public class VictoryManager : MonoBehaviour
 
         HideCredits();
         CloseVictoryHold();
+        GameMetrics.QuitRun("quit");
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
@@ -158,6 +160,7 @@ public class VictoryManager : MonoBehaviour
     {
         HideCredits();
         CloseVictoryHold();
+        GameMetrics.MarkRestart();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

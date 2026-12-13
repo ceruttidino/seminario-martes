@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// NUEVO (archivo completo)
 // Viñeta: los BORDES de la pantalla se tiñen de un color y se desvanecen. La usa PlayerHurtFeedback cuando
 // el player recibe daño: es la señal más clara de "me pegaron" aunque el mapache esté tapado por enemigos.
 //
