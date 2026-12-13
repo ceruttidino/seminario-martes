@@ -38,8 +38,8 @@ public sealed class SnakeVenomProjectile : MonoBehaviour
     private readonly Collider2D[] solidBuffer = new Collider2D[16];
 
     private TrailRenderer trailRenderer;
-    private float trailDuration = 0.3f;
-    private float trailWidth = 0.2f;
+    private float trailDuration = 0.15f;
+    private float trailWidth = 0.1f;
 
     public static SnakeVenomProjectile Spawn(Vector2 position, Vector2 direction, Sprite[] frames, float fps,
         float speed, float lifetime, float damage, PoisonousSnake owner, Transform parent)

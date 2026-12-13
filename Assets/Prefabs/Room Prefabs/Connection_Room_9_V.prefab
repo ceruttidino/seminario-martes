@@ -1411,7 +1411,7 @@ MonoBehaviour:
   rewardTable: {fileID: 0}
   rewardSpawnPoint: {fileID: 0}
   possibleRewards: []
-  chanceToSpawnReward: 40
+  chanceToSpawnReward: 0
   possibleRewardBuffs: []
 --- !u!114 &4435998333236701980
 MonoBehaviour:

@@ -18,10 +18,15 @@ public class ShopNPCBehabiour : MonoBehaviour
     float timer = 0;
     float timerCap;
 
+    //Animations
+    [SerializeField] private Animator animator;
+
     float areYouFine = 0;
 
     public void ChooseDialogue(string[] typeOfArray)
     {
+        animator.SetBool("isTalking", true);
+        animator.SetInteger("dialogueToPlay", Random.Range(1, 3)); //El que Programo random de unity es un jijoso, si es float el limite es inclusivo, pero si es int es exclusvo
         timer = 0;
         string chosenDialogue = typeOfArray[Random.Range(0, greetingDialogue.Length - 1)];
         while (currentDialogue == chosenDialogue)
@@ -37,6 +42,7 @@ public class ShopNPCBehabiour : MonoBehaviour
     {
         text = textPosition.GetComponent<TextMesh>();
         OnGreetingSay();
+
     }
 
     private void OnEnable()
@@ -56,7 +62,9 @@ public class ShopNPCBehabiour : MonoBehaviour
         }
         else if (timer <= timerCap + timeBetweenDialogues)
         {
+            
             text.text = " ";
+            animator.SetBool("isTalking", false);
         }
         else
         {
