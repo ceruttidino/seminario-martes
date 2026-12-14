@@ -1,0 +1,480 @@
+fileFormatVersion: 2
+guid: 2a0447a1fe497164f9a1ac1ad610dff3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6691640863416960434
+    second: TILEMAP - VACIO_0
+  - first:
+      213: -9034331802774110744
+    second: TILEMAP - VACIO_1
+  - first:
+      213: 2994123432601701332
+    second: TILEMAP - VACIO_2
+  - first:
+      213: -8524005437860320643
+    second: TILEMAP - VACIO_3
+  - first:
+      213: -3228777294966969425
+    second: TILEMAP - VACIO_4
+  - first:
+      213: 1744801146869381616
+    second: TILEMAP - VACIO_5
+  - first:
+      213: 6564042049180563336
+    second: TILEMAP - VACIO_6
+  - first:
+      213: 8834441706565231953
+    second: TILEMAP - VACIO_7
+  - first:
+      213: 8504922528158923027
+    second: TILEMAP - VACIO_8
+  - first:
+      213: -2262898348177060930
+    second: TILEMAP - VACIO_9
+  - first:
+      213: -2746804466486439694
+    second: TILEMAP - VACIO_10
+  - first:
+      213: -5696553087665095800
+    second: TILEMAP - VACIO_11
+  - first:
+      213: 8974646003855883603
+    second: TILEMAP - VACIO_12
+  - first:
+      213: -867271007882474086
+    second: TILEMAP - VACIO_13
+  - first:
+      213: 7760391278745506698
+    second: TILEMAP - VACIO_14
+  - first:
+      213: 199081409890142045
+    second: TILEMAP - VACIO_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 197
+        width: 58
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5c47459eb7ddc50800000000000000
+      internalID: 6691640863416960434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 132
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed72a0671b9f9280800000000000000
+      internalID: -9034331802774110744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 197
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbc5edf5634d8920800000000000000
+      internalID: 2994123432601701332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a66d46736a4b980800000000000000
+      internalID: -8524005437860320643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_4
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 197
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faba5a238241133d0800000000000000
+      internalID: -3228777294966969425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_6
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 197
+        width: 59
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88772284779281b50800000000000000
+      internalID: 6564042049180563336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_7
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 132
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15567bcdced3a9a70800000000000000
+      internalID: 8834441706565231953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 66
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31931257afd870670800000000000000
+      internalID: 8504922528158923027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_9
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 6
+        width: 58
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb861211f19890e0800000000000000
+      internalID: -2262898348177060930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_11
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 7
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b319df527c1f0b0800000000000000
+      internalID: -5696553087665095800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_13
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d8b230d95d6f3f0800000000000000
+      internalID: -867271007882474086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_14
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 66
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a835aaf60c272bb60800000000000000
+      internalID: 7760391278745506698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - VACIO_15
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 7
+        width: 59
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57c2edcc7743c200800000000000000
+      internalID: 199081409890142045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 965a72024b5204246aac8e50b31c0db0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TILEMAP - VACIO_0: 6691640863416960434
+      TILEMAP - VACIO_1: -9034331802774110744
+      TILEMAP - VACIO_10: -2746804466486439694
+      TILEMAP - VACIO_11: -5696553087665095800
+      TILEMAP - VACIO_12: 8974646003855883603
+      TILEMAP - VACIO_13: -867271007882474086
+      TILEMAP - VACIO_14: 7760391278745506698
+      TILEMAP - VACIO_15: 199081409890142045
+      TILEMAP - VACIO_2: 2994123432601701332
+      TILEMAP - VACIO_3: -8524005437860320643
+      TILEMAP - VACIO_4: -3228777294966969425
+      TILEMAP - VACIO_5: 1744801146869381616
+      TILEMAP - VACIO_6: 6564042049180563336
+      TILEMAP - VACIO_7: 8834441706565231953
+      TILEMAP - VACIO_8: 8504922528158923027
+      TILEMAP - VACIO_9: -2262898348177060930
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1586 @@
+fileFormatVersion: 2
+guid: e8fd1165017ae434cb27ede5cdd1cc96
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -286240202665012199
+    second: TILEMAP - BOSQUE FLOOR3_0
+  - first:
+      213: 2843416032179247139
+    second: TILEMAP - BOSQUE FLOOR3_1
+  - first:
+      213: 4103233832245454205
+    second: TILEMAP - BOSQUE FLOOR3_2
+  - first:
+      213: -3475340986146004752
+    second: TILEMAP - BOSQUE FLOOR3_3
+  - first:
+      213: 4504601252919047980
+    second: TILEMAP - BOSQUE FLOOR3_4
+  - first:
+      213: -7500566790427173469
+    second: TILEMAP - BOSQUE FLOOR3_5
+  - first:
+      213: 3127840984631477915
+    second: TILEMAP - BOSQUE FLOOR3_6
+  - first:
+      213: 3442525628868798643
+    second: TILEMAP - BOSQUE FLOOR3_7
+  - first:
+      213: 155682934436384151
+    second: TILEMAP - BOSQUE FLOOR3_8
+  - first:
+      213: 3846829584939631537
+    second: TILEMAP - BOSQUE FLOOR3_9
+  - first:
+      213: -3534015763562963395
+    second: TILEMAP - BOSQUE FLOOR3_10
+  - first:
+      213: 6682534589393926208
+    second: TILEMAP - BOSQUE FLOOR3_11
+  - first:
+      213: -3762197814522870393
+    second: TILEMAP - BOSQUE FLOOR3_12
+  - first:
+      213: 6828635540394348555
+    second: TILEMAP - BOSQUE FLOOR3_13
+  - first:
+      213: 2072425111410760096
+    second: TILEMAP - BOSQUE FLOOR3_14
+  - first:
+      213: 2926425664810191223
+    second: TILEMAP - BOSQUE FLOOR3_15
+  - first:
+      213: -5905238701924537614
+    second: TILEMAP - BOSQUE FLOOR3_16
+  - first:
+      213: 7409002472711879593
+    second: TILEMAP - BOSQUE FLOOR3_17
+  - first:
+      213: 8893835484189880065
+    second: TILEMAP - BOSQUE FLOOR3_18
+  - first:
+      213: 2191323375800336954
+    second: TILEMAP - BOSQUE FLOOR3_19
+  - first:
+      213: 950917146282731284
+    second: TILEMAP - BOSQUE FLOOR3_20
+  - first:
+      213: 8666730049726825886
+    second: TILEMAP - BOSQUE FLOOR3_21
+  - first:
+      213: -1175228304735916734
+    second: TILEMAP - BOSQUE FLOOR3_22
+  - first:
+      213: -3923171260265554739
+    second: TILEMAP - BOSQUE FLOOR3_23
+  - first:
+      213: -2139149597643446659
+    second: TILEMAP - BOSQUE FLOOR3_24
+  - first:
+      213: -4476307552946795890
+    second: TILEMAP - BOSQUE FLOOR3_25
+  - first:
+      213: -5566601741119397809
+    second: TILEMAP - BOSQUE FLOOR3_26
+  - first:
+      213: 8744306720640551037
+    second: TILEMAP - BOSQUE FLOOR3_27
+  - first:
+      213: -7939835584882157284
+    second: TILEMAP - BOSQUE FLOOR3_28
+  - first:
+      213: 8193965520660618978
+    second: TILEMAP - BOSQUE FLOOR3_29
+  - first:
+      213: -6625061254834127537
+    second: TILEMAP - BOSQUE FLOOR3_30
+  - first:
+      213: -59700246999627103
+    second: TILEMAP - BOSQUE FLOOR3_31
+  - first:
+      213: -7058616617083011976
+    second: TILEMAP - BOSQUE FLOOR3_32
+  - first:
+      213: 2748922359286076747
+    second: TILEMAP - BOSQUE FLOOR3_33
+  - first:
+      213: 5633718058466310951
+    second: TILEMAP - BOSQUE FLOOR3_34
+  - first:
+      213: -5960156071266747154
+    second: TILEMAP - BOSQUE FLOOR3_35
+  - first:
+      213: -6827031660097585421
+    second: TILEMAP - BOSQUE FLOOR3_36
+  - first:
+      213: 1145189607827915494
+    second: TILEMAP - BOSQUE FLOOR3_37
+  - first:
+      213: -4910778143556843783
+    second: TILEMAP - BOSQUE FLOOR3_38
+  - first:
+      213: -8952999491099838042
+    second: TILEMAP - BOSQUE FLOOR3_39
+  - first:
+      213: -9219343917009584561
+    second: TILEMAP - BOSQUE FLOOR3_40
+  - first:
+      213: -8329280613265321552
+    second: TILEMAP - BOSQUE FLOOR3_41
+  - first:
+      213: -3034098131755217950
+    second: TILEMAP - BOSQUE FLOOR3_42
+  - first:
+      213: 3391662744438016548
+    second: TILEMAP - BOSQUE FLOOR3_43
+  - first:
+      213: -4158125327226758121
+    second: TILEMAP - BOSQUE FLOOR3_44
+  - first:
+      213: 3927257241148078612
+    second: TILEMAP - BOSQUE FLOOR3_45
+  - first:
+      213: -5867536355542855305
+    second: TILEMAP - BOSQUE FLOOR3_46
+  - first:
+      213: -5231781193297540335
+    second: TILEMAP - BOSQUE FLOOR3_47
+  - first:
+      213: -8714872465402715952
+    second: TILEMAP - BOSQUE FLOOR3_48
+  - first:
+      213: 3341794800880751823
+    second: TILEMAP - BOSQUE FLOOR3_49
+  - first:
+      213: 2842538680215976391
+    second: TILEMAP - BOSQUE FLOOR3_50
+  - first:
+      213: -6248831853920841549
+    second: TILEMAP - BOSQUE FLOOR3_51
+  - first:
+      213: 7715595401416491826
+    second: TILEMAP - BOSQUE FLOOR3_52
+  - first:
+      213: -8587799075817579379
+    second: TILEMAP - BOSQUE FLOOR3_53
+  - first:
+      213: -7773714852774229689
+    second: TILEMAP - BOSQUE FLOOR3_54
+  - first:
+      213: 1392843713788824487
+    second: TILEMAP - BOSQUE FLOOR3_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91457bf5d02170cf0800000000000000
+      internalID: -286240202665012199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328d1b2f0d7d57720800000000000000
+      internalID: 2843416032179247139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_2
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75ea593e6d91f830800000000000000
+      internalID: 4103233832245454205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0696749cb15cfc0800000000000000
+      internalID: -3475340986146004752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27f40f19fe838e30800000000000000
+      internalID: 4504601252919047980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_5
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad1f7a6e32a8e790800000000000000
+      internalID: -7500566790427173469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_6
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b960ed2bdc2586b20800000000000000
+      internalID: 3127840984631477915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b827e6f1de46cf20800000000000000
+      internalID: 3442525628868798643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_8
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dcba4ddc8192200800000000000000
+      internalID: 155682934436384151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_9
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b34ac9402fa26530800000000000000
+      internalID: 3846829584939631537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_10
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3ed2361367a4fec0800000000000000
+      internalID: -3534015763562963395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_11
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048f510bdc12dbc50800000000000000
+      internalID: 6682534589393926208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_12
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7850d9a450df9cbc0800000000000000
+      internalID: -3762197814522870393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_13
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0010d528df24ce50800000000000000
+      internalID: 6828635540394348555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_14
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 392
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9dc3d98abb2cc10800000000000000
+      internalID: 2072425111410760096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_15
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 327
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779099423a0cc9820800000000000000
+      internalID: 2926425664810191223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa26e910b06c0ea0800000000000000
+      internalID: -5905238701924537614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab7bfd8e7012d660800000000000000
+      internalID: 7409002472711879593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_18
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fe6e550404d6b70800000000000000
+      internalID: 8893835484189880065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_19
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32c69a0005296e10800000000000000
+      internalID: 2191323375800336954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_20
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417a20b3b16523d00800000000000000
+      internalID: 950917146282731284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_21
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95cb2adf09664870800000000000000
+      internalID: 8666730049726825886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_22
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d2b3e5510c0bfe0800000000000000
+      internalID: -1175228304735916734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_23
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc99de46881e89c0800000000000000
+      internalID: -3923171260265554739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_24
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76ea0f46c63052e0800000000000000
+      internalID: -2139149597643446659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_25
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a45314ff5f0e1c0800000000000000
+      internalID: -4476307552946795890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_26
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40e186a5357fb2b0800000000000000
+      internalID: -5566601741119397809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_27
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7847d212a40a5970800000000000000
+      internalID: 8744306720640551037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_28
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19d7144a9900d190800000000000000
+      internalID: -7939835584882157284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_29
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee56c04a30d6b170800000000000000
+      internalID: 8193965520660618978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_30
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 262
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d786ac3ed0f04a0800000000000000
+      internalID: -6625061254834127537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_31
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 197
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa859011f6eb2ff0800000000000000
+      internalID: -59700246999627103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cf81db591ca0e90800000000000000
+      internalID: -7058616617083011976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4510644252262620800000000000000
+      internalID: 2748922359286076747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_34
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b7697b9bcfe2e40800000000000000
+      internalID: 5633718058466310951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_35
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecf146a1a5494da0800000000000000
+      internalID: -5960156071266747154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_36
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3feb98550e28141a0800000000000000
+      internalID: -6827031660097585421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_37
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e24d0f71e784ef00800000000000000
+      internalID: 1145189607827915494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_38
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6ca8efb4969dbb0800000000000000
+      internalID: -4910778143556843783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_39
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9bdbad56e80c380800000000000000
+      internalID: -8952999491099838042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_40
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e3c7cbd8f4e0080800000000000000
+      internalID: -9219343917009584561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_41
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1d5c3a963786c80800000000000000
+      internalID: -8329280613265321552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_42
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebcd0313d7b4e5d0800000000000000
+      internalID: -3034098131755217950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_43
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a8728db4b911f20800000000000000
+      internalID: 3391662744438016548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_44
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c181bab0f5b46c0800000000000000
+      internalID: -4158125327226758121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_45
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a363047ab608630800000000000000
+      internalID: 3927257241148078612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_46
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7719d2da5c2529ea0800000000000000
+      internalID: -5867536355542855305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_47
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 67
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b4eee49baf467b0800000000000000
+      internalID: -5231781193297540335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_48
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d0a6d48aad8e0780800000000000000
+      internalID: -8714872465402715952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_49
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc49eb27aa0706e20800000000000000
+      internalID: 3341794800880751823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_50
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9b4968ed9b27720800000000000000
+      internalID: 2842538680215976391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_51
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b017ed5980b749a0800000000000000
+      internalID: -6248831853920841549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_52
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233411c732d431b60800000000000000
+      internalID: 7715595401416491826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_53
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c177b9d3202d880800000000000000
+      internalID: -8587799075817579379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_54
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749c63f37873e1490800000000000000
+      internalID: -7773714852774229689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TILEMAP - BOSQUE FLOOR3_55
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 2
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abc4046aff545310800000000000000
+      internalID: 1392843713788824487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 38057f576bed40a49a822e67f1d4845b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TILEMAP - BOSQUE FLOOR3_0: -286240202665012199
+      TILEMAP - BOSQUE FLOOR3_1: 2843416032179247139
+      TILEMAP - BOSQUE FLOOR3_10: -3534015763562963395
+      TILEMAP - BOSQUE FLOOR3_11: 6682534589393926208
+      TILEMAP - BOSQUE FLOOR3_12: -3762197814522870393
+      TILEMAP - BOSQUE FLOOR3_13: 6828635540394348555
+      TILEMAP - BOSQUE FLOOR3_14: 2072425111410760096
+      TILEMAP - BOSQUE FLOOR3_15: 2926425664810191223
+      TILEMAP - BOSQUE FLOOR3_16: -5905238701924537614
+      TILEMAP - BOSQUE FLOOR3_17: 7409002472711879593
+      TILEMAP - BOSQUE FLOOR3_18: 8893835484189880065
+      TILEMAP - BOSQUE FLOOR3_19: 2191323375800336954
+      TILEMAP - BOSQUE FLOOR3_2: 4103233832245454205
+      TILEMAP - BOSQUE FLOOR3_20: 950917146282731284
+      TILEMAP - BOSQUE FLOOR3_21: 8666730049726825886
+      TILEMAP - BOSQUE FLOOR3_22: -1175228304735916734
+      TILEMAP - BOSQUE FLOOR3_23: -3923171260265554739
+      TILEMAP - BOSQUE FLOOR3_24: -2139149597643446659
+      TILEMAP - BOSQUE FLOOR3_25: -4476307552946795890
+      TILEMAP - BOSQUE FLOOR3_26: -5566601741119397809
+      TILEMAP - BOSQUE FLOOR3_27: 8744306720640551037
+      TILEMAP - BOSQUE FLOOR3_28: -7939835584882157284
+      TILEMAP - BOSQUE FLOOR3_29: 8193965520660618978
+      TILEMAP - BOSQUE FLOOR3_3: -3475340986146004752
+      TILEMAP - BOSQUE FLOOR3_30: -6625061254834127537
+      TILEMAP - BOSQUE FLOOR3_31: -59700246999627103
+      TILEMAP - BOSQUE FLOOR3_32: -7058616617083011976
+      TILEMAP - BOSQUE FLOOR3_33: 2748922359286076747
+      TILEMAP - BOSQUE FLOOR3_34: 5633718058466310951
+      TILEMAP - BOSQUE FLOOR3_35: -5960156071266747154
+      TILEMAP - BOSQUE FLOOR3_36: -6827031660097585421
+      TILEMAP - BOSQUE FLOOR3_37: 1145189607827915494
+      TILEMAP - BOSQUE FLOOR3_38: -4910778143556843783
+      TILEMAP - BOSQUE FLOOR3_39: -8952999491099838042
+      TILEMAP - BOSQUE FLOOR3_4: 4504601252919047980
+      TILEMAP - BOSQUE FLOOR3_40: -9219343917009584561
+      TILEMAP - BOSQUE FLOOR3_41: -8329280613265321552
+      TILEMAP - BOSQUE FLOOR3_42: -3034098131755217950
+      TILEMAP - BOSQUE FLOOR3_43: 3391662744438016548
+      TILEMAP - BOSQUE FLOOR3_44: -4158125327226758121
+      TILEMAP - BOSQUE FLOOR3_45: 3927257241148078612
+      TILEMAP - BOSQUE FLOOR3_46: -5867536355542855305
+      TILEMAP - BOSQUE FLOOR3_47: -5231781193297540335
+      TILEMAP - BOSQUE FLOOR3_48: -8714872465402715952
+      TILEMAP - BOSQUE FLOOR3_49: 3341794800880751823
+      TILEMAP - BOSQUE FLOOR3_5: -7500566790427173469
+      TILEMAP - BOSQUE FLOOR3_50: 2842538680215976391
+      TILEMAP - BOSQUE FLOOR3_51: -6248831853920841549
+      TILEMAP - BOSQUE FLOOR3_52: 7715595401416491826
+      TILEMAP - BOSQUE FLOOR3_53: -8587799075817579379
+      TILEMAP - BOSQUE FLOOR3_54: -7773714852774229689
+      TILEMAP - BOSQUE FLOOR3_55: 1392843713788824487
+      TILEMAP - BOSQUE FLOOR3_6: 3127840984631477915
+      TILEMAP - BOSQUE FLOOR3_7: 3442525628868798643
+      TILEMAP - BOSQUE FLOOR3_8: 155682934436384151
+      TILEMAP - BOSQUE FLOOR3_9: 3846829584939631537
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
