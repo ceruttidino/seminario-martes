@@ -5,8 +5,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [SerializeField] private float maxHealth = 10;
     [SerializeField] private DamageFlash damageFlash;
 
+    [Header("Barra de vida")]
+    [Tooltip("Desactivar en los bosses (ya tienen su barra propia).")]
+    [SerializeField] private bool showHealthBar = true;
+    [SerializeField] private EnemyHealthBar.Settings healthBarSettings = new EnemyHealthBar.Settings();
+
     private float currentHealth;
     private bool isDead;
+    private EnemyHealthBar healthBar;
 
     private bool canTakeDamage = true;
 
@@ -59,6 +65,37 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             gameObject.AddComponent<EnemyBodyCollision>();
         }
+
+        if (showHealthBar)
+            CreateHealthBar();
+    }
+
+    private void CreateHealthBar()
+    {
+        float top = transform.position.y;
+        int sortingLayerID = 0;
+        bool foundLayer = false;
+
+        foreach (SpriteRenderer r in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (r == null || r.sprite == null) continue;
+            if (!foundLayer) { sortingLayerID = r.sortingLayerID; foundLayer = true; }
+            top = Mathf.Max(top, r.bounds.max.y);
+        }
+
+        float yOffset = healthBarSettings.autoHeight
+            ? (top - transform.position.y) + healthBarSettings.heightOffset
+            : healthBarSettings.heightOffset;
+
+        healthBar = EnemyHealthBar.Create(transform, healthBarSettings, yOffset, sortingLayerID, HealthFraction);
+    }
+
+    private float HealthFraction => maxHealth > 0f ? currentHealth / maxHealth : 0f;
+
+    private void OnDestroy()
+    {
+        if (healthBar != null)
+            Destroy(healthBar.gameObject);
     }
 
     private void Start()
@@ -82,6 +119,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         OnDamaged?.Invoke();
 
+        if (healthBar != null)
+        {
+            if (SuppressHitFeedback) healthBar.SetValueSilently(HealthFraction);
+            else healthBar.ShowHit(HealthFraction);
+        }
+
         if (!SuppressHitFeedback)
         {
             PlayHurtSfx();
@@ -101,6 +144,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         maxHealth = Mathf.Max(1f, newMaxHealth);
         currentHealth = maxHealth;
+        if (healthBar != null) healthBar.SetValueSilently(HealthFraction);
     }
 
     private void Die()
@@ -131,6 +175,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public void SetCurrentHealth(float value)
     {
         currentHealth = Mathf.Clamp(value, 0f, maxHealth);
+        if (healthBar != null) healthBar.SetValueSilently(HealthFraction);
     }
 
     public void SetDamageable(bool value)

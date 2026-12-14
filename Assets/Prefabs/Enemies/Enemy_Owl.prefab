@@ -290,6 +290,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
   damageFlash: {fileID: 8546525372491809007}
+  showHealthBar: 1
+  healthBarSettings:
+    size: {x: 0.8, y: 0.1}
+    borderThickness: 0.025
+    autoHeight: 1
+    heightOffset: 0.15
+    visibleTime: 4
+    fadeOutTime: 0.5
+    flashTime: 0.08
+    drainTime: 0.3
+    fillColor: {r: 0.85, g: 0.1, b: 0.1, a: 1}
+    flashColor: {r: 1, g: 1, b: 1, a: 1}
+    backgroundColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    borderSprite: {fileID: 0}
+    borderOnTop: 1
+    borderSpriteTint: {r: 1, g: 1, b: 1, a: 1}
+    sortingOrder: 500
   SuppressHitFeedback: 0
 --- !u!114 &-2046340648554966154
 MonoBehaviour:
@@ -328,6 +346,7 @@ MonoBehaviour:
   stuckDistanceThreshold: 0.15
   stuckTimeWindow: 0.25
   escapeDuration: 0.5
+  bounceOffPhysicsObstacles: 0
 --- !u!114 &8918091845439713338
 MonoBehaviour:
   m_ObjectHideFlags: 0
