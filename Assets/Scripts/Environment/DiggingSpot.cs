@@ -36,6 +36,7 @@ public class DiggingSpot : MonoBehaviour, IInteractable
 
     private bool isDug = false;
     private bool isPlayerNear = false;
+    private bool isHighlightVisible = false;
 
     private void Awake()
     {
@@ -77,18 +78,35 @@ public class DiggingSpot : MonoBehaviour, IInteractable
 
     public void ShowHighlight(bool show)
     {
-        if (isDug)
-        {
-            SetPromptVisible(false);
-            return;
-        }
-
-        isPlayerNear = show;
-        if (spriteRenderer != null)
-            spriteRenderer.color = show ? highlightColor : originalColor;
-
-        SetPromptVisible(show);
+        isPlayerNear = show && !isDug;
+        RefreshHighlight();
     }
+
+    private void Update()
+    {
+        if (isPlayerNear)
+            RefreshHighlight();
+    }
+
+    private void RefreshHighlight()
+    {
+        bool visible = isPlayerNear && !isDug && !RoomHasLivingEnemies();
+        if (visible == isHighlightVisible)
+            return;
+
+        isHighlightVisible = visible;
+        if (spriteRenderer != null)
+            spriteRenderer.color = visible ? highlightColor : originalColor;
+
+        SetPromptVisible(visible);
+    }
+
+    private bool RoomHasLivingEnemies()
+    {
+        RoomInstance room = GetComponentInParent<RoomInstance>();
+        return room != null && room.HasLivingEnemies();
+    }
+
 
     public void Interact()
     {
@@ -108,6 +126,7 @@ public class DiggingSpot : MonoBehaviour, IInteractable
             return;
 
         isDug = true;
+        isHighlightVisible = false;
         SetPromptVisible(false);
         if (spriteRenderer != null) spriteRenderer.color = originalColor;
 
@@ -259,6 +278,7 @@ public class DiggingSpot : MonoBehaviour, IInteractable
     private void DisableInteraction()
     {
         isPlayerNear = false;
+        isHighlightVisible = false;
         SetPromptVisible(false);
         ReleaseCollision();
 

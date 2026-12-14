@@ -18,6 +18,19 @@ public class PauseMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    private void Update()
+    {
+        if (!isPaused) return;
+
+        Gamepad gamepad = Gamepad.current;
+        if (gamepad == null || !gamepad.buttonEast.wasPressedThisFrame) return;
+
+        if (controlsPanel.activeSelf || settingsPanel.activeSelf)
+            PauseMainMenu();
+        else
+            Resume();
+    }
+
     public void OnPause(InputAction.CallbackContext context)
     {
         if (!context.performed) return;

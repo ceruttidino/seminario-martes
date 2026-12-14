@@ -1101,4 +1101,26 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
         return direction.y >= 0f ? Vector2.up : Vector2.down;
     }
+
+    public bool HasClearPath(Vector2 direction, float distance)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+            return false;
+
+        Vector2 from = rb != null ? rb.position : (Vector2)transform.position;
+        Vector2 dir = direction.normalized;
+
+        if (obstacleLayers.value != 0)
+        {
+            int hits = Physics2D.CircleCast(from, avoidanceRadius, dir, obstacleFilter, AvoidanceHitBuffer, distance);
+            if (hits > 0)
+                return false;
+        }
+
+        if (DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady
+            && !DungeonNavMesh.HasClearLine(from, from + dir * distance))
+            return false;
+
+        return true;
+    }
 }

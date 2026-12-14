@@ -43,6 +43,9 @@ public class TabMenuUI : MonoBehaviour
 
     private bool open;
 
+    private PlayerInput cachedPlayerInput;   
+    private InputAction expandedHudAction;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -81,20 +84,36 @@ public class TabMenuUI : MonoBehaviour
     {
         if (GameOverManager.IsOpen || VictoryManager.IsOpen) return;
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
         if (open && CombatBlocksTab())
         {
             Close();
             return;
         }
 
-        if (keyboard.tabKey.wasPressedThisFrame)
+        // CAMBIADO: antes leía keyboard.tabKey; ahora Tab o Triángulo desde la acción ExpandedHud
+        InputAction hudAction = GetExpandedHudAction();
+        if (hudAction != null && hudAction.WasPressedThisFrame())
             Toggle();
 
-        if (open && keyboard.escapeKey.wasPressedThisFrame)
+        // CAMBIADO: Escape sigue cerrando, pero si no hay teclado ya no se corta todo el Update
+        Keyboard keyboard = Keyboard.current;
+        if (open && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             Close();
+    }
+
+    private InputAction GetExpandedHudAction()
+    {
+        if (cachedPlayerInput == null)
+        {
+            expandedHudAction = null;
+            if (PlayerInput.all.Count == 0)
+                return null;
+
+            cachedPlayerInput = PlayerInput.all[0];
+            expandedHudAction = cachedPlayerInput.actions.FindAction("ExpandedHud");
+        }
+
+        return expandedHudAction;
     }
 
     public void Toggle()

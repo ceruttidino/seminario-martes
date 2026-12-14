@@ -31,4 +31,8 @@ public class InteractPromptSettings : ScriptableObject
     public float bobSpeed = 3.2f;
     public float fadeInSpeed = 9f;
     public float fadeOutSpeed = 7f;
+
+    [Header("Joystick")]
+    [Tooltip("Ícono del botón de interactuar con joystick (Cuadrado). Vacío = se dibuja uno simple automáticamente.")]
+    public Sprite gamepadButtonSprite;
 }

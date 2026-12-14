@@ -11,6 +11,7 @@ public class PlayerInteraction : MonoBehaviour
     public Transform interactionPoint;
 
     private IInteractable currentInteractable;
+    private bool interactQueued;
 
     [Tooltip("OBSOLETO: el cartel de la tecla F ahora lo dibuja cada objeto interactuable (InteractPrompt, con la fuente del juego). Este texto viejo queda apagado.")]
     [SerializeField] private GameObject interactableAdvice;
@@ -25,17 +26,32 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (GamePause.IsGameplayFrozen) return;
+        if (GamePause.IsGameplayFrozen)
+        {
+            interactQueued = false;
+            return;
+        }
 
         PlayerMovement movement = GetComponent<PlayerMovement>();
-        if (movement != null && movement.IsActionLocked) return;
+        if (movement != null && movement.IsActionLocked)
+        {
+            interactQueued = false;
+            return;
+        }
 
         CheckNearbyInteractables();
 
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame && currentInteractable != null)
-        {
+        // CAMBIADO: antes leía Keyboard.current.fKey directo
+        if (interactQueued && currentInteractable != null)
             currentInteractable.Interact();
-        }
+
+        interactQueued = false;
+    }
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            interactQueued = true;
     }
 
     private void CheckNearbyInteractables()

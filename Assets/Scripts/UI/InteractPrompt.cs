@@ -20,6 +20,10 @@ public sealed class InteractPrompt : MonoBehaviour
     private static bool settingsLoaded;
     private static Sprite keySprite;
 
+    private static Sprite gamepadSprite;   
+    private string keyboardKey;            
+    private bool showingGamepad;
+
     private Transform anchor;
     private Vector3 worldOffset;
     private InteractPromptSettings settings;
@@ -81,7 +85,6 @@ public sealed class InteractPrompt : MonoBehaviour
         GameObject keyObject = new GameObject("Key");
         keyObject.transform.SetParent(visualRoot.transform, false);
         keyRenderer = keyObject.AddComponent<SpriteRenderer>();
-        keyRenderer.sprite = GetKeySprite();
         keyRenderer.sortingOrder = sortingOrder;
         float spriteWidth = Mathf.Max(0.01f, keyRenderer.sprite.bounds.size.x);
         keyObject.transform.localScale = Vector3.one * (keySize / spriteWidth);
@@ -95,7 +98,7 @@ public sealed class InteractPrompt : MonoBehaviour
         if (font != null)
             label.font = font;
 
-        label.text = key;
+        label.text = string.Empty;
         label.fontSize = settings.fontSize;
         label.alignment = TextAlignmentOptions.Center;
         label.textWrappingMode = TextWrappingModes.NoWrap;
@@ -103,6 +106,9 @@ public sealed class InteractPrompt : MonoBehaviour
         label.color = settings.textColor;
         label.sortingOrder = sortingOrder + 1;
         label.rectTransform.sizeDelta = new Vector2(keySize, keySize);
+
+        keyboardKey = key;                                     
+        ApplyDeviceVisual(InputDeviceTracker.UsingGamepad);
 
         visibility = 0f;
         phase = Random.value * 6.28f;
@@ -135,6 +141,9 @@ public sealed class InteractPrompt : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
+        if (InputDeviceTracker.UsingGamepad != showingGamepad)
+            ApplyDeviceVisual(InputDeviceTracker.UsingGamepad);
 
         // Tiempo sin escalar: el fade termina aunque el juego este pausado (ahi el objeto lo oculta enseguida).
         float dt = Time.unscaledDeltaTime;
@@ -238,5 +247,66 @@ public sealed class InteractPrompt : MonoBehaviour
         int dx = x - cx;
         int dy = y - cy;
         return dx * dx + dy * dy <= r * r + r;
+    }
+
+    private void ApplyDeviceVisual(bool gamepad)
+    {
+        showingGamepad = gamepad;
+        keyRenderer.sprite = gamepad ? GetGamepadSprite() : GetKeySprite();
+
+        float spriteWidth = Mathf.Max(0.01f, keyRenderer.sprite.bounds.size.x);
+        keyRenderer.transform.localScale = Vector3.one * (Mathf.Max(0.1f, settings.keySize) / spriteWidth);
+
+        label.text = gamepad ? string.Empty : keyboardKey;
+    }
+
+    // NUEVO: usa el sprite del settings si hay uno; si no, dibuja un botón redondo con el cuadrado rosa de PlayStation
+    private Sprite GetGamepadSprite()
+    {
+        if (settings.gamepadButtonSprite != null)
+            return settings.gamepadButtonSprite;
+
+        if (gamepadSprite != null)
+            return gamepadSprite;
+
+        const int size = 16;
+        Color32 clear = new Color32(0, 0, 0, 0);
+        Color32 outline = new Color32(12, 10, 22, 255);
+        Color32 rim = new Color32(238, 220, 160, 255);
+        Color32 faceTop = new Color32(66, 68, 98, 255);
+        Color32 faceBottom = new Color32(30, 30, 50, 255);
+        Color32 symbol = new Color32(236, 135, 200, 255);
+
+        float center = (size - 1) * 0.5f;
+        Color32[] pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = x - center;
+                float dy = y - center;
+                float dist = Mathf.Sqrt(dx * dx + dy * dy);
+
+                Color32 color = clear;
+                if (dist <= 7.6f) color = outline;
+                if (dist <= 6.6f) color = rim;
+                if (dist <= 5.6f) color = Color32.Lerp(faceBottom, faceTop, y / (float)(size - 1));
+
+                bool squareEdge = x >= 5 && x <= 10 && y >= 5 && y <= 10
+                    && (x == 5 || x == 10 || y == 5 || y == 10);
+                if (squareEdge) color = symbol;
+
+                pixels[y * size + x] = color;
+            }
+        }
+
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.SetPixels32(pixels);
+        texture.Apply();
+
+        gamepadSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 32f);
+        return gamepadSprite;
     }
 }

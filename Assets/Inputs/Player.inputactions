@@ -86,6 +86,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "45da336a-ecfa-4706-814d-e327d6f2f8b5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ExpandedHud",
+                    "type": "Button",
+                    "id": "c2207632-ea92-4f0e-a61e-326cea4d5e37",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -145,59 +163,15 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Left Gamepad Stick",
-                    "id": "181c00a8-70ba-49f3-9970-0a5dd97a2cd6",
-                    "path": "2DVector",
+                    "name": "",
+                    "id": "dc2e45d3-6061-451a-b398-79083137e2bd",
+                    "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
-                    "isComposite": true,
+                    "isComposite": false,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "up",
-                    "id": "034443fc-19e3-469a-9287-8522c5a5ad35",
-                    "path": "<Gamepad>/leftStick/up",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "down",
-                    "id": "94c6916c-30df-423b-a0e5-b8372ae71d4b",
-                    "path": "<Gamepad>/leftStick/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "8846d729-68a8-4f46-b3e8-051a80b3a27c",
-                    "path": "<Gamepad>/leftStick/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "eaa4f98e-d871-4cf0-a3e2-86d6de2483bf",
-                    "path": "<Gamepad>/leftStick/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 },
                 {
                     "name": "",
@@ -212,8 +186,8 @@
                 },
                 {
                     "name": "",
-                    "id": "1b9ecf3f-f706-48c9-a6f0-3877f03d16bc",
-                    "path": "<Gamepad>/buttonNorth",
+                    "id": "c7c5f35e-9f1e-4111-bf33-6b00c9aa78ea",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -302,6 +276,17 @@
                     "name": "",
                     "id": "a2b3c4d5-e6f7-8901-bcde-f12345678901",
                     "path": "<Keyboard>/rightShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Dash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2d1800a1-5d8a-48c7-a8a5-fd2a84ac6658",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -427,6 +412,50 @@
                     "processors": "",
                     "groups": "",
                     "action": "CheatConsole",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7bbb098f-fd4d-49ca-b815-0b2b31ecb01e",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "91246e53-abef-4391-9fe3-59cb5d25840a",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2e0f8ee0-7417-4150-ae59-7555ac29b1a4",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ExpandedHud",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4c1cea0b-eb7c-4d58-a297-c8b732cb373a",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ExpandedHud",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

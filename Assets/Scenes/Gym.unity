@@ -5570,6 +5570,7 @@ GameObject:
   - component: {fileID: 633580496}
   - component: {fileID: 633580498}
   - component: {fileID: 633580497}
+  - component: {fileID: 633580499}
   m_Layer: 5
   m_Name: Victory Screen
   m_TagString: Untagged
@@ -5637,6 +5638,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633580495}
   m_CullTransparentMesh: 1
+--- !u!114 &633580499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633580495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 7778880005}
 --- !u!1 &634289913
 GameObject:
   m_ObjectHideFlags: 0
@@ -6992,6 +7006,7 @@ GameObject:
   - component: {fileID: 771619875}
   - component: {fileID: 771619877}
   - component: {fileID: 771619876}
+  - component: {fileID: 771619878}
   m_Layer: 5
   m_Name: Credits Screen
   m_TagString: Untagged
@@ -7060,6 +7075,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771619874}
   m_CullTransparentMesh: 1
+--- !u!114 &771619878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771619874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 313228909}
 --- !u!1 &780251643
 GameObject:
   m_ObjectHideFlags: 0
@@ -7508,6 +7536,7 @@ GameObject:
   - component: {fileID: 869106489}
   - component: {fileID: 869106491}
   - component: {fileID: 869106490}
+  - component: {fileID: 869106492}
   m_Layer: 5
   m_Name: FinalWin
   m_TagString: Untagged
@@ -7574,6 +7603,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 869106488}
   m_CullTransparentMesh: 1
+--- !u!114 &869106492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869106488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 1342829219}
 --- !u!1 &880010001
 GameObject:
   m_ObjectHideFlags: 0
@@ -13469,6 +13511,17 @@ MonoBehaviour:
   blinkAlpha: 0.3
   hurtAudioSource: {fileID: 0}
   hurtClips: []
+--- !u!114 &1074406354 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1474416971671574629, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+  m_PrefabInstance: {fileID: 1073348446815861783}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052212338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e8a70487c2810343b73e56e93948678, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
 --- !u!1 &1092201379
 GameObject:
   m_ObjectHideFlags: 0
@@ -16258,6 +16311,7 @@ GameObject:
   - component: {fileID: 1306098997}
   - component: {fileID: 1306098999}
   - component: {fileID: 1306098998}
+  - component: {fileID: 1306099000}
   m_Layer: 5
   m_Name: Game Over Screen
   m_TagString: Untagged
@@ -16328,6 +16382,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1306098996}
   m_CullTransparentMesh: 1
+--- !u!114 &1306099000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306098996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 1824005491}
 --- !u!1 &1306997470
 GameObject:
   m_ObjectHideFlags: 0
@@ -21871,6 +21938,7 @@ GameObject:
   - component: {fileID: 1670319610}
   - component: {fileID: 1670319609}
   - component: {fileID: 1670319608}
+  - component: {fileID: 1670319611}
   m_Layer: 5
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -21964,6 +22032,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 200
   m_TargetDisplay: 0
+--- !u!114 &1670319611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670319606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 1176121243}
 --- !u!1 &1672505478
 GameObject:
   m_ObjectHideFlags: 0
@@ -22446,6 +22527,7 @@ GameObject:
   - component: {fileID: 1697941518}
   - component: {fileID: 1697941517}
   - component: {fileID: 1697941516}
+  - component: {fileID: 1697941519}
   m_Layer: 5
   m_Name: PauseSettings
   m_TagString: Untagged
@@ -22540,6 +22622,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 200
   m_TargetDisplay: 0
+--- !u!114 &1697941519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697941514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 1274481305}
 --- !u!1 &1714400642
 GameObject:
   m_ObjectHideFlags: 0
@@ -25208,6 +25303,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1927863275}
+  - component: {fileID: 1927863276}
   m_Layer: 5
   m_Name: ControlScheme
   m_TagString: Untagged
@@ -25239,6 +25335,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1927863276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927863274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 1752285213}
 --- !u!1 &1945457679
 GameObject:
   m_ObjectHideFlags: 0
@@ -27995,6 +28104,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_ActionId
+      value: 45da336a-ecfa-4706-814d-e327d6f2f8b5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_ActionName
+      value: 'Player/Interact[/Keyboard/f,/DualSenseGamepadHID/buttonWest]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1800204586}
@@ -28002,6 +28131,26 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 691211042}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1074406354}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnInteract
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerInteraction, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2442127025827706028, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: m_ActionEvents.Array.data[9].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6225070230786402365, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -28074,6 +28223,10 @@ PrefabInstance:
       propertyPath: 'hearts.Array.data[5]'
       value: 
       objectReference: {fileID: 1961078270}
+    - target: {fileID: 8123456789012345678, guid: 5d44ba0fa06e1c547bcc14e5f4d18bbe, type: 3}
+      propertyPath: inputDeadzone
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

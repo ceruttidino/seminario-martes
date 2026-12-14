@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 67960014}
   - component: {fileID: 67960013}
   - component: {fileID: 67960012}
+  - component: {fileID: 67960016}
   m_Layer: 5
   m_Name: Settings Menu
   m_TagString: Untagged
@@ -315,6 +316,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &67960016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67960011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 345155478}
 --- !u!1 &96117977
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,7 +398,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_PressedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1031,7 +1045,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_PressedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1279,7 +1293,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.4566037, g: 0.4566037, b: 0.4566037, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1474,7 +1488,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_PressedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2490,6 +2504,7 @@ GameObject:
   - component: {fileID: 1663458077}
   - component: {fileID: 1663458076}
   - component: {fileID: 1663458075}
+  - component: {fileID: 1663458078}
   m_Layer: 5
   m_Name: Main Menu
   m_TagString: Untagged
@@ -2584,6 +2599,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1663458078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1663458073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2067ecd53bcee974fbeefc86780624f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuFocus
+  firstSelected: {fileID: 96117979}
 --- !u!1 &1666780812
 GameObject:
   m_ObjectHideFlags: 0
@@ -2865,7 +2893,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_PressedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 8641406099418965977, guid: c045a97b5e89b024db831d4256399637, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal

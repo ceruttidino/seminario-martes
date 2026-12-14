@@ -12,13 +12,15 @@ public class SnailMoveState : IEnemyState
     private const float TrailPausedDuration = 2.5f;
     private const float TrailCycleDuration = TrailActiveDuration + TrailPausedDuration;
 
+    private const float StuckMinMove = 0.03f;       
+    private const float ProbeDistance = 0.8f;
+
     // ajustes del movimiento
     private const float EdgeMargin = 1.2f;          // distancia a la pared que trata de no cruzar
     private const float MinLegDistance = 1f;        // tramo mínimo en una dirección
     private const float MaxLegDistance = 3f;        // tramo máximo en una dirección
     private const float MaxLegTime = 4f;            // por seguridad: nunca sigue la misma dirección más que esto
     private const float StuckCheckInterval = 0.25f; // cada cuánto revisa si quedó trabado
-    private const float StuckMinMove = 0.03f;       // si en ese tiempo avanzó menos que esto, está trabado
 
     // las únicas 4 direcciones posibles
     private static readonly Vector2[] Cardinals = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
@@ -86,13 +88,48 @@ public class SnailMoveState : IEnemyState
 
     public void OnWallHit(Vector2 normal)
     {
-        // Ahora se aleja de la pared en X o en Y.
-        Vector2 away = ToCardinal(normal);
-        if (away == Vector2.zero)
-            away = -direction;
+        // dirección en la que chocó (hacia el obstáculo)
+        Vector2 hitDir = ToCardinal(-normal);
+        if (hitDir == Vector2.zero)
+            hitDir = direction;
 
-        StartLeg(away, Mathf.Max(MinLegDistance, SpaceAlong(away, enemyTransform.position)));
+        Vector2 position = enemyTransform.position;
+
+        // los dos costados, en orden al azar para que no gire siempre para el mismo lado
+        Vector2 sideA = new Vector2(-hitDir.y, hitDir.x);
+        if (Random.value < 0.5f)
+            sideA = -sideA;
+        Vector2 sideB = -sideA;
+
+        if (TryStartLeg(sideA, position) || TryStartLeg(sideB, position) || TryStartLeg(-hitDir, position))
+        {
+            MoveAlong(direction);
+            return;
+        }
+
+        // está encerrado: va hacia donde haya más lugar
+        PickNewDirection(hitDir);
         MoveAlong(direction);
+    }
+
+    // NUEVO: arranca un tramo en esa dirección solo si tiene lugar y no hay nada justo adelante
+    private bool TryStartLeg(Vector2 dir, Vector2 position)
+    {
+        float space = SpaceAlong(dir, position);
+        if (space < MinLegDistance || !IsClear(dir))
+            return false;
+
+        StartLeg(dir, Random.Range(MinLegDistance, Mathf.Min(MaxLegDistance, space)));
+        return true;
+    }
+
+    // NUEVO: le pregunta al EnemyMovement si hay una piedra o el borde de la malla justo adelante
+    private bool IsClear(Vector2 dir)
+    {
+        if (movement is EnemyMovement enemyMovement)
+            return enemyMovement.HasClearPath(dir, ProbeDistance);
+
+        return true;
     }
 
     // ---------------- elegir dirección ----------------
@@ -120,7 +157,7 @@ public class SnailMoveState : IEnemyState
                 roomiest = dir;
             }
 
-            if (dir != avoid && space >= MinLegDistance)
+            if (dir != avoid && space >= MinLegDistance && IsClear(dir))
                 candidateBuffer[count++] = dir;
         }
 
