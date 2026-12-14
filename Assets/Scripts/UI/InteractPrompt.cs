@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Cartel flotante de interaccion: una teclita con la letra "F" que aparece cerca del objeto con el que se puede
 /// interactuar (pozo para cavar, puerta con candado de la tienda, item de la tienda) cuando el jugador esta lo
-/// bastante cerca.
+/// bastante cerca. Con joystick muestra el boton Cuadrado en vez de la tecla.
 ///
 /// Cada objeto crea el suyo con InteractPrompt.Create(...) y solo avisa con SetVisible(true/false). El cartel:
 ///   - usa la fuente del resto del juego (se configura en Resources/InteractPromptSettings),
@@ -19,10 +19,7 @@ public sealed class InteractPrompt : MonoBehaviour
     private static InteractPromptSettings cachedSettings;
     private static bool settingsLoaded;
     private static Sprite keySprite;
-
-    private static Sprite gamepadSprite;   
-    private string keyboardKey;            
-    private bool showingGamepad;
+    private static Sprite gamepadSprite; // NUEVO
 
     private Transform anchor;
     private Vector3 worldOffset;
@@ -30,6 +27,8 @@ public sealed class InteractPrompt : MonoBehaviour
     private GameObject visualRoot;
     private SpriteRenderer keyRenderer;
     private TextMeshPro label;
+    private string keyboardKey;   // NUEVO: la letra de teclado ("F")
+    private bool showingGamepad;  // NUEVO: qué ícono se está mostrando ahora
 
     private bool wantVisible;
     private float visibility;
@@ -75,6 +74,7 @@ public sealed class InteractPrompt : MonoBehaviour
         anchor = target;
         worldOffset = offset;
         settings = LoadSettings();
+        keyboardKey = key; // NUEVO
 
         float keySize = Mathf.Max(0.1f, settings.keySize);
         int sortingOrder = settings.sortingOrder;
@@ -86,8 +86,8 @@ public sealed class InteractPrompt : MonoBehaviour
         keyObject.transform.SetParent(visualRoot.transform, false);
         keyRenderer = keyObject.AddComponent<SpriteRenderer>();
         keyRenderer.sortingOrder = sortingOrder;
-        float spriteWidth = Mathf.Max(0.01f, keyRenderer.sprite.bounds.size.x);
-        keyObject.transform.localScale = Vector3.one * (keySize / spriteWidth);
+        // CAMBIADO: el sprite y la escala de la tecla los pone ApplyDeviceVisual (más abajo).
+        // El error de NullReference era justo acá: se medía el sprite antes de asignarlo.
 
         GameObject labelObject = new GameObject("Label");
         labelObject.transform.SetParent(visualRoot.transform, false);
@@ -98,7 +98,7 @@ public sealed class InteractPrompt : MonoBehaviour
         if (font != null)
             label.font = font;
 
-        label.text = string.Empty;
+        label.text = string.Empty; // CAMBIADO: el texto también lo pone ApplyDeviceVisual
         label.fontSize = settings.fontSize;
         label.alignment = TextAlignmentOptions.Center;
         label.textWrappingMode = TextWrappingModes.NoWrap;
@@ -107,8 +107,7 @@ public sealed class InteractPrompt : MonoBehaviour
         label.sortingOrder = sortingOrder + 1;
         label.rectTransform.sizeDelta = new Vector2(keySize, keySize);
 
-        keyboardKey = key;                                     
-        ApplyDeviceVisual(InputDeviceTracker.UsingGamepad);
+        ApplyDeviceVisual(InputDeviceTracker.UsingGamepad); // NUEVO
 
         visibility = 0f;
         phase = Random.value * 6.28f;
@@ -142,6 +141,7 @@ public sealed class InteractPrompt : MonoBehaviour
             return;
         }
 
+        // NUEVO: si el jugador cambió de teclado a joystick (o al revés), cambia el ícono
         if (InputDeviceTracker.UsingGamepad != showingGamepad)
             ApplyDeviceVisual(InputDeviceTracker.UsingGamepad);
 
@@ -192,6 +192,68 @@ public sealed class InteractPrompt : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ sprite de la tecla
+
+    // NUEVO: con teclado muestra la tecla con la letra; con joystick, el boton Cuadrado sin letra
+    private void ApplyDeviceVisual(bool gamepad)
+    {
+        showingGamepad = gamepad;
+        keyRenderer.sprite = gamepad ? GetGamepadSprite() : GetKeySprite();
+
+        float spriteWidth = Mathf.Max(0.01f, keyRenderer.sprite.bounds.size.x);
+        keyRenderer.transform.localScale = Vector3.one * (Mathf.Max(0.1f, settings.keySize) / spriteWidth);
+
+        label.text = gamepad ? string.Empty : keyboardKey;
+    }
+
+    // NUEVO: usa el sprite del settings si hay uno; si no, dibuja un boton redondo con el cuadrado rosa de PlayStation
+    private Sprite GetGamepadSprite()
+    {
+        if (settings.gamepadButtonSprite != null)
+            return settings.gamepadButtonSprite;
+
+        if (gamepadSprite != null)
+            return gamepadSprite;
+
+        const int size = 16;
+        Color32 clear = new Color32(0, 0, 0, 0);
+        Color32 outline = new Color32(12, 10, 22, 255);
+        Color32 rim = new Color32(238, 220, 160, 255);
+        Color32 faceTop = new Color32(66, 68, 98, 255);
+        Color32 faceBottom = new Color32(30, 30, 50, 255);
+        Color32 symbol = new Color32(236, 135, 200, 255);
+
+        float center = (size - 1) * 0.5f;
+        Color32[] pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = x - center;
+                float dy = y - center;
+                float dist = Mathf.Sqrt(dx * dx + dy * dy);
+
+                Color32 color = clear;
+                if (dist <= 7.6f) color = outline;
+                if (dist <= 6.6f) color = rim;
+                if (dist <= 5.6f) color = Color32.Lerp(faceBottom, faceTop, y / (float)(size - 1));
+
+                bool squareEdge = x >= 5 && x <= 10 && y >= 5 && y <= 10
+                    && (x == 5 || x == 10 || y == 5 || y == 10);
+                if (squareEdge) color = symbol;
+
+                pixels[y * size + x] = color;
+            }
+        }
+
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.SetPixels32(pixels);
+        texture.Apply();
+
+        gamepadSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 32f);
+        return gamepadSprite;
+    }
 
     private static Sprite GetKeySprite()
     {
@@ -247,66 +309,5 @@ public sealed class InteractPrompt : MonoBehaviour
         int dx = x - cx;
         int dy = y - cy;
         return dx * dx + dy * dy <= r * r + r;
-    }
-
-    private void ApplyDeviceVisual(bool gamepad)
-    {
-        showingGamepad = gamepad;
-        keyRenderer.sprite = gamepad ? GetGamepadSprite() : GetKeySprite();
-
-        float spriteWidth = Mathf.Max(0.01f, keyRenderer.sprite.bounds.size.x);
-        keyRenderer.transform.localScale = Vector3.one * (Mathf.Max(0.1f, settings.keySize) / spriteWidth);
-
-        label.text = gamepad ? string.Empty : keyboardKey;
-    }
-
-    // NUEVO: usa el sprite del settings si hay uno; si no, dibuja un botón redondo con el cuadrado rosa de PlayStation
-    private Sprite GetGamepadSprite()
-    {
-        if (settings.gamepadButtonSprite != null)
-            return settings.gamepadButtonSprite;
-
-        if (gamepadSprite != null)
-            return gamepadSprite;
-
-        const int size = 16;
-        Color32 clear = new Color32(0, 0, 0, 0);
-        Color32 outline = new Color32(12, 10, 22, 255);
-        Color32 rim = new Color32(238, 220, 160, 255);
-        Color32 faceTop = new Color32(66, 68, 98, 255);
-        Color32 faceBottom = new Color32(30, 30, 50, 255);
-        Color32 symbol = new Color32(236, 135, 200, 255);
-
-        float center = (size - 1) * 0.5f;
-        Color32[] pixels = new Color32[size * size];
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                float dx = x - center;
-                float dy = y - center;
-                float dist = Mathf.Sqrt(dx * dx + dy * dy);
-
-                Color32 color = clear;
-                if (dist <= 7.6f) color = outline;
-                if (dist <= 6.6f) color = rim;
-                if (dist <= 5.6f) color = Color32.Lerp(faceBottom, faceTop, y / (float)(size - 1));
-
-                bool squareEdge = x >= 5 && x <= 10 && y >= 5 && y <= 10
-                    && (x == 5 || x == 10 || y == 5 || y == 10);
-                if (squareEdge) color = symbol;
-
-                pixels[y * size + x] = color;
-            }
-        }
-
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        texture.filterMode = FilterMode.Point;
-        texture.wrapMode = TextureWrapMode.Clamp;
-        texture.SetPixels32(pixels);
-        texture.Apply();
-
-        gamepadSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 32f);
-        return gamepadSprite;
     }
 }

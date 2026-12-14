@@ -20,7 +20,7 @@ public struct RoomBakeSettings
         interiorCenter = Vector3.zero,
         interiorSize = new Vector3(14f, 7f, 1f),
         floorInset = 0f,
-        agentRadius = 0.02f,
+        agentRadius = RoomNavMeshBuild.MinEnemyClearance, // CAMBIADO: antes 0.02f
         voxelSize = 0.03f,
         carveWalls = true
     };
@@ -35,7 +35,18 @@ public static class RoomNavMeshBuild
     public const int NotWalkableArea = 1;
     public const int AgentTypeId = 0;
 
+    // NUEVO: margen mínimo que deja la malla alrededor de piedras, paredes y tiles de vacío.
+    // Los enemigos mantienen el CENTRO sobre la malla: con 0.02 el centro llegaba al borde exacto
+    // y medio cuerpo quedaba adentro de la piedra o sobre el vacío.
+    public const float MinEnemyClearance = 0.3f;
+
     public static readonly Quaternion BakeRotation = Quaternion.Euler(270f, 0f, 0f);
+
+    // NUEVO: radio con el que se bakea de verdad (nunca menos que MinEnemyClearance)
+    public static float EffectiveAgentRadius(RoomBakeSettings bake)
+    {
+        return Mathf.Max(MinEnemyClearance, bake.agentRadius);
+    }
 
     public static RoomBakeSettings GetSettings(RoomInstance room)
     {
@@ -47,7 +58,7 @@ public static class RoomNavMeshBuild
     {
         NavMeshBuildSettings settings = NavMesh.GetSettingsByID(AgentTypeId);
         settings.agentTypeID = AgentTypeId;
-        settings.agentRadius = Mathf.Max(0.01f, bake.agentRadius);
+        settings.agentRadius = EffectiveAgentRadius(bake); // CAMBIADO: antes Mathf.Max(0.01f, bake.agentRadius)
         settings.agentHeight = 1f;
         settings.agentClimb = 0.4f;
         settings.agentSlope = 60f;

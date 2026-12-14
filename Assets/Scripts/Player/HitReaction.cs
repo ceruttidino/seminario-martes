@@ -15,7 +15,7 @@ public class HitReaction : MonoBehaviour
     [Tooltip("0 = recibe todo el knockback, 1 = inmune. OJO: los JEFES (BossBase) y el TOPO son inmunes siempre, sin tocar esto.")]
     [SerializeField, Range(0f, 1f)] private float knockbackResistance = 0f;
     [SerializeField] private float knockbackDuration = 0.15f;
-    [Tooltip("Solo para Rigidbody2D Kinematic: capas que frenan el knockback (paredes)")]
+    [Tooltip("Solo para Rigidbody2D Kinematic: capas que frenan el knockback (paredes). Vacío = Default + Trash + Wall.")] // CAMBIADO: tooltip
     [SerializeField] private LayerMask obstacleMask;
 
     [Header("Stun")]
@@ -101,6 +101,15 @@ public class HitReaction : MonoBehaviour
     {
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         if (squash == null) squash = GetComponentInChildren<SquashStretch>();
+
+        // NUEVO: si nadie configuró las capas que frenan el knockback, el golpe atravesaba piedras y paredes.
+        // Por defecto se usan las mismas que el movimiento de los enemigos.
+        if (obstacleMask.value == 0)
+        {
+            obstacleMask = LayerMask.GetMask("Default", "Trash", "Wall");
+            if (obstacleMask.value == 0)
+                obstacleMask = 1089;
+        }
 
         // Todos los enemigos salen despedidos con el golpe del jugador, MENOS los jefes y el topo: los jefes siguen con su
         // rutina y el topo no se mueve nunca de su pozo.

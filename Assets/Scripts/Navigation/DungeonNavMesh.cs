@@ -24,12 +24,12 @@ public class DungeonNavMesh : MonoBehaviour
     private RoomInstance pendingRoom;
     private Coroutine bakeRoutine;
     private bool ready;
+    private float currentAgentRadius = RoomNavMeshBuild.MinEnemyClearance; // NUEVO
 
     public RoomInstance CurrentRoom { get; private set; }
     public Bounds InteriorBounds { get; private set; }
-    public float AgentRadius => CurrentRoom != null
-        ? RoomNavMeshBuild.GetSettings(CurrentRoom).agentRadius
-        : RoomBakeSettings.Default.agentRadius;
+    // CAMBIADO: antes hacía un GetComponent en cada consulta; ahora se calcula una vez al activar la room
+    public float AgentRadius => currentAgentRadius;
     public bool IsReady => ready && dataInstance.valid;
 
     public static DungeonNavMesh Ensure()
@@ -101,6 +101,7 @@ public class DungeonNavMesh : MonoBehaviour
             return;
 
         CurrentRoom = room;
+        currentAgentRadius = RoomNavMeshBuild.EffectiveAgentRadius(RoomNavMeshBuild.GetSettings(room)); // NUEVO
         RoomBakedNavMesh baked = room.GetComponent<RoomBakedNavMesh>();
         if (baked != null && baked.HasData)
         {
@@ -115,6 +116,7 @@ public class DungeonNavMesh : MonoBehaviour
     private void BakeRuntime(RoomInstance room, bool missingBake)
     {
         CurrentRoom = room;
+        currentAgentRadius = RoomNavMeshBuild.EffectiveAgentRadius(RoomNavMeshBuild.GetSettings(room)); // NUEVO
         runtimeData = RoomNavMeshBuild.Build(room, out Bounds interior);
         InteriorBounds = interior;
         BindData(runtimeData);

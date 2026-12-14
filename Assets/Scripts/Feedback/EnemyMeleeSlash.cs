@@ -5,20 +5,26 @@ using UnityEngine;
 /// </summary>
 public class EnemyMeleeSlash : MonoBehaviour
 {
+    // NUEVO: orden de dibujo bien alto para que quede por encima del jugador (10), de los enemigos y de cualquier
+    // silueta o flash de daño. El cartel de la F usa 120: el slash queda arriba de todo eso.
+    private const int SlashSortingOrder = 150;
+
     private LineRenderer line;
     private float timer;
     private float radius = 0.7f;
     private float arcAngle = 180f;
     private float maxWidth = 0.16f;
     private float sweepTime = 0.06f;
-    private float fadeTime = 0.12f;
-    private Color color = new Color(0.92f, 0.08f, 0.1f, 1f);
+    private float holdTime = 0.12f;  // NUEVO: tiempo que el arco queda completo y a pleno antes de desvanecerse
+    private float fadeTime = 0.2f;   // CAMBIADO: antes 0.12
+    private Color color = new Color(1f, 0.12f, 0.12f, 1f); // CAMBIADO: un rojo un poco mas brillante (antes 0.92, 0.08, 0.1)
     private bool spinning;
     private float spinAngle;
     private Transform follow;
     private const int Segments = 24;
 
-    public static void Spawn(Vector3 origin, Vector2 direction, float radius, float width = 0.16f)
+    // CAMBIADO: ancho por defecto 0.22 (antes 0.16). Era una linea muy fina y se perdia contra el sprite del mapache.
+    public static void Spawn(Vector3 origin, Vector2 direction, float radius, float width = 0.22f)
     {
         if (direction.sqrMagnitude < 0.0001f)
             direction = Vector2.right;
@@ -84,7 +90,7 @@ public class EnemyMeleeSlash : MonoBehaviour
         line.numCornerVertices = 2;
         line.alignment = LineAlignment.TransformZ;
         line.sortingLayerName = "Default";
-        line.sortingOrder = 25;
+        line.sortingOrder = SlashSortingOrder; // CAMBIADO: antes 25
         line.widthCurve = new AnimationCurve(
             new Keyframe(0f, 0f),
             new Keyframe(0.65f, 1f),
@@ -112,7 +118,10 @@ public class EnemyMeleeSlash : MonoBehaviour
         timer += Time.deltaTime;
 
         float sweep = sweepTime > 0f ? Mathf.Clamp01(timer / sweepTime) : 1f;
-        float fade = fadeTime > 0f ? Mathf.Clamp01((timer - sweepTime) / fadeTime) : 1f;
+        // CAMBIADO: el desvanecido arranca recien despues de holdTime. Antes arrancaba apenas nacia el arco
+        // y en total se veia 0.12 segundos: era imposible de leer.
+        float fadeStart = sweepTime + holdTime;
+        float fade = fadeTime > 0f ? Mathf.Clamp01((timer - fadeStart) / fadeTime) : 1f;
 
         float headT = 1f - Mathf.Pow(1f - sweep, 3f);
         float tailT = fade * fade;
@@ -136,7 +145,7 @@ public class EnemyMeleeSlash : MonoBehaviour
 
         line.widthMultiplier = maxWidth * (1f - (1f - alphaScale) * 0.5f);
         float alpha = color.a * alphaScale;
-        line.startColor = new Color(color.r, color.g, color.b, alpha * 0.25f);
+        line.startColor = new Color(color.r, color.g, color.b, alpha * 0.55f); // CAMBIADO: antes 0.25 (la cola casi no se veia)
         line.endColor = new Color(color.r, color.g, color.b, alpha);
     }
 }

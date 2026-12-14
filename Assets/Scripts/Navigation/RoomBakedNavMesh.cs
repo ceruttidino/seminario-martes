@@ -16,11 +16,12 @@ public class RoomBakedNavMesh : MonoBehaviour
     [SerializeField] private bool useManualInterior;
     [SerializeField] private Vector3 interiorCenter;
     [SerializeField] private Vector3 interiorSize = new Vector3(14f, 7f, 1f);
-    [SerializeField] [Min(0f)] private float floorInset;
+    [SerializeField][Min(0f)] private float floorInset;
 
     [Header("Precisión del bake")]
-    [SerializeField] [Range(0.01f, 0.2f)] private float agentRadius = 0.02f;
-    [SerializeField] [Range(0.015f, 0.1f)] private float voxelSize = 0.03f;
+    [Tooltip("Margen alrededor de piedras, paredes y vacíos. Nunca se bakea con menos de RoomNavMeshBuild.MinEnemyClearance (0.3).")] // NUEVO
+    [SerializeField][Range(0.01f, 0.6f)] private float agentRadius = 0.3f; // CAMBIADO: antes Range(0.01f, 0.2f) y 0.02f
+    [SerializeField][Range(0.015f, 0.1f)] private float voxelSize = 0.03f;
     [SerializeField] private bool carveWalls = true;
 
     public NavMeshData Data => navMeshData;

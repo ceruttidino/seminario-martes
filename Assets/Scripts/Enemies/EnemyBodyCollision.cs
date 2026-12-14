@@ -19,14 +19,11 @@ public class EnemyBodyCollision : MonoBehaviour
             if (enemyLayer >= 0)
                 col.excludeLayers &= ~(1 << enemyLayer);
 
-            // Regular enemies never physically shove the player. The boss stays solid.
+            // CAMBIADO: antes los enemigos comunes excluian la capa Player y el jugador los atravesaba.
+            // Ahora TODOS (comunes y jefes) son solidos para el jugador. Que el enemigo no empuje al jugador
+            // al caminar lo resuelve EnemyMovement (se frena al llegar al cuerpo del jugador).
             if (playerLayer >= 0)
-            {
-                if (isBoss)
-                    col.excludeLayers &= ~(1 << playerLayer);
-                else
-                    col.excludeLayers |= 1 << playerLayer;
-            }
+                col.excludeLayers &= ~(1 << playerLayer);
         }
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();

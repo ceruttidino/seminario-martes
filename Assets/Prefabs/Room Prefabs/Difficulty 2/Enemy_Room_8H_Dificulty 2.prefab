@@ -1756,7 +1756,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c0ffff07bc55945a93b000c001a572, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomBakedNavMesh
-  navMeshData: {fileID: 23800000, guid: e9af68daa8561254ca1606b9a2888a38, type: 2}
+  navMeshData: {fileID: 23800000, guid: 2936655323913df409c0222c6e7a601b, type: 2}
   useManualInterior: 1
   interiorCenter: {x: 0, y: 0, z: 0}
   interiorSize: {x: 14, y: 6, z: 1}

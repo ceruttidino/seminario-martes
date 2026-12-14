@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Tilemaps;
@@ -31,6 +32,10 @@ public class EnemyMovement : MonoBehaviour, IMovement
     [Tooltip("Solo para enemigos que rebotan (caracol): choca contra los colliders físicos de obstacleLayers aunque no estén en el NavMesh.")]
     [SerializeField] private bool bounceOffPhysicsObstacles = false;
 
+    [Header("Cuerpos (otros enemigos y jugador)")]
+    [Tooltip("Velocidad a la que el jugador empuja a este enemigo cuando camina contra él (unidades/seg). 0 = no se deja empujar. Jefes y topo nunca se empujan.")]
+    [SerializeField] private float playerPushSpeed = 1.5f;
+
     private static readonly float[] AvoidanceProbeAngles =
         {
             0f, 20f, -20f, 40f, -40f, 60f, -60f, 80f, -80f,
@@ -38,6 +43,8 @@ public class EnemyMovement : MonoBehaviour, IMovement
         };
 
     private static readonly RaycastHit2D[] AvoidanceHitBuffer = new RaycastHit2D[1];
+    private static readonly RaycastHit2D[] SlideHitBuffer = new RaycastHit2D[8]; // NUEVO
+    private const float SlideSkin = 0.03f; // NUEVO: distancia que el golpe deja entre el cuerpo y la piedra/pared
     private readonly Collider2D[] overlapBuffer = new Collider2D[8];
 
     private ContactFilter2D obstacleFilter;
@@ -83,7 +90,32 @@ public class EnemyMovement : MonoBehaviour, IMovement
     private RoomPathGrid roomGrid;
     private bool roomGridSearched;
     // Ahora se busca con el radio normal del NavMesh y esto es la distancia PLANA (X/Y) máxima aceptada.
-    private const float SafeGroundTolerance = 0.25f;
+    private const float SafeGroundTolerance = 0.1f;
+
+    // cuerpos. Los enemigos son Kinematic y la física de Unity no frena a dos Kinematic entre sí,
+    // así que cada enemigo revisa en su propio paso que no se meta en otro enemigo ni en el jugador.
+    private static readonly List<EnemyMovement> activeBodies = new List<EnemyMovement>();
+    private const float EnemySpacingFactor = 0.85f;   // los círculos de cuerpo son generosos: se achican un poco entre enemigos
+    private const float MaxEnemyCorrection = 0.12f;   // cuánto se puede correr por paso al separarse de otro enemigo
+    private const float PlayerSkin = 0.02f;
+    private const float UnstuckFromPlayerSpeed = 4f;  // si quedó encimado con el jugador (por ejemplo al terminar un dash)
+    private const float PushContactDistance = 0.06f;  // distancia real entre colliders para contar como "tocándose"
+
+    private Collider2D[] bodyColliders;
+    private float collisionRadius = 0.3f;
+    private Vector2 bodyOffset;
+    // Jefes y topo: no se corren por nadie (los demás los rodean) y el jugador no los empuja.
+    private bool isHeavy;
+
+    // datos del jugador, compartidos por todos los enemigos
+    private static Rigidbody2D playerBody;
+    private static Collider2D[] playerColliders;
+    private static PlayerDash playerDash;
+    private static PlayerMovement playerMovement;
+    private static PlayerHealth playerHealth;
+    private static float playerRadius;
+    private static Vector2 playerOffset;
+    private static float nextPlayerSearch; // antes 0.25: dejaba el centro afuera de la malla, sobre el vacío
 
     /// <summary>Velocidad de mundo de este frame. La animacion la lee aca: el Rigidbody queda en cero a proposito.</summary>
     public Vector2 Velocity { get; private set; }
@@ -91,6 +123,24 @@ public class EnemyMovement : MonoBehaviour, IMovement
     public Vector2 Facing => lastFacingDirection;
 
     public bool IsSliding => slideTimer > 0f;
+
+    // Margen que la malla deja alrededor de piedras, paredes y vacíos (el radio con que se bakeó)
+    private static float NavClearance =>
+        DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady
+            ? DungeonNavMesh.Instance.AgentRadius
+            : RoomNavMeshBuild.MinEnemyClearance;
+
+    // UN solo radio para preguntar "¿el cuerpo pisa una piedra?". Antes había 0.72, 0.55 y 0.92 mezclados:
+    // salía a un lugar "libre" según uno y seguía "adentro" según otro, y temblaba enganchado.
+    // Siempre es un poco menor que el margen de la malla, así el borde de la malla nunca cuenta como "adentro".
+    private float RockProbeRadius => Mathf.Min(bodyRadius, NavClearance) * 0.85f;
+
+    // Mismo criterio para los sondeos físicos (rebote del caracol y HasClearPath)
+    private float PhysicsProbeRadius => Mathf.Min(avoidanceRadius, NavClearance * 0.85f);
+
+    // NUEVO: radio del cuerpo para el knockback. Vale para TODOS los enemigos (bodyRadius solo se mide en los que
+    // rodean piedras) y nunca supera el margen de la malla, así el borde de la malla no cuenta como choque.
+    private float SlideProbeRadius => Mathf.Min(collisionRadius, NavClearance) * 0.85f;
 
     private void Awake()
     {
@@ -117,6 +167,10 @@ public class EnemyMovement : MonoBehaviour, IMovement
         obstacleFilter.SetLayerMask(obstacleLayers);
 
         stuckWindowStartPos = rb != null ? rb.position : (Vector2)transform.position;
+
+        // cuerpo para chocar con otros enemigos y con el jugador (todos los enemigos, no solo los que rodean piedras)
+        bodyColliders = CollectSolidColliders();
+        collisionRadius = MeasureBodyRadius();
 
         // La rata y el búho se traban contra las piedras con el agente chico.
         // Los dos rodean por una esquina libre. El resto conserva el recorrido anterior.
@@ -189,6 +243,21 @@ public class EnemyMovement : MonoBehaviour, IMovement
             rb.linearVelocity = Vector2.zero;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         }
+
+        // HitReaction ya decidió en su Awake si es inmune al knockback (jefes y topo)
+        isHeavy = GetComponent<BossBase>() != null || (hitReaction != null && hitReaction.IsKnockbackImmune);
+        bodyOffset = ComputeBodyOffset();
+    }
+
+    private void OnEnable()
+    {
+        if (!activeBodies.Contains(this))
+            activeBodies.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        activeBodies.Remove(this);
     }
 
     public void Move(Vector2 direction)
@@ -354,6 +423,15 @@ public class EnemyMovement : MonoBehaviour, IMovement
         if (blocked)
             slideTimer = 0f;
 
+        // NUEVO: además de la malla, el golpe choca de verdad contra los colliders de piedras, bolsas y paredes.
+        // La malla sola no alcanzaba: el empuje del golpe es rápido (hasta ~0.5 unidades por paso) y si algo no
+        // estaba recortado en la malla, o la malla no estaba lista, el enemigo quedaba arriba de la piedra.
+        if (TryCastAgainstSolids(from, next, out Vector2 stopAt))
+        {
+            next = stopAt;
+            slideTimer = 0f;
+        }
+
         // La malla es mas fina que el cuerpo. El golpe puede dejar el centro adentro de la piedra.
         if (steerAroundRocks)
         {
@@ -361,6 +439,16 @@ public class EnemyMovement : MonoBehaviour, IMovement
             if ((free - next).sqrMagnitude > 0.0001f)
                 slideTimer = 0f;
             next = free;
+        }
+
+        // un golpe tampoco lo mete adentro de otro enemigo ni del jugador: si choca un cuerpo, el empuje se corta
+        Vector2 bodyNext = ApplyBodyRules(from, next, false, out bool bumped);
+        if (bumped)
+        {
+            next = bodyNext;
+            slideTimer = 0f;
+            if (steerAroundRocks && BodyInsideRock(next))
+                next = from;
         }
 
         // un golpe nunca lo puede dejar sobre un vacío ni fuera de la malla: se frena en el borde
@@ -403,7 +491,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 {
                     Vector2 aside = Vector2.ClampMagnitude(push, 0.2f);
                     Vector2 pushed = freed + aside;
-                    if (!TryGetOverlappedRock(pushed, bodyRadius * 0.55f, out _))
+                    if (!TryGetOverlappedRock(pushed, RockProbeRadius, out _))
                         freed = pushed;
                 }
 
@@ -424,6 +512,16 @@ public class EnemyMovement : MonoBehaviour, IMovement
             if (extra.sqrMagnitude < 0.0001f)
             {
                 wasBlocked = false;
+
+                // quieto igual se corre si otro enemigo se le metió encima o si el jugador lo está empujando
+                Vector2 settled = ApplyBodyRules(from, from, true, out bool moved);
+                if (moved && IsValidBodyPosition(settled))
+                {
+                    rb.MovePosition(settled);
+                    SyncAgent(settled);
+                }
+
+                Velocity = Vector2.zero;
                 return;
             }
 
@@ -459,6 +557,9 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 blocked = true;
             }
         }
+        // no meterse en otros enemigos ni en el jugador, y dejarse empujar un poco por el jugador
+        next = ApplyBodyRules(from, next, true, out _);
+
         if (steerAroundRocks && !reportWallHits)
             next = KeepBodyOffObstacles(from, next, speedOverride);
 
@@ -481,6 +582,374 @@ public class EnemyMovement : MonoBehaviour, IMovement
         }
 
         wasBlocked = blocked;
+    }
+
+    // ---------------- CUERPOS ----------------
+
+    /// <summary>
+    /// Aplica las reglas de cuerpos a un paso: separarse de otros enemigos, no avanzar dentro del jugador y,
+    /// si 'allowPlayerPush', dejarse empujar por el jugador. El resultado se vuelve a recortar a la malla.
+    /// </summary>
+    private Vector2 ApplyBodyRules(Vector2 from, Vector2 next, bool allowPlayerPush, out bool changed)
+    {
+        Vector2 result = ResolveEnemyOverlaps(next);
+        result = ResolvePlayer(from, result);
+        if (allowPlayerPush)
+            result = AddPlayerPush(result);
+
+        changed = (result - next).sqrMagnitude > 0.000001f;
+        return changed ? ClampToMesh(from, result) : next;
+    }
+
+    /// <summary>Entre dos enemigos comunes cada uno se corre la mitad; frente a un jefe o al topo, el común se corre todo.</summary>
+    private Vector2 ResolveEnemyOverlaps(Vector2 next)
+    {
+        if (isHeavy || !HasSolidBody())
+            return next;
+
+        Vector2 center = next + bodyOffset;
+        Vector2 correction = Vector2.zero;
+
+        for (int i = 0; i < activeBodies.Count; i++)
+        {
+            EnemyMovement other = activeBodies[i];
+            if (other == null || other == this || !other.HasSolidBody())
+                continue;
+
+            float minDist = (collisionRadius + other.collisionRadius) * EnemySpacingFactor;
+            Vector2 delta = center - other.BodyCenter;
+            float sqr = delta.sqrMagnitude;
+            if (sqr >= minDist * minDist)
+                continue;
+
+            float dist = Mathf.Sqrt(sqr);
+            Vector2 away = dist > 0.0001f ? delta / dist : FallbackDirection();
+            float share = other.isHeavy ? 1f : 0.5f;
+            correction += away * (minDist - dist) * share;
+        }
+
+        if (correction.sqrMagnitude < 0.000001f)
+            return next;
+
+        return next + Vector2.ClampMagnitude(correction, MaxEnemyCorrection);
+    }
+
+    /// <summary>
+    /// El enemigo no avanza dentro del cuerpo del jugador: llega hasta el borde y se desliza alrededor.
+    /// Solo frena SU movimiento: si es el jugador el que se le acerca, de eso se encarga AddPlayerPush.
+    /// </summary>
+    private Vector2 ResolvePlayer(Vector2 from, Vector2 next)
+    {
+        if (isHeavy || !HasSolidBody() || !PlayerBlocksEnemies())
+            return next;
+
+        Vector2 playerCenter = PlayerCenter;
+        float minDist = collisionRadius + playerRadius + PlayerSkin;
+        Vector2 fromCenter = from + bodyOffset;
+        Vector2 nextCenter = next + bodyOffset;
+        float oldDist = Vector2.Distance(fromCenter, playerCenter);
+
+        Vector2 delta = nextCenter - playerCenter;
+        float newDist = delta.magnitude;
+        if (newDist >= minDist && oldDist >= minDist)
+            return next;
+
+        // Quedaron encimados de verdad (por ejemplo, el dash terminó adentro del enemigo): el enemigo se corre de a poco.
+        if (oldDist < minDist && OverlapsPlayerColliders())
+        {
+            Vector2 escape = oldDist > 0.0001f ? (fromCenter - playerCenter) / oldDist : FallbackDirection();
+            return from + escape * UnstuckFromPlayerSpeed * Time.fixedDeltaTime;
+        }
+
+        float allowed = Mathf.Min(minDist, oldDist);
+        if (newDist >= allowed)
+            return next;
+
+        Vector2 dir = newDist > 0.0001f
+            ? delta / newDist
+            : (oldDist > 0.0001f ? (fromCenter - playerCenter) / oldDist : FallbackDirection());
+        return playerCenter + dir * allowed - bodyOffset;
+    }
+
+    /// <summary>Si el jugador camina contra este enemigo (y lo está tocando), lo corre despacio en esa dirección.</summary>
+    private Vector2 AddPlayerPush(Vector2 next)
+    {
+        if (isHeavy || playerPushSpeed <= 0f || !PlayerBlocksEnemies() || playerMovement == null)
+            return next;
+
+        if (playerMovement.IsActionLocked)
+            return next;
+
+        Vector2 input = playerMovement.MoveDirection;
+        if (input.sqrMagnitude < 0.01f)
+            return next;
+
+        Vector2 toMe = (next + bodyOffset) - PlayerCenter;
+        float dist = toMe.magnitude;
+        if (dist < 0.0001f || dist > collisionRadius + playerRadius + 0.1f)
+            return next;
+
+        if (!TouchingPlayer())
+            return next;
+
+        Vector2 dir = toMe / dist;
+        float pressing = Vector2.Dot(input.normalized, dir);
+        if (pressing < 0.3f)
+            return next;
+
+        return next + dir * playerPushSpeed * pressing * Time.fixedDeltaTime;
+    }
+
+    private Vector2 ClampToMesh(Vector2 from, Vector2 to)
+    {
+        if (DungeonNavMesh.Instance != null && DungeonNavMesh.Instance.IsReady
+            && DungeonNavMesh.ClampStep(from, to, out Vector2 clamped, out _, out _))
+            return clamped;
+
+        return PhysicsClamp(from, to, out Vector2 physClamped, out _) ? physClamped : to;
+    }
+
+    private bool IsValidBodyPosition(Vector2 position)
+    {
+        if (steerAroundRocks && BodyInsideRock(position))
+            return false;
+
+        return IsSafeGround(position);
+    }
+
+    private Vector2 BodyCenter => (rb != null ? rb.position : (Vector2)transform.position) + bodyOffset;
+
+    private bool HasSolidBody()
+    {
+        if (bodyColliders == null)
+            return false;
+
+        for (int i = 0; i < bodyColliders.Length; i++)
+        {
+            Collider2D col = bodyColliders[i];
+            if (col != null && col.enabled && !col.isTrigger && col.gameObject.activeInHierarchy)
+                return true;
+        }
+
+        return false;
+    }
+
+    private Collider2D[] CollectSolidColliders()
+    {
+        Collider2D[] all = GetComponents<Collider2D>();
+        List<Collider2D> solids = new List<Collider2D>(all.Length);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] != null && !all[i].isTrigger)
+                solids.Add(all[i]);
+        }
+
+        return solids.ToArray();
+    }
+
+    // El collider puede no estar centrado en el pivot del sprite: el "centro del cuerpo" es el del collider.
+    private Vector2 ComputeBodyOffset()
+    {
+        if (bodyColliders == null || bodyColliders.Length == 0)
+            return Vector2.zero;
+
+        Bounds bounds = bodyColliders[0].bounds;
+        for (int i = 1; i < bodyColliders.Length; i++)
+        {
+            if (bodyColliders[i] != null)
+                bounds.Encapsulate(bodyColliders[i].bounds);
+        }
+
+        Vector2 origin = rb != null ? rb.position : (Vector2)transform.position;
+        return (Vector2)bounds.center - origin;
+    }
+
+    // Dos cuerpos exactamente en el mismo punto: cada enemigo sale para un lado distinto (según su id)
+    private Vector2 FallbackDirection()
+    {
+        float angle = (GetInstanceID() & 1023) * 0.35f;
+        return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+    }
+
+    private bool OverlapsPlayerColliders()
+    {
+        if (bodyColliders == null || playerColliders == null)
+            return false;
+
+        for (int i = 0; i < bodyColliders.Length; i++)
+        {
+            Collider2D mine = bodyColliders[i];
+            if (mine == null || !mine.enabled)
+                continue;
+
+            for (int p = 0; p < playerColliders.Length; p++)
+            {
+                Collider2D theirs = playerColliders[p];
+                if (theirs == null || !theirs.enabled)
+                    continue;
+
+                ColliderDistance2D distance = Physics2D.Distance(mine, theirs);
+                if (distance.isValid && distance.isOverlapped)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool TouchingPlayer()
+    {
+        if (bodyColliders == null || playerColliders == null)
+            return false;
+
+        for (int i = 0; i < bodyColliders.Length; i++)
+        {
+            Collider2D mine = bodyColliders[i];
+            if (mine == null || !mine.enabled)
+                continue;
+
+            for (int p = 0; p < playerColliders.Length; p++)
+            {
+                Collider2D theirs = playerColliders[p];
+                if (theirs == null || !theirs.enabled)
+                    continue;
+
+                ColliderDistance2D distance = Physics2D.Distance(mine, theirs);
+                if (distance.isValid && distance.distance <= PushContactDistance)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    // ---------------- JUGADOR (compartido por todos los enemigos) ----------------
+
+    private static Vector2 PlayerCenter => playerBody.position + playerOffset;
+
+    /// <summary>El jugador cuenta como cuerpo sólido salvo durante el dash (lo atraviesa) o muerto.</summary>
+    private static bool PlayerBlocksEnemies()
+    {
+        if (!TryGetPlayer())
+            return false;
+
+        if (playerDash != null && playerDash.IsDashing)
+            return false;
+
+        if (playerHealth != null && playerHealth.IsDead)
+            return false;
+
+        for (int i = 0; i < playerColliders.Length; i++)
+        {
+            Collider2D col = playerColliders[i];
+            if (col != null && col.enabled && col.gameObject.activeInHierarchy)
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryGetPlayer()
+    {
+        if (playerBody != null)
+            return true;
+
+        // Si no hay jugador, se vuelve a buscar como mucho una vez por segundo
+        if (Time.unscaledTime < nextPlayerSearch)
+            return false;
+        nextPlayerSearch = Time.unscaledTime + 1f;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null)
+            return false;
+
+        Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+        if (body == null)
+            return false;
+
+        Collider2D[] all = player.GetComponents<Collider2D>();
+        List<Collider2D> solids = new List<Collider2D>(all.Length);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] != null && !all[i].isTrigger)
+                solids.Add(all[i]);
+        }
+
+        if (solids.Count == 0)
+            return false;
+
+        Bounds bounds = solids[0].bounds;
+        for (int i = 1; i < solids.Count; i++)
+            bounds.Encapsulate(solids[i].bounds);
+
+        playerColliders = solids.ToArray();
+        playerRadius = Mathf.Max(bounds.extents.x, bounds.extents.y);
+        playerOffset = (Vector2)bounds.center - body.position;
+        playerDash = player.GetComponent<PlayerDash>();
+        playerMovement = player.GetComponent<PlayerMovement>();
+        playerHealth = player.GetComponent<PlayerHealth>();
+        playerBody = body;
+        return true;
+    }
+
+    /// <summary>
+    /// NUEVO: barre el cuerpo de 'from' a 'to' contra piedras, bolsas y paredes (colliders sólidos, no triggers).
+    /// Si choca algo, devuelve en 'stop' el punto justo antes del choque. Los tiles de vacío no cuentan acá:
+    /// de esos se encarga IsSafeGround.
+    /// </summary>
+    private bool TryCastAgainstSolids(Vector2 from, Vector2 to, out Vector2 stop)
+    {
+        stop = to;
+        if (obstacleLayers.value == 0)
+            return false;
+
+        Vector2 delta = to - from;
+        float distance = delta.magnitude;
+        if (distance < 0.0001f)
+            return false;
+
+        Vector2 dir = delta / distance;
+        float radius = SlideProbeRadius;
+        int count = Physics2D.CircleCast(from, radius, dir, obstacleFilter, SlideHitBuffer, distance + SlideSkin);
+
+        float nearest = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D col = SlideHitBuffer[i].collider;
+            if (col == null || col.isTrigger)
+                continue;
+            if (col.transform == transform || col.transform.IsChildOf(transform))
+                continue;
+            if (IsVoidCollider(col) || RoomNavMeshBuild.NameContains(col.gameObject.name, "floor"))
+                continue;
+
+            float hitDistance = SlideHitBuffer[i].distance;
+
+            // Ya arrancaba tocando ese collider: solo frena si el golpe lo mete MÁS adentro (si lo aleja, que se vaya)
+            if (hitDistance <= 0.0001f)
+            {
+                Vector2 awayFromIt = from - col.ClosestPoint(from);
+                if (awayFromIt.sqrMagnitude > 0.000001f && Vector2.Dot(awayFromIt, dir) >= 0f)
+                    continue;
+            }
+
+            nearest = Mathf.Min(nearest, hitDistance);
+        }
+
+        if (nearest == float.MaxValue)
+            return false;
+
+        stop = from + dir * Mathf.Max(0f, nearest - SlideSkin);
+        return true;
+    }
+
+    // NUEVO: solo los tilemaps de vacío. Las paredes pueden ser tilemaps también y esas SÍ frenan el golpe.
+    private static bool IsVoidCollider(Collider2D col)
+    {
+        string objectName = col.gameObject.name;
+        return RoomNavMeshBuild.NameContains(objectName, "void")
+               || RoomNavMeshBuild.NameContains(objectName, "vacio")
+               || RoomNavMeshBuild.NameContains(objectName, "vacío");
     }
 
     // ---------------- VACÍOS ----------------
@@ -569,7 +1038,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
     private bool BodyInsideRock(Vector2 position)
     {
-        return TryGetOverlappedRock(position, bodyRadius * 0.72f, out _);
+        return TryGetOverlappedRock(position, RockProbeRadius, out _);
     }
 
     /// <summary>
@@ -583,7 +1052,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
         for (int pass = 0; pass < 3; pass++)
         {
-            if (!TryGetOverlappedRock(position, bodyRadius * 0.72f, out Collider2D rock))
+            if (!TryGetOverlappedRock(position, RockProbeRadius, out Collider2D rock))
                 return position;
 
             // ese centro puede quedar en cualquier lado y empujaba al enemigo en la dirección equivocada.
@@ -611,7 +1080,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                 for (float distance = 0.08f; distance <= bodyRadius * 3.2f; distance += 0.08f)
                 {
                     Vector2 candidate = position + dirs[d] * distance;
-                    if (TryGetOverlappedRock(candidate, bodyRadius * 0.55f, out _))
+                    if (TryGetOverlappedRock(candidate, RockProbeRadius, out _))
                         continue;
 
                     if (!IsSafeGround(candidate))
@@ -623,7 +1092,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
                         if (!DungeonNavMesh.SampleWalkable(candidate, out Vector2 onMesh)
                             || (onMesh - candidate).sqrMagnitude > 0.3f * 0.3f)
                             continue;
-                        if (TryGetOverlappedRock(onMesh, bodyRadius * 0.55f, out _))
+                        if (TryGetOverlappedRock(onMesh, RockProbeRadius, out _))
                             continue;
                         candidate = onMesh;
                     }
@@ -680,7 +1149,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
             return next;
 
         float travel = Mathf.Max(0.04f, speedOverride * Time.fixedDeltaTime);
-        float probe = bodyRadius * 0.92f;
+        float probe = RockProbeRadius;
 
         // Solo si el centro ya esta adentro de la piedra. Si apenas la roza, se desliza por el costado.
         if (TryGetOverlappedRock(from, bodyRadius * 0.35f, out Collider2D rock))
@@ -819,7 +1288,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
             return false;
 
         Vector2 dir = delta / distance;
-        int hitCount = Physics2D.CircleCast(from, avoidanceRadius, dir, obstacleFilter, AvoidanceHitBuffer, distance);
+        int hitCount = Physics2D.CircleCast(from, PhysicsProbeRadius, dir, obstacleFilter, AvoidanceHitBuffer, distance);
         if (hitCount <= 0)
             return false;
 
@@ -1102,6 +1571,8 @@ public class EnemyMovement : MonoBehaviour, IMovement
         return direction.y >= 0f ? Vector2.up : Vector2.down;
     }
 
+    // ¿Puede avanzar 'distance' en esa dirección sin chocar una piedra ni salirse de la malla?
+    // Lo usa el caracol para no elegir una dirección que lo estampa enseguida.
     public bool HasClearPath(Vector2 direction, float distance)
     {
         if (direction.sqrMagnitude < 0.0001f)
@@ -1112,7 +1583,7 @@ public class EnemyMovement : MonoBehaviour, IMovement
 
         if (obstacleLayers.value != 0)
         {
-            int hits = Physics2D.CircleCast(from, avoidanceRadius, dir, obstacleFilter, AvoidanceHitBuffer, distance);
+            int hits = Physics2D.CircleCast(from, PhysicsProbeRadius, dir, obstacleFilter, AvoidanceHitBuffer, distance);
             if (hits > 0)
                 return false;
         }

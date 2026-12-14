@@ -19,11 +19,16 @@ public class PlayerDash : MonoBehaviour
 
     [SerializeField] private AudioSource sfxSource;
 
+    // NUEVO: si el dash termina encimado con un enemigo, se espera a que se separen antes de volver a chocar con el.
+    // Este es el tiempo maximo de espera: despues se restaura igual y la fisica lo saca.
+    private const float RestoreTimeout = 0.8f;
+
     private InputAction dashAction;
     private float lastDashTime = -999f;
     private bool isDashing = false;
     private Collider2D[] playerColliders;
     private readonly System.Collections.Generic.List<Collider2D> ignoredEnemyColliders = new System.Collections.Generic.List<Collider2D>();
+    private Coroutine restoreRoutine; // NUEVO
 
     public bool IsDashing => isDashing;
 
@@ -65,7 +70,7 @@ public class PlayerDash : MonoBehaviour
             rb = GetComponent<Rigidbody2D>();
 
         if (animator == null)
-            animator = GetComponent<Animator> ();
+            animator = GetComponent<Animator>();
 
         if (quickAttack == null)
             quickAttack = GetComponent<QuickAttack>();
@@ -84,6 +89,10 @@ public class PlayerDash : MonoBehaviour
     private void OnDisable()
     {
         GamePause.GameplayFrozen -= CancelDash;
+
+        // NUEVO: al desactivarse (por ejemplo al morir) las corrutinas se cortan: se restauran los choques de una
+        restoreRoutine = null;
+        RestoreAllEnemyCollisions();
     }
 
     private void Update()
@@ -137,7 +146,7 @@ public class PlayerDash : MonoBehaviour
 
         lastDashTime = Time.time;
         isDashing = true;
-        IgnoreEnemyCollisions(true);
+        IgnoreEnemyCollisions(); // CAMBIADO: antes IgnoreEnemyCollisions(true)
 
         if (animator != null)
         {
@@ -146,7 +155,7 @@ public class PlayerDash : MonoBehaviour
 
         AudioManager.PlaySfx(GameSfx.Dash, sfxSource != null ? sfxSource.clip : null);
         GameMetrics.AbilityUsed("dash");
-            
+
 
         StartCoroutine(DashCoroutine(dashDirection));
     }
@@ -181,7 +190,7 @@ public class PlayerDash : MonoBehaviour
     private void EndDash(bool keepMomentum)
     {
         isDashing = false;
-        IgnoreEnemyCollisions(false);
+        RestoreEnemyCollisionsWhenClear(); // CAMBIADO: antes IgnoreEnemyCollisions(false) restauraba todo de golpe
 
         if (animator != null)
             animator.SetBool("IsDashing", false);
@@ -194,30 +203,18 @@ public class PlayerDash : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
     }
 
-    private void IgnoreEnemyCollisions(bool ignore)
+    // CAMBIADO: antes era IgnoreEnemyCollisions(bool). Ahora solo ignora; restaurar lo hacen los metodos de abajo.
+    // Si todavia habia colliders esperando a separarse de un dash anterior, se mantienen en la lista (no se pierden).
+    private void IgnoreEnemyCollisions()
     {
         if (playerColliders == null) return;
 
-        if (!ignore)
+        if (restoreRoutine != null)
         {
-            for (int i = 0; i < ignoredEnemyColliders.Count; i++)
-            {
-                Collider2D enemyCol = ignoredEnemyColliders[i];
-                if (enemyCol == null) continue;
-
-                for (int p = 0; p < playerColliders.Length; p++)
-                {
-                    Collider2D playerCol = playerColliders[p];
-                    if (playerCol == null) continue;
-                    Physics2D.IgnoreCollision(playerCol, enemyCol, false);
-                }
-            }
-
-            ignoredEnemyColliders.Clear();
-            return;
+            StopCoroutine(restoreRoutine);
+            restoreRoutine = null;
         }
 
-        ignoredEnemyColliders.Clear();
         int enemyLayer = LayerMask.NameToLayer("Enemy");
         if (enemyLayer < 0) return;
 
@@ -231,16 +228,109 @@ public class PlayerDash : MonoBehaviour
             {
                 Collider2D enemyCol = enemyCols[e];
                 if (enemyCol == null || enemyCol.isTrigger) continue;
+                if (ignoredEnemyColliders.Contains(enemyCol)) continue; // NUEVO
 
-                for (int p = 0; p < playerColliders.Length; p++)
-                {
-                    Collider2D playerCol = playerColliders[p];
-                    if (playerCol == null) continue;
-                    Physics2D.IgnoreCollision(playerCol, enemyCol, true);
-                }
-
+                SetIgnored(enemyCol, true);
                 ignoredEnemyColliders.Add(enemyCol);
             }
         }
+    }
+
+    // NUEVO
+    private void SetIgnored(Collider2D enemyCol, bool ignore)
+    {
+        for (int p = 0; p < playerColliders.Length; p++)
+        {
+            Collider2D playerCol = playerColliders[p];
+            if (playerCol == null) continue;
+            Physics2D.IgnoreCollision(playerCol, enemyCol, ignore);
+        }
+    }
+
+    // NUEVO: vuelve a chocar con todos los enemigos ya mismo
+    private void RestoreAllEnemyCollisions()
+    {
+        if (playerColliders == null) return;
+
+        for (int i = 0; i < ignoredEnemyColliders.Count; i++)
+        {
+            Collider2D enemyCol = ignoredEnemyColliders[i];
+            if (enemyCol != null)
+                SetIgnored(enemyCol, false);
+        }
+
+        ignoredEnemyColliders.Clear();
+    }
+
+    // NUEVO: vuelve a chocar con cada enemigo recien cuando ya no estan encimados.
+    // Si se restaurara con los cuerpos superpuestos, la fisica sacaria al jugador de un tiron.
+    private void RestoreEnemyCollisionsWhenClear()
+    {
+        if (restoreRoutine != null)
+            StopCoroutine(restoreRoutine);
+
+        if (!isActiveAndEnabled)
+        {
+            restoreRoutine = null;
+            RestoreAllEnemyCollisions();
+            return;
+        }
+
+        restoreRoutine = StartCoroutine(RestoreWhenClearRoutine());
+    }
+
+    // NUEVO
+    private IEnumerator RestoreWhenClearRoutine()
+    {
+        float elapsed = 0f;
+
+        while (ignoredEnemyColliders.Count > 0)
+        {
+            bool timedOut = elapsed >= RestoreTimeout;
+
+            for (int i = ignoredEnemyColliders.Count - 1; i >= 0; i--)
+            {
+                Collider2D enemyCol = ignoredEnemyColliders[i];
+                if (enemyCol == null)
+                {
+                    ignoredEnemyColliders.RemoveAt(i);
+                    continue;
+                }
+
+                if (!timedOut && OverlapsPlayer(enemyCol))
+                    continue;
+
+                SetIgnored(enemyCol, false);
+                ignoredEnemyColliders.RemoveAt(i);
+            }
+
+            if (ignoredEnemyColliders.Count == 0)
+                break;
+
+            yield return new WaitForFixedUpdate();
+            elapsed += Time.fixedDeltaTime;
+        }
+
+        restoreRoutine = null;
+    }
+
+    // NUEVO: ¿algun collider solido del jugador esta superpuesto con este collider del enemigo?
+    private bool OverlapsPlayer(Collider2D enemyCol)
+    {
+        if (!enemyCol.enabled || playerColliders == null)
+            return false;
+
+        for (int p = 0; p < playerColliders.Length; p++)
+        {
+            Collider2D playerCol = playerColliders[p];
+            if (playerCol == null || !playerCol.enabled || playerCol.isTrigger)
+                continue;
+
+            ColliderDistance2D distance = Physics2D.Distance(playerCol, enemyCol);
+            if (distance.isValid && distance.isOverlapped)
+                return true;
+        }
+
+        return false;
     }
 }

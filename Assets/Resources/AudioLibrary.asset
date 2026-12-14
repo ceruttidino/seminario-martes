@@ -20,6 +20,8 @@ MonoBehaviour:
   upgradeRoomMusic: {fileID: 0}
   bossMusicByFloor:
   - {fileID: 8300000, guid: 6f1da446eec11974a95327107d01d559, type: 3}
+  toadBossMusic: {fileID: 0}
+  crowBossMusic: {fileID: 0}
   victoryMusic: {fileID: 0}
   gameOverMusic: {fileID: 0}
   healPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
@@ -41,7 +43,7 @@ MonoBehaviour:
   dash: {fileID: 8300000, guid: 9356e93bee8a72143a1dd57325be9a6e, type: 3}
   dashVolume: 1
   playerHit: {fileID: 8300000, guid: 268af91c918fb8743a22d74193ccd242, type: 3}
-  playerHitVolume: 0.095
+  playerHitVolume: 1
   ratHurt: {fileID: 0}
   antHurt: {fileID: 0}
   snailHurt: {fileID: 0}
@@ -59,3 +61,15 @@ MonoBehaviour:
   spiderWalk: {fileID: 8300000, guid: 183fa353c9265ed4a8eae95a765dfb5f, type: 3}
   spiderWalkVolume: 0.35
   spiderPoisonFloor: {fileID: 8300000, guid: dc07a3321eb38ec4b9096e9544431eb0, type: 3}
+  containerHit: {fileID: 0}
+  containerOpen: {fileID: 0}
+  trashBagHit: {fileID: 0}
+  trashBagOpen: {fileID: 0}
+  ratDefault: {fileID: 0}
+  snailDefault: {fileID: 0}
+  moleDefault: {fileID: 0}
+  antDefault: {fileID: 0}
+  snakeDefault: {fileID: 0}
+  hedgehogDefault: {fileID: 0}
+  turtleDefault: {fileID: 0}
+  enemyDeath: {fileID: 0}
