@@ -114,6 +114,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 10
   damageFlash: {fileID: 0}
+  showHealthBar: 1
+  healthBarSettings:
+    size: {x: 0.8, y: 0.1}
+    borderThickness: 0.025
+    autoHeight: 1
+    heightOffset: 0.15
+    visibleTime: 4
+    fadeOutTime: 0.5
+    flashTime: 0.08
+    drainTime: 0.3
+    fillColor: {r: 0.85, g: 0.1, b: 0.1, a: 1}
+    flashColor: {r: 1, g: 1, b: 1, a: 1}
+    backgroundColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    borderSprite: {fileID: 0}
+    borderOnTop: 1
+    borderSpriteTint: {r: 1, g: 1, b: 1, a: 1}
+    sortingOrder: 500
   SuppressHitFeedback: 0
 --- !u!114 &6403652573984518618
 MonoBehaviour:
@@ -130,11 +148,18 @@ MonoBehaviour:
   player:
     serializedVersion: 2
     m_Bits: 512
-  ph: {fileID: 0}
   yoinkRange: 1.5
   canStealScrap: 1
   ammountScrapStolen: 5
   canStealKey: 0
+  spawnDuration: 0.5
+  hitDelay: 0.2
+  attackCooldown: 1.5
+  checkInterval: 0.1
+  attackOnce: 0
+  animator: {fileID: 809524005535921879}
+  sr: {fileID: 2372661868937148915}
+  leftClipFacesLeft: 0
 --- !u!114 &2871201394263986103
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -87,7 +87,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -108,6 +108,32 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -424,6 +450,9 @@ TextureImporter:
     nameFileIdTable:
       TopoDerrota-Sheet_0: 774000001
       TopoDerrota-Sheet_1: 774000002
+      TopoDerrota-Sheet_10: 774000011
+      TopoDerrota-Sheet_11: 774000012
+      TopoDerrota-Sheet_12: 774000013
       TopoDerrota-Sheet_2: 774000003
       TopoDerrota-Sheet_3: 774000004
       TopoDerrota-Sheet_4: 774000005
@@ -432,9 +461,6 @@ TextureImporter:
       TopoDerrota-Sheet_7: 774000008
       TopoDerrota-Sheet_8: 774000009
       TopoDerrota-Sheet_9: 774000010
-      TopoDerrota-Sheet_10: 774000011
-      TopoDerrota-Sheet_11: 774000012
-      TopoDerrota-Sheet_12: 774000013
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
