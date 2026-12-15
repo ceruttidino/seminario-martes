@@ -241,17 +241,15 @@ public class DisgustedToadBoss : BossBase
             float k = t / hopAirTime;
             rb.MovePosition(Vector2.Lerp(start, target, k));
 
-            if (toadVisual == null && visual != null)
-            {
-                float height = 4f * hopHeight * k * (1f - k);
+            float height = HopHeight(k);
+            if (visual != null)
                 visual.localPosition = baseVisualPos + Vector3.up * height;
+
+            if (toadVisual == null)
                 SetVisualScale(new Vector3(0.85f, 1.2f, 1f));
-            }
+
             if (shadow != null)
-            {
-                float height = 4f * hopHeight * k * (1f - k);
                 shadow.localScale = baseShadowScale * Mathf.Lerp(1f, 0.6f, hopHeight > 0f ? height / hopHeight : 0f);
-            }
 
             t += Time.deltaTime;
             yield return null;
@@ -303,8 +301,20 @@ public class DisgustedToadBoss : BossBase
         if (shadow != null && !airborne) shadow.localScale = baseShadowScale;
     }
 
+    private float HopHeight(float k)
+    {
+        const float peak = 0.34f;
+        k = Mathf.Clamp01(k);
+        float arc = k <= peak
+            ? Mathf.Sin((k / peak) * Mathf.PI * 0.5f)
+            : Mathf.Cos(Mathf.Pow((k - peak) / (1f - peak), 1.35f) * Mathf.PI * 0.5f);
+        return arc * hopHeight;
+    }
+
     private void TryLandingDamage(Vector2 landPosition)
     {
+        SpawnLandingShockwave(landPosition);
+
         if (player == null) return;
 
         float distance = Vector2.Distance(landPosition, player.position);
@@ -321,7 +331,8 @@ public class DisgustedToadBoss : BossBase
         if (player == null || contactDamage <= 0 || isAirborne) return;
 
         float range = GetBodyRadius() + contactRangeTiles * tileSize;
-        if (Vector2.Distance(rb.position, player.position) <= range)
+        Vector2 origin = centerPinned && visual != null ? (Vector2)visual.position : rb.position;
+        if (Vector2.Distance(origin, player.position) <= range)
             BossPlayerUtils.DamagePlayer(player.gameObject, contactDamage);
     }
 
@@ -570,6 +581,7 @@ public class DisgustedToadBoss : BossBase
         centerPinned = true;
         rb.linearVelocity = Vector2.zero;
         rb.bodyType = RigidbodyType2D.Kinematic;
+        AlignBodyCollider(true);
         HoldCenterPin(center);
     }
 
@@ -590,8 +602,77 @@ public class DisgustedToadBoss : BossBase
             return;
 
         centerPinned = false;
+        AlignBodyCollider(false);
         rb.bodyType = bodyTypeBeforePin;
         rb.linearVelocity = Vector2.zero;
+    }
+
+    private Vector2 savedBodyOffset;
+    private bool bodyOffsetSaved;
+
+    private void AlignBodyCollider(bool toSprite)
+    {
+        if (bodyCollider is not CircleCollider2D circle || visual == null)
+            return;
+
+        if (toSprite)
+        {
+            savedBodyOffset = circle.offset;
+            bodyOffsetSaved = true;
+            circle.offset = visual.localPosition;
+            return;
+        }
+
+        if (bodyOffsetSaved)
+            circle.offset = savedBodyOffset;
+    }
+
+    private void SpawnLandingShockwave(Vector2 center)
+    {
+        float radius = Mathf.Max(0.2f, landingDamageRadiusTiles * tileSize);
+        GameObject ringObject = new GameObject("ToadLandingShockwave");
+        ringObject.transform.position = center;
+        if (transform.parent != null)
+            ringObject.transform.SetParent(transform.parent, true);
+
+        LineRenderer ring = ringObject.AddComponent<LineRenderer>();
+        ring.useWorldSpace = false;
+        ring.loop = true;
+        ring.positionCount = 40;
+        ring.widthMultiplier = 0.11f;
+        ring.numCapVertices = 4;
+        ring.sortingOrder = 6;
+        ring.material = new Material(Shader.Find("Sprites/Default"));
+        StartCoroutine(ExpandLandingRing(ring, radius));
+    }
+
+    private static IEnumerator ExpandLandingRing(LineRenderer ring, float radius)
+    {
+        const int count = 40;
+        const float duration = 0.34f;
+        float t = 0f;
+        Color color = new Color(0.72f, 0.95f, 0.38f, 0.9f);
+
+        while (t < duration && ring != null)
+        {
+            float k = t / duration;
+            float current = Mathf.Lerp(radius * 0.2f, radius, 1f - (1f - k) * (1f - k));
+            color.a = 0.9f * (1f - k);
+            ring.startColor = color;
+            ring.endColor = color;
+
+            for (int i = 0; i < count; i++)
+            {
+                float angle = i / (float)count * Mathf.PI * 2f;
+                ring.SetPosition(i, new Vector3(Mathf.Cos(angle) * current, Mathf.Sin(angle) * current, 0f));
+            }
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        if (ring != null)
+            Destroy(ring.gameObject);
     }
     private void PlaceShadowUnderFeet()
     {
@@ -628,7 +709,7 @@ public class DisgustedToadBoss : BossBase
         if (toadVisual != null)
             toadVisual.PlayTornadoLoop();
 
-        const float secondsPerTurn = 2.2f;
+        const float secondsPerTurn = 3.6f;
         float omega = (Mathf.PI * 2f) / secondsPerTurn;
         float spun = 0f;
         const float fullSpin = Mathf.PI * 2f * 3f;

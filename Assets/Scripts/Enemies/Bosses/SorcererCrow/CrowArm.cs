@@ -131,6 +131,10 @@ public class CrowArm : MonoBehaviour, IDamageable
             yield return Animate(0.25f, k => portalVisual.localScale = portalFullScale * (1f - k));
         }
 
+        float remainRed = redUntil - Time.time;
+        if (remainRed > 0f)
+            yield return new WaitForSeconds(remainRed);
+
         IsFinished = true;
         Destroy(gameObject);
     }
@@ -200,11 +204,34 @@ public class CrowArm : MonoBehaviour, IDamageable
             return;
 
         struck = true;
-
-        if (armRenderer != null)
-            armRenderer.color = new Color(1f, 0.55f, 0.55f, 1f);
+        redUntil = Time.time + 1f;
+        StartCoroutine(PaintRed());
 
         if (owner != null)
             owner.OnArmStruck(damage);
+    }
+
+    private float redUntil;
+
+    private IEnumerator PaintRed()
+    {
+        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>(true);
+        Color red = new Color(1f, 0.22f, 0.22f, 1f);
+        while (Time.time < redUntil)
+        {
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null)
+                    renderers[i].color = red;
+            }
+
+            yield return null;
+        }
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null)
+                renderers[i].color = Color.white;
+        }
     }
 }
