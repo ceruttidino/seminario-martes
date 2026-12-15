@@ -617,14 +617,14 @@ public class DisgustedToadBoss : BossBase
             aim = Vector2.right;
         float angle = Mathf.Atan2(aim.y, aim.x);
         const float spinSign = -1f;
+        Vector2 anchor = TornadoAnchor(center);
 
-        ShowTongueWarning(center, angle, reach);
-        yield return LeapTo(center, playTornadoIntro: true);
+        yield return LeapTo(anchor, playTornadoIntro: true, warningAngle: angle, warningLength: reach);
         HideTongueWarning();
         if (isDead)
             yield break;
 
-        PinToCenter(center);
+        PinToCenter(anchor);
         if (toadVisual != null)
             toadVisual.PlayTornadoLoop();
 
@@ -635,11 +635,11 @@ public class DisgustedToadBoss : BossBase
         AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
 
         if (tongue != null)
-            tongue.Place(center, angle, reach);
+            tongue.Place(anchor, angle, reach);
 
         while (spun < fullSpin && !isDead)
         {
-            HoldCenterPin(center);
+            HoldCenterPin(anchor);
             TryContactDamage();
 
             float step = omega * Time.deltaTime;
@@ -647,7 +647,7 @@ public class DisgustedToadBoss : BossBase
             angle += step * spinSign;
             if (tongue != null)
             {
-                tongue.Place(center, angle, reach);
+                tongue.Place(anchor, angle, reach);
                 if (player != null && !IsPlayerDashing())
                     tongue.TryDamage(player.position, 0.45f, 1);
             }
@@ -676,7 +676,16 @@ public class DisgustedToadBoss : BossBase
             visual.localRotation = baseVisualRot;
     }
 
-    private IEnumerator LeapTo(Vector2 target, bool playTornadoIntro = false)
+    private Vector2 TornadoAnchor(Vector2 roomCenter)
+    {
+        if (visual == null)
+            return roomCenter;
+
+        // El dibujo cuelga debajo del cuerpo. Lo subo para que el torbellino quede en el centro.
+        return roomCenter - (Vector2)visual.localPosition + Vector2.up * 0.8f;
+    }
+
+    private IEnumerator LeapTo(Vector2 target, bool playTornadoIntro = false, float warningAngle = 0f, float warningLength = 0f)
     {
         Vector2 start = rb.position;
         Vector2 delta = target - start;
@@ -689,10 +698,18 @@ public class DisgustedToadBoss : BossBase
             toadVisual.PlayHop(delta, hopTime);
 
         SetAirborne(true);
+        const float warningLead = 0.4f;
+        bool warned = false;
         float t = 0f;
         while (t < hopTime && !isDead)
         {
             HoldTravel(start, target, t / hopTime);
+            if (playTornadoIntro && !warned && hopTime - t <= warningLead)
+            {
+                ShowTongueWarning(target, warningAngle, warningLength);
+                warned = true;
+            }
+
             t += Time.deltaTime;
             yield return null;
         }

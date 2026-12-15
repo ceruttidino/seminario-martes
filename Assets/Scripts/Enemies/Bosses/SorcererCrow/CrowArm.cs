@@ -54,33 +54,48 @@ public class CrowArm : MonoBehaviour, IDamageable
         retractAt = time;
     }
 
+    private SpriteRenderer portalRenderer;
+    private Sprite[] fistOpen;
+    private Sprite[] fistIdle;
+    private Sprite[] fistClose;
+
     private void Build(SorcererCrowBoss newOwner, float newTellTime, int newContactDamage)
     {
         owner = newOwner;
         tellTime = Mathf.Max(0.05f, newTellTime);
         contactDamage = newContactDamage;
 
-        // Portal (pegado al piso)
+        CrowSprites.Ensure();
+        bool phaseTwo = owner != null && owner.IsPossessed;
+        fistOpen = phaseTwo ? CrowSprites.FistOpen2 : CrowSprites.FistOpen1;
+        fistIdle = phaseTwo ? CrowSprites.FistIdle2 : CrowSprites.FistIdle1;
+        fistClose = phaseTwo ? CrowSprites.FistClose2 : CrowSprites.FistClose1;
+        bool sheets = fistOpen != null && fistOpen.Length > 0;
+
         GameObject portal = new GameObject("Portal");
         portal.transform.SetParent(transform, false);
-        SpriteRenderer portalRenderer = portal.AddComponent<SpriteRenderer>();
-        portalRenderer.sprite = CrowArt.Portal();
+        portalRenderer = portal.AddComponent<SpriteRenderer>();
+        portalRenderer.sprite = sheets && CrowSprites.PortalOpen.Length > 0 ? CrowSprites.PortalOpen[0] : CrowArt.Portal();
         portalRenderer.sortingOrder = 1;
         portalVisual = portal.transform;
-        float portalScale = 2.6f / Mathf.Max(0.01f, portalRenderer.sprite.bounds.size.x);
+        float portalScale = sheets ? 1.5f : 2.6f / Mathf.Max(0.01f, portalRenderer.sprite.bounds.size.x);
         portalFullScale = new Vector3(portalScale, portalScale, 1f);
-        portalVisual.localScale = Vector3.zero;
+        portalVisual.localScale = sheets ? portalFullScale : Vector3.zero;
 
-        // Brazo (el pivote del sprite esta abajo: crece hacia arriba)
         GameObject armObject = new GameObject("Arm");
         armObject.transform.SetParent(transform, false);
         armRenderer = armObject.AddComponent<SpriteRenderer>();
-        armRenderer.sprite = CrowArt.Arm();
+        armRenderer.sprite = sheets ? fistOpen[0] : CrowArt.Arm();
         armRenderer.sortingOrder = 11;
         armVisual = armObject.transform;
-        float armScale = 2.4f / Mathf.Max(0.01f, armRenderer.sprite.bounds.size.y);
+        float armScale = sheets ? 1.35f : 2.4f / Mathf.Max(0.01f, armRenderer.sprite.bounds.size.y);
         armFullScale = new Vector3(armScale, armScale, 1f);
-        armVisual.localScale = new Vector3(armFullScale.x, 0f, 1f);
+        armVisual.localScale = sheets ? armFullScale : new Vector3(armFullScale.x, 0f, 1f);
+        if (sheets)
+        {
+            armRenderer.enabled = false;
+            armVisual.localPosition = new Vector3(0f, 0.75f, 0f);
+        }
 
         // Zona donde se lo puede golpear / donde pega al emerger
         float armHeight = 2.4f;
@@ -98,31 +113,71 @@ public class CrowArm : MonoBehaviour, IDamageable
 
     private IEnumerator Lifecycle()
     {
-        // 1) Aviso: se abre el portal
-        yield return Animate(tellTime, k => portalVisual.localScale = portalFullScale * k);
+        if (fistOpen != null && fistOpen.Length > 0)
+            yield return Play(portalRenderer, CrowSprites.PortalOpen, tellTime);
+        else
+            yield return Animate(tellTime, k => portalVisual.localScale = portalFullScale * k);
 
-        // 2) El brazo sale disparado
         exposed = true;
         hitbox.enabled = true;
         strikeDamageUntil = Time.time + StrikeDamageWindow;
-        yield return Animate(0.12f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * k, 1f));
+        armRenderer.enabled = true;
+        if (fistOpen != null && fistOpen.Length > 0)
+            yield return Play(armRenderer, fistOpen, 0.45f);
+        else
+            yield return Animate(0.12f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * k, 1f));
 
-        // 3) Expuesto hasta que lo golpeen o se cumpla el tiempo
+        float idleTime = 0f;
         while (!struck && Time.time < retractAt)
         {
             TryHurtPlayer();
+            if (fistIdle != null && fistIdle.Length > 0)
+            {
+                idleTime += Time.deltaTime;
+                armRenderer.sprite = fistIdle[Mathf.FloorToInt(idleTime * 10f) % fistIdle.Length];
+            }
             yield return null;
         }
 
-        // 4) Se retrae y se cierra el portal
         exposed = false;
         retracting = true;
         hitbox.enabled = false;
-        yield return Animate(0.15f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * (1f - k), 1f));
-        yield return Animate(0.25f, k => portalVisual.localScale = portalFullScale * (1f - k));
+        if (fistClose != null && fistClose.Length > 0)
+        {
+            yield return Play(armRenderer, fistClose, 0.5f);
+            armRenderer.enabled = false;
+            yield return Play(portalRenderer, CrowSprites.PortalClose, 0.35f);
+        }
+        else
+        {
+            yield return Animate(0.15f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * (1f - k), 1f));
+            yield return Animate(0.25f, k => portalVisual.localScale = portalFullScale * (1f - k));
+        }
 
         IsFinished = true;
         Destroy(gameObject);
+    }
+
+    private static IEnumerator Play(SpriteRenderer renderer, Sprite[] frames, float duration)
+    {
+        if (renderer == null || frames == null || frames.Length == 0)
+        {
+            if (duration > 0f)
+                yield return new WaitForSeconds(duration);
+            yield break;
+        }
+
+        float t = 0f;
+        duration = Mathf.Max(0.05f, duration);
+        while (t < duration)
+        {
+            int index = Mathf.Min(frames.Length - 1, Mathf.FloorToInt((t / duration) * frames.Length));
+            renderer.sprite = frames[index];
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        renderer.sprite = frames[frames.Length - 1];
     }
 
     private static IEnumerator Animate(float duration, Action<float> apply)

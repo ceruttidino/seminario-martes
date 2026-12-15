@@ -57,7 +57,9 @@ public class CrowRaven : MonoBehaviour, IDamageable
         go.transform.localScale = Vector3.one * scale;
 
         SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
-        renderer.sprite = CrowArt.Raven(white);
+        CrowSprites.Ensure();
+        Sprite[] clip = white ? CrowSprites.RavenParry : CrowSprites.RavenHurt;
+        renderer.sprite = clip != null && clip.Length > 0 ? clip[0] : CrowArt.Raven(white);
         renderer.sortingOrder = 12;
 
         // El sprite mira hacia la derecha: horizontal se espeja, vertical se rota (asi el collider acompaña al cuerpo).
@@ -87,14 +89,27 @@ public class CrowRaven : MonoBehaviour, IDamageable
         raven.startPosition = position;
         raven.travelLimit = travelLimit;
         raven.bobOffset = Random.value * 6f;
+        raven.spriteRenderer = renderer;
         raven.scale = scale;
+        raven.frames = clip;
         return raven;
     }
+
+    private Sprite[] frames;
+    private SpriteRenderer spriteRenderer;
+    private float frameTime;
 
     private void Update()
     {
         if (hit)
             return;
+
+        if (spriteRenderer != null && frames != null && frames.Length > 1)
+        {
+            frameTime += Time.deltaTime;
+            int index = Mathf.FloorToInt(frameTime * 12f) % frames.Length;
+            spriteRenderer.sprite = frames[index];
+        }
 
         traveled += speed * Time.deltaTime;
 

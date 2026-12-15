@@ -36,6 +36,7 @@ public class SorcererCrowBoss : BossBase
     [SerializeField] private DamageFlash damageFlash;
     [SerializeField] private Transform visual;
     [SerializeField] private SpriteRenderer visualRenderer;
+    private CrowBossVisual crowVisual;
 
     [Header("Vida por fase")]
     [Tooltip("Vida de la PRIMERA fase (The Sorcerer Crow). Tiene que ser mayor que la de la segunda.")]
@@ -128,6 +129,8 @@ public class SorcererCrowBoss : BossBase
     private Vector3 baseVisualScale = Vector3.one;
 
     private bool possessed;
+
+    public bool IsPossessed => possessed;
     private bool phaseTransitionPending;
     private bool stunned;
     private bool onArena = true;
@@ -192,8 +195,14 @@ public class SorcererCrowBoss : BossBase
         if (visual == null) visual = transform.Find("Visual");
         if (visualRenderer == null && visual != null) visualRenderer = visual.GetComponent<SpriteRenderer>();
 
-        // Arte: si el prefab no trae sprite se usa el placeholder generado por codigo (ver CrowArt).
-        if (visualRenderer != null && visualRenderer.sprite == null)
+        if (visual != null && visualRenderer != null)
+        {
+            crowVisual = visual.GetComponent<CrowBossVisual>();
+            if (crowVisual == null)
+                crowVisual = visual.gameObject.AddComponent<CrowBossVisual>();
+            crowVisual.Initialize(visualRenderer);
+        }
+        else if (visualRenderer != null && visualRenderer.sprite == null)
             visualRenderer.sprite = CrowArt.Body(false);
 
         if (visual != null)
@@ -234,7 +243,7 @@ public class SorcererCrowBoss : BossBase
     private void Update()
     {
         // Flotacion suave en reposo (no durante el cambio de fase, que anima la posicion por su cuenta).
-        if (visual != null && onArena && !isDead && !phaseTransitionPending)
+        if (visual != null && onArena && !isDead && !phaseTransitionPending && (crowVisual == null || crowVisual.IsIdle))
             visual.localPosition = new Vector3(baseVisualPos.x, baseVisualPos.y + Mathf.Sin(Time.time * 2.2f) * 0.06f, baseVisualPos.z);
     }
 
@@ -253,7 +262,12 @@ public class SorcererCrowBoss : BossBase
     {
         FindPlayer();
         AudioManager.PlayLoop(GameSfx.CrowIdle);
-        yield return new WaitForSeconds(1f);
+        if (crowVisual != null)
+            yield return new WaitForSeconds(crowVisual.PlayIntro());
+        else
+            yield return new WaitForSeconds(1f);
+        if (crowVisual != null)
+            crowVisual.PlayIdle(false);
 
         while (!isDead)
         {
@@ -327,15 +341,22 @@ public class SorcererCrowBoss : BossBase
         float delay = possessed ? possessedOrbDelay : orbDelay;
         float speed = possessed ? orbSpeed * possessedOrbSpeedMultiplier : orbSpeed;
 
-        // Abre el pico (aviso)
-        float t = 0f;
-        while (t < orbTellTime && !ShouldAbort)
+        if (crowVisual != null)
+            yield return new WaitForSeconds(crowVisual.PlayShootIntro());
+        else
         {
-            float k = t / orbTellTime;
-            SetVisualScale(new Vector3(1f + 0.16f * k, 1f - 0.08f * k, 1f));
-            t += Time.deltaTime;
-            yield return null;
+            float t = 0f;
+            while (t < orbTellTime && !ShouldAbort)
+            {
+                float k = t / orbTellTime;
+                SetVisualScale(new Vector3(1f + 0.16f * k, 1f - 0.08f * k, 1f));
+                t += Time.deltaTime;
+                yield return null;
+            }
         }
+
+        if (crowVisual != null)
+            crowVisual.PlayShoot();
 
         for (int i = 0; i < count; i++)
         {
@@ -349,6 +370,8 @@ public class SorcererCrowBoss : BossBase
         }
 
         ResetVisual();
+        if (crowVisual != null)
+            crowVisual.PlayIdle(possessed);
 
         // Espera a que la ultima orbe se resuelva (desviada, impacto o se pierde).
         float safety = Time.time + 7f;
@@ -604,19 +627,33 @@ public class SorcererCrowBoss : BossBase
         float interval = possessed ? possessedRavenInterval : ravenInterval;
         float speed = possessed ? ravenSpeed * possessedRavenSpeedMultiplier : ravenSpeed;
 
-        // Chillido: se agranda, tiembla y desaparece.
-        float t = 0f;
-        const float screech = 0.8f;
-        while (t < screech && !ShouldAbort)
+        if (crowVisual != null)
         {
-            float k = t / screech;
-            SetVisualScale(new Vector3(1f + 0.25f * k, 1f + 0.25f * k, 1f));
-            if (visual != null)
-                visual.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 40f) * 4f);
-            if (((int)(t * 10f)) % 3 == 0)
-                CameraShake.Play(0.1f, 0.06f);
-            t += Time.deltaTime;
-            yield return null;
+            float scream = crowVisual.PlayScream();
+            float t = 0f;
+            while (t < scream && !ShouldAbort)
+            {
+                if (((int)(t * 10f)) % 3 == 0)
+                    CameraShake.Play(0.1f, 0.06f);
+                t += Time.deltaTime;
+                yield return null;
+            }
+        }
+        else
+        {
+            float t = 0f;
+            const float screech = 0.8f;
+            while (t < screech && !ShouldAbort)
+            {
+                float k = t / screech;
+                SetVisualScale(new Vector3(1f + 0.25f * k, 1f + 0.25f * k, 1f));
+                if (visual != null)
+                    visual.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 40f) * 4f);
+                if (((int)(t * 10f)) % 3 == 0)
+                    CameraShake.Play(0.1f, 0.06f);
+                t += Time.deltaTime;
+                yield return null;
+            }
         }
 
         if (visual != null)
@@ -820,6 +857,8 @@ public class SorcererCrowBoss : BossBase
     {
         SetVisualScale(new Vector3(0.4f, 0.4f, 1f));
         SetOnArena(true);
+        if (crowVisual != null)
+            crowVisual.PlayIdle(possessed);
 
         float t = 0f;
         const float appear = 0.5f;
@@ -915,6 +954,9 @@ public class SorcererCrowBoss : BossBase
         CrowDeathFx.FeatherBurst(body, room, 40, 2.5f, 7f, 1.9f, 4.5f, FeatherDark, FeatherViolet);
 
         // Se sacude y "grita": se hincha un poco mientras el color se va apagando.
+        if (crowVisual != null)
+            crowVisual.PlayFakeDeath();
+
         t = 0f;
         while (t < deathConvulseTime)
         {
@@ -922,7 +964,7 @@ public class SorcererCrowBoss : BossBase
             float swell = 1f + 0.14f * Mathf.Sin(k * Mathf.PI);
             SetVisualScale(new Vector3(swell, swell, 1f));
 
-            if (visual != null)
+            if (visual != null && crowVisual == null)
             {
                 visual.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 55f) * 7f * (1f - 0.4f * k));
                 visual.localPosition = baseVisualPos + (Vector3)(Random.insideUnitCircle * 0.06f);
@@ -942,7 +984,7 @@ public class SorcererCrowBoss : BossBase
             float fall = k * k;
             SetVisualScale(new Vector3(1f + 0.1f * fall, 1f - 0.45f * fall, 1f));
 
-            if (visual != null)
+            if (visual != null && crowVisual == null)
             {
                 visual.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 30f) * 3f * (1f - k));
                 visual.localPosition = baseVisualPos + fallenOffset * fall;
@@ -960,7 +1002,7 @@ public class SorcererCrowBoss : BossBase
             yield return null;
         }
 
-        if (visual != null)
+        if (visual != null && crowVisual == null)
         {
             visual.localRotation = Quaternion.identity;
             visual.localPosition = baseVisualPos + fallenOffset;
@@ -995,7 +1037,7 @@ public class SorcererCrowBoss : BossBase
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * (10f + 14f * k));
             SetTint(Color.Lerp(grayTint, Color.Lerp(chargeTint, Color.white, pulse * 0.5f), k * k));
 
-            if (visual != null)
+            if (visual != null && crowVisual == null)
                 visual.localPosition = baseVisualPos + fallenOffset + (Vector3)(Random.insideUnitCircle * (0.02f + 0.07f * k));
 
             t += Time.deltaTime;
@@ -1008,7 +1050,9 @@ public class SorcererCrowBoss : BossBase
         barFill = 0f;
 
         possessed = true;
-        if (visualRenderer != null)
+        if (crowVisual != null)
+            crowVisual.PlayPhase2Intro();
+        else if (visualRenderer != null)
             visualRenderer.sprite = CrowArt.Body(true);
         SetTint(possessedTint);
 
@@ -1034,7 +1078,7 @@ public class SorcererCrowBoss : BossBase
 
             SetVisualScale(new Vector3(Mathf.Lerp(1.1f, 1f, k) * pop, Mathf.Lerp(0.55f, 1f, rise) * pop, 1f));
 
-            if (visual != null)
+            if (visual != null && crowVisual == null)
                 visual.localPosition = Vector3.LerpUnclamped(baseVisualPos + fallenOffset, baseVisualPos, rise);
 
             t += Time.deltaTime;
@@ -1042,6 +1086,16 @@ public class SorcererCrowBoss : BossBase
         }
 
         ResetVisual();
+        if (crowVisual != null)
+        {
+            float intro = CrowSprites.Phase2Intro != null && CrowSprites.Phase2Intro.Length > 0
+                ? CrowSprites.Phase2Intro.Length / 10f
+                : 0f;
+            float leftover = intro - rebirthRiseTime;
+            if (leftover > 0.05f)
+                yield return new WaitForSeconds(leftover);
+            crowVisual.PlayIdle(true);
+        }
         phaseTransitionPending = false;
         RefreshDamageable();
 
@@ -1131,6 +1185,8 @@ public class SorcererCrowBoss : BossBase
         stunned = false;
 
         CameraShake.Play(0.6f, 0.3f);
+        if (crowVisual != null)
+            crowVisual.PlayDeath();
 
         OpenRoomAfterDefeat();
     }
@@ -1159,6 +1215,9 @@ public class SorcererCrowBoss : BossBase
 
     private void SetVisualScale(Vector3 multiplier)
     {
+        if (crowVisual != null)
+            return;
+
         if (visual != null)
             visual.localScale = Vector3.Scale(baseVisualScale, multiplier);
     }

@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class CrowFx : MonoBehaviour
 {
-    private enum Mode { ScaleIn, FadeBar }
+    private enum Mode { ScaleIn, FadeBar, Sheet }
 
     private Mode mode;
     private SpriteRenderer sr;
@@ -16,11 +16,16 @@ public class CrowFx : MonoBehaviour
     private float openTime;
     private float holdTime;
     private float closeTime;
+    private Sprite[] sheetOpen;
+    private Sprite[] sheetClose;
+    private Sprite sheetHold;
 
     /// <summary>Portal ovalado en el piso: se abre, se queda y se cierra.</summary>
     public static GameObject Portal(Vector2 position, Transform parent, float openTime, float holdTime, float closeTime, float widthUnits)
     {
-        Sprite sprite = CrowArt.Portal();
+        CrowSprites.Ensure();
+        bool sheets = CrowSprites.PortalOpen != null && CrowSprites.PortalOpen.Length > 0;
+        Sprite sprite = sheets ? CrowSprites.PortalOpen[0] : CrowArt.Portal();
 
         GameObject go = new GameObject("CrowPortalFx");
         go.transform.position = position;
@@ -35,7 +40,10 @@ public class CrowFx : MonoBehaviour
         float scale = widthUnits / spriteWidth;
 
         CrowFx fx = go.AddComponent<CrowFx>();
-        fx.Setup(Mode.ScaleIn, renderer, new Vector3(scale, scale, 1f), Color.white, openTime, holdTime, closeTime);
+        fx.sheetOpen = sheets ? CrowSprites.PortalOpen : null;
+        fx.sheetClose = sheets ? CrowSprites.PortalClose : null;
+        fx.sheetHold = sheets ? CrowSprites.PortalIdle : null;
+        fx.Setup(sheets ? Mode.Sheet : Mode.ScaleIn, renderer, new Vector3(scale, scale, 1f), Color.white, openTime, holdTime, closeTime);
         return go;
     }
 
@@ -74,15 +82,25 @@ public class CrowFx : MonoBehaviour
 
     private IEnumerator Run()
     {
+        if (mode == Mode.Sheet)
+            transform.localScale = targetScale;
+
         float t = 0f;
         while (t < openTime)
         {
             t += Time.deltaTime;
-            Apply(Mathf.Clamp01(t / openTime));
+            float k = Mathf.Clamp01(t / openTime);
+            if (mode == Mode.Sheet)
+                ShowFrame(sheetOpen, k);
+            else
+                Apply(k);
             yield return null;
         }
 
-        Apply(1f);
+        if (mode == Mode.Sheet)
+            ShowHold();
+        else
+            Apply(1f);
 
         float held = 0f;
         while (held < holdTime)
@@ -95,11 +113,35 @@ public class CrowFx : MonoBehaviour
         while (t < closeTime)
         {
             t += Time.deltaTime;
-            Apply(1f - Mathf.Clamp01(t / closeTime));
+            float k = Mathf.Clamp01(t / closeTime);
+            if (mode == Mode.Sheet)
+                ShowFrame(sheetClose, k);
+            else
+                Apply(1f - k);
             yield return null;
         }
 
         Destroy(gameObject);
+    }
+
+    private void ShowFrame(Sprite[] frames, float k)
+    {
+        if (sr == null || frames == null || frames.Length == 0)
+            return;
+
+        int index = Mathf.Min(frames.Length - 1, Mathf.FloorToInt(k * frames.Length));
+        sr.sprite = frames[index];
+    }
+
+    private void ShowHold()
+    {
+        if (sr == null)
+            return;
+
+        if (sheetHold != null)
+            sr.sprite = sheetHold;
+        else if (sheetOpen != null && sheetOpen.Length > 0)
+            sr.sprite = sheetOpen[sheetOpen.Length - 1];
     }
 
     private void Apply(float k)

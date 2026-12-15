@@ -54,8 +54,11 @@ public class CrowOrb : MonoBehaviour
         if (parent != null)
             go.transform.SetParent(parent, true);
 
+        CrowSprites.Ensure();
         SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
-        renderer.sprite = deflectable ? CrowArt.OrbDeflectable() : CrowArt.Orb();
+        renderer.sprite = deflectable
+            ? (CrowSprites.OrbParry != null ? CrowSprites.OrbParry : CrowArt.OrbDeflectable())
+            : (CrowSprites.OrbHurt != null ? CrowSprites.OrbHurt : CrowArt.Orb());
         renderer.sortingOrder = 12;
 
         // Rigidbody + collider trigger: solo para ver la forma real de la orbe (Gizmos) y para que otros sistemas
