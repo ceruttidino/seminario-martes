@@ -172,15 +172,12 @@ public class EnemyMovement : MonoBehaviour, IMovement
         bodyColliders = CollectSolidColliders();
         collisionRadius = MeasureBodyRadius();
 
-        // La rata y el búho se traban contra las piedras con el agente chico.
-        // Los dos rodean por una esquina libre. El resto conserva el recorrido anterior.
-        // la hormiga también. El NavMesh está bakeado con un radio diminuto (0.02), así que con el agente
-        // el CENTRO de la hormiga podía llegar al borde de la piedra y medio cuerpo quedaba adentro (parecía que la
-        // atravesaba). Este modo mide el cuerpo real y lo mantiene afuera de las piedras.
+        // Estos enemigos mantienen su cuerpo fuera de las piedras en vez de confiar solo en el radio del agente.
         directionalSheets = GetComponent<RegeneratingRat>() != null;
         steerAroundRocks = directionalSheets
                            || GetComponent<VanishingOwl>() != null
                            || GetComponent<HungryAnt>() != null
+                           || GetComponent<PoisonousSnake>() != null
                            || GetComponent<SlimeTrailSpawner>() != null;
         if (steerAroundRocks)
         {
