@@ -287,6 +287,12 @@ public class AudioManager : MonoBehaviour
         Instance.StopLoopInternal();
     }
 
+    public static void StopLoop(GameSfx id)
+    {
+        if (Instance == null) return;
+        Instance.StopLoopInternal(id);
+    }
+
     public static void PlayMusic(GameMusic track)
     {
         if (Instance == null) return;
@@ -316,6 +322,16 @@ public class AudioManager : MonoBehaviour
             return;
 
         Instance.PlayMusicInternal(track, fallbackToDungeon: true);
+    }
+
+    public static void PlayCrowResurrectionMusic()
+    {
+        if (Instance == null || Instance.library == null) return;
+
+        AudioClip clip = Instance.library.crowResurrectionMusic != null
+            ? Instance.library.crowResurrectionMusic
+            : Instance.library.crowBossMusic;
+        Instance.PlayMusicClip(GameMusic.Boss, clip);
     }
 
     private void PlaySfxInternal(GameSfx id, AudioClip fallback)
@@ -395,6 +411,14 @@ public class AudioManager : MonoBehaviour
         loopSource.clip = null;
     }
 
+    private void StopLoopInternal(GameSfx id)
+    {
+        AudioClip clip = library != null ? library.GetSfx(id) : null;
+        if (loopSource == null || clip == null || loopSource.clip != clip) return;
+
+        StopLoopInternal();
+    }
+
     private void PlayClip(AudioClip clip, float volume, float pitch)
     {
         if (clip == null || sfxVoices == null) return;
@@ -416,16 +440,32 @@ public class AudioManager : MonoBehaviour
         AudioClip clip = null;
         if (room.GetComponentInChildren<DisgustedToadBoss>(true) != null)
             clip = library.toadBossMusic;
-        else if (room.GetComponentInChildren<SorcererCrowBoss>(true) != null)
-            clip = library.crowBossMusic;
+        else
+        {
+            SorcererCrowBoss crow = room.GetComponentInChildren<SorcererCrowBoss>(true);
+            if (crow != null)
+            {
+                clip = crow.UsesResurrectionMusic && library.crowResurrectionMusic != null
+                    ? library.crowResurrectionMusic
+                    : library.crowBossMusic;
+            }
+        }
 
         if (clip == null)
             return false;
 
-        if (currentMusic == GameMusic.Boss && currentMusicClip == clip && musicSource.isPlaying)
+        return PlayMusicClip(GameMusic.Boss, clip);
+    }
+
+    private bool PlayMusicClip(GameMusic track, AudioClip clip)
+    {
+        if (clip == null)
+            return false;
+
+        if (currentMusic == track && currentMusicClip == clip && musicSource.isPlaying)
             return true;
 
-        currentMusic = GameMusic.Boss;
+        currentMusic = track;
         currentMusicClip = clip;
 
         if (musicFade != null)
@@ -452,17 +492,7 @@ public class AudioManager : MonoBehaviour
             clip = library != null ? library.GetMusic(track, floor) : null;
         }
 
-        if (clip == null) return;
-        if (currentMusic == track && currentMusicClip == clip && musicSource.isPlaying)
-            return;
-
-        currentMusic = track;
-        currentMusicClip = clip;
-
-        if (musicFade != null)
-            StopCoroutine(musicFade);
-
-        musicFade = StartCoroutine(FadeToMusic(clip));
+        PlayMusicClip(track, clip);
     }
 
     private void StopMusic()
@@ -493,6 +523,7 @@ public class AudioManager : MonoBehaviour
             }
         }
 
+        musicSource.Stop();
         musicSource.clip = nextClip;
         musicSource.volume = 0f;
         musicSource.Play();

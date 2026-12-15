@@ -130,6 +130,7 @@ public class SorcererCrowBoss : BossBase
 
     public bool IsPossessed => possessed;
     private bool phaseTransitionPending;
+    public bool UsesResurrectionMusic => phaseTransitionPending || possessed;
     private bool stunned;
     private bool onArena = true;
     private int pendingRavenLaunches;
@@ -260,7 +261,7 @@ public class SorcererCrowBoss : BossBase
     protected override IEnumerator BossRoutine()
     {
         FindPlayer();
-        AudioManager.PlayLoop(GameSfx.CrowIdle);
+        StartCoroutine(CrowIdleSfxRoutine());
         if (crowVisual != null)
             yield return new WaitForSeconds(crowVisual.PlayIntro());
         else
@@ -287,6 +288,16 @@ public class SorcererCrowBoss : BossBase
             // Si quedo aturdido, el player tiene su ventana: no arranca otro ataque hasta que termine.
             while (stunned && !ShouldAbort)
                 yield return null;
+        }
+    }
+
+    private IEnumerator CrowIdleSfxRoutine()
+    {
+        while (!isDead)
+        {
+            yield return new WaitForSeconds(Random.Range(5f, 10f));
+            if (!isDead && !phaseTransitionPending)
+                AudioManager.PlaySfx(GameSfx.CrowIdle);
         }
     }
 
@@ -335,7 +346,6 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator OrbAttack()
     {
-        AudioManager.PlaySfx(GameSfx.CrowProjectile);
         int count = possessed ? possessedOrbCount : orbCount;
         float delay = possessed ? possessedOrbDelay : orbDelay;
         float speed = possessed ? orbSpeed * possessedOrbSpeedMultiplier : orbSpeed;
@@ -382,6 +392,7 @@ public class SorcererCrowBoss : BossBase
     {
         if (player == null) return;
 
+        AudioManager.PlaySfx(GameSfx.CrowProjectile);
         Vector2 mouth = (Vector2)transform.position + Vector2.down * 0.2f;
         Vector2 direction = (Vector2)player.position - mouth;
         if (direction.sqrMagnitude < 0.01f)
@@ -448,7 +459,6 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator ArmAttack()
     {
-        AudioManager.PlaySfx(GameSfx.CrowPortal);
         int armCount = possessed ? possessedArmCount : 1;
 
         // El cuervo, desde donde esta, mete el brazo en el portal. Recien despues sale el brazo en el portal del jugador.
@@ -637,7 +647,6 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator RavenAttack()
     {
-        AudioManager.PlaySfx(GameSfx.CrowPigeons);
         float duration = possessed ? possessedRavenDuration : ravenDuration;
         float interval = possessed ? possessedRavenInterval : ravenInterval;
         float speed = possessed ? ravenSpeed * possessedRavenSpeedMultiplier : ravenSpeed;
@@ -853,6 +862,7 @@ public class SorcererCrowBoss : BossBase
             yield break;
         }
 
+        AudioManager.PlaySfx(GameSfx.CrowPigeons);
         CrowRaven raven = CrowRaven.Spawn(this, white, spawn, direction, speed, ravenDamage, travel, RoomTransform());
         Track(raven.gameObject);
 
@@ -916,6 +926,7 @@ public class SorcererCrowBoss : BossBase
             return phaseTransitionPending;
 
         phaseTransitionPending = true;
+        AudioManager.PlayCrowResurrectionMusic();
         RefreshDamageable();
         return true;
     }

@@ -133,6 +133,7 @@ public class DisgustedToadBoss : BossBase
 
     private void OnDestroy()
     {
+        AudioManager.StopLoop(GameSfx.ToadWhirlwind);
         if (enemyHealth != null)
             enemyHealth.OnDeath -= HandleDeath;
     }
@@ -150,7 +151,7 @@ public class DisgustedToadBoss : BossBase
         if (tongue != null) tongue.Hide();
 
         FindPlayer();
-        AudioManager.PlayLoop(GameSfx.ToadIdle);
+        StartCoroutine(ToadIdleSfxRoutine());
         yield return new WaitForSeconds(1f);
 
         while (!isDead)
@@ -166,6 +167,16 @@ public class DisgustedToadBoss : BossBase
 
             yield return SlimeAttack();
             if (isDead) yield break;
+        }
+    }
+
+    private IEnumerator ToadIdleSfxRoutine()
+    {
+        while (!isDead)
+        {
+            yield return new WaitForSeconds(Random.Range(5f, 10f));
+            if (!isDead)
+                AudioManager.PlaySfx(GameSfx.ToadIdle);
         }
     }
 
@@ -730,7 +741,7 @@ public class DisgustedToadBoss : BossBase
         float omega = (Mathf.PI * 2f) / secondsPerTurn;
         float spun = 0f;
         const float fullSpin = Mathf.PI * 2f * 3f;
-        AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
+        AudioManager.PlayLoop(GameSfx.ToadWhirlwind);
 
         if (tongue != null)
             tongue.Place(anchor, angle, reach);
@@ -753,6 +764,7 @@ public class DisgustedToadBoss : BossBase
             yield return null;
         }
 
+        AudioManager.StopLoop(GameSfx.ToadWhirlwind);
         ReleaseCenterPin();
         SetBodyDamageable(true);
 
@@ -916,9 +928,14 @@ public class DisgustedToadBoss : BossBase
         AnimBool("TongueOut", false);
 
         if (toadVisual != null) toadVisual.PlayDeath();
-        AudioManager.StopLoop();
 
         OpenRoomAfterDefeat();
+    }
+
+    protected override void StopBoss()
+    {
+        AudioManager.StopLoop(GameSfx.ToadWhirlwind);
+        base.StopBoss();
     }
 
     private Transform FindRoomParent()

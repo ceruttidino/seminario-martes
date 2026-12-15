@@ -347,6 +347,7 @@ MonoBehaviour:
   stuckTimeWindow: 0.25
   escapeDuration: 0.5
   bounceOffPhysicsObstacles: 0
+  playerPushSpeed: 1.5
 --- !u!114 &8918091845439713338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,12 +437,12 @@ MonoBehaviour:
   startForm: 1
   revealedSpawnDuration: 1
   revealDistance: 1
-  attackRadius: 1
+  attackRadius: 0.7
   windupTime: 0.25
   recoverTime: 0.6
   invisibleDuration: 3
   shadowChaseDuration: 2.5
-  heartDamage: 2
+  heartDamage: 1
   bodyRenderer: {fileID: 8208979293606837074}
   shadowFormObject: {fileID: 4325644021146076500}
   projectedShadow: {fileID: 8871834171099964277}

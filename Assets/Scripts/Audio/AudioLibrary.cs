@@ -22,6 +22,9 @@ public class AudioLibrary : ScriptableObject
     public AudioClip toadBossMusic;
     [Tooltip("Música de la boss fight del cuervo")]
     public AudioClip crowBossMusic;
+    [Header("Música — Resurrección del cuervo")]
+    [Tooltip("Música de la resurrección y segunda fase del cuervo")]
+    public AudioClip crowResurrectionMusic;
 
     [Header("Música extra")]
     public AudioClip victoryMusic;

@@ -22,7 +22,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6f1da446eec11974a95327107d01d559, type: 3}
   toadBossMusic: {fileID: 8300000, guid: 0752c6c2f49aa0d4fb2bc798b3417ee5, type: 3}
   crowBossMusic: {fileID: 8300000, guid: 7d23252e6998de646a308a807609ca63, type: 3}
-  victoryMusic: {fileID: 0}
+  crowResurrectionMusic: {fileID: 8300000, guid: d15edb65e63e6e840a299e788b6e0c2c, type: 3}
+  victoryMusic: {fileID: 8300000, guid: 9171c068788c969428be496ede78dcde, type: 3}
   gameOverMusic: {fileID: 8300000, guid: bebc0917e3338bf43b763f58c510c6f3, type: 3}
   healPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
   scrapPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
@@ -44,14 +45,14 @@ MonoBehaviour:
   lightEnemyHit1: {fileID: 8300000, guid: 4b2601422cd8de94890a1c73dc01f094, type: 3}
   lightEnemyHit2: {fileID: 8300000, guid: bbc1c6d0d9ec2f94697ff18e5447b13a, type: 3}
   heavyEnemyHit: {fileID: 8300000, guid: 69118b3938e4ecc438105da26cb898f8, type: 3}
-  ratHurt: {fileID: 8300000, guid: 4a45a1e79bab39c43beeacabc562cff2, type: 3}
-  antHurt: {fileID: 8300000, guid: 7e71c8d2cc9b6ce43a75a292a1d5a5d3, type: 3}
-  snailHurt: {fileID: 8300000, guid: 2023f7c5924361948b062f8a6e5684f2, type: 3}
-  moleHurt: {fileID: 8300000, guid: dba644356524bc44384976752729acb9, type: 3}
-  hedgehogHurt: {fileID: 8300000, guid: 4181059fdd06c864a97efbe4b185a8ab, type: 3}
-  turtleHurt: {fileID: 8300000, guid: f05eaf3c6c3df5649be468c81ea6d4f7, type: 3}
-  snakeHurt: {fileID: 8300000, guid: 1d24c27c7ab33494e9bf3e6d9e72ddd4, type: 3}
-  owlHurt: {fileID: 8300000, guid: 8a714fe887038054b9f69f371fbfb903, type: 3}
+  ratHurt: {fileID: 0}
+  antHurt: {fileID: 0}
+  snailHurt: {fileID: 0}
+  moleHurt: {fileID: 0}
+  hedgehogHurt: {fileID: 0}
+  turtleHurt: {fileID: 0}
+  snakeHurt: {fileID: 0}
+  owlHurt: {fileID: 0}
   bossHurt: {fileID: 0}
   doorUnlock: {fileID: 8300000, guid: 99a81f68d9f3efb4d88879547d12a55f, type: 3}
   shopLockpick: {fileID: 8300000, guid: 3214c6758d8feb5489c87b515f2ca2f3, type: 3}
@@ -59,12 +60,12 @@ MonoBehaviour:
   toadLand: {fileID: 8300000, guid: 9012c12bc0b2a894c876cc1d7bb4e6aa, type: 3}
   toadSpit: {fileID: 8300000, guid: 4c4d2b441eea76c4ea63ccecf583f364, type: 3}
   toadSpitPoison: {fileID: 8300000, guid: dc07a3321eb38ec4b9096e9544431eb0, type: 3}
-  toadWhirlwind: {fileID: 0}
+  toadWhirlwind: {fileID: 8300000, guid: 7e382dbb7c6685e41ba1dbad0ef85847, type: 3}
   toadDeath: {fileID: 0}
-  crowIdle: {fileID: 0}
-  crowPortal: {fileID: 0}
-  crowPigeons: {fileID: 0}
-  crowProjectile: {fileID: 0}
+  crowIdle: {fileID: 8300000, guid: b51d8614c38566b4787a38969904c3eb, type: 3}
+  crowPortal: {fileID: 8300000, guid: 39118bfa04bf99c48962cd75708effd7, type: 3}
+  crowPigeons: {fileID: 8300000, guid: fe36ccd30fafab649845587112fc958a, type: 3}
+  crowProjectile: {fileID: 8300000, guid: f4f363c516bab964b9c6fd790c3fb79a, type: 3}
   crowResurrection: {fileID: 0}
   crowDeath: {fileID: 0}
   spiderMelee1: {fileID: 8300000, guid: 3f552cd1401e8bc4e94d9ef8f7211810, type: 3}

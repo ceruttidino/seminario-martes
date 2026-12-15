@@ -105,6 +105,7 @@ public class CrowArm : MonoBehaviour, IDamageable
         else
             yield return Animate(tellTime, k => portalVisual.localScale = portalFullScale * k);
 
+        AudioManager.PlaySfx(GameSfx.CrowPortal);
         exposed = true;
         hitbox.enabled = true;
         strikeDamageUntil = Time.time + StrikeDamageWindow;
