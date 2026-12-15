@@ -3,9 +3,8 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Portal en el piso + brazo del Cuervo. Un portal se abre donde estaba el jugador (aviso), el brazo sale
-/// disparado (si el jugador sigue ahi, le pega) y queda expuesto un tiempo: si el jugador lo golpea, el
-/// brazo se retrae y el cuervo recibe el daño. Si nadie lo golpea, se retrae solo.
+/// Portal en el piso del que sale el brazo. El cuervo, en su lugar, ya metio la mano en el portal:
+/// aca solo se abre el portal, sale el brazo, queda expuesto y se cierra.
 /// </summary>
 public class CrowArm : MonoBehaviour, IDamageable
 {
@@ -55,9 +54,7 @@ public class CrowArm : MonoBehaviour, IDamageable
     }
 
     private SpriteRenderer portalRenderer;
-    private Sprite[] fistOpen;
-    private Sprite[] fistIdle;
-    private Sprite[] fistClose;
+    private bool useSheets;
 
     private void Build(SorcererCrowBoss newOwner, float newTellTime, int newContactDamage)
     {
@@ -66,41 +63,31 @@ public class CrowArm : MonoBehaviour, IDamageable
         contactDamage = newContactDamage;
 
         CrowSprites.Ensure();
-        bool phaseTwo = owner != null && owner.IsPossessed;
-        fistOpen = phaseTwo ? CrowSprites.FistOpen2 : CrowSprites.FistOpen1;
-        fistIdle = phaseTwo ? CrowSprites.FistIdle2 : CrowSprites.FistIdle1;
-        fistClose = phaseTwo ? CrowSprites.FistClose2 : CrowSprites.FistClose1;
-        bool sheets = fistOpen != null && fistOpen.Length > 0;
+        useSheets = CrowSprites.PortalFistOpen != null && CrowSprites.PortalFistOpen.Length > 0;
 
         GameObject portal = new GameObject("Portal");
         portal.transform.SetParent(transform, false);
         portalRenderer = portal.AddComponent<SpriteRenderer>();
-        portalRenderer.sprite = sheets && CrowSprites.PortalOpen.Length > 0 ? CrowSprites.PortalOpen[0] : CrowArt.Portal();
-        portalRenderer.sortingOrder = 1;
+        portalRenderer.sprite = useSheets ? CrowSprites.PortalFistOpen[0] : CrowArt.Portal();
+        portalRenderer.sortingOrder = 4;
         portalVisual = portal.transform;
-        float portalScale = sheets ? 1.5f : 2.6f / Mathf.Max(0.01f, portalRenderer.sprite.bounds.size.x);
+        float portalScale = useSheets ? 2.05f : 2.6f / Mathf.Max(0.01f, portalRenderer.sprite.bounds.size.x);
         portalFullScale = new Vector3(portalScale, portalScale, 1f);
-        portalVisual.localScale = sheets ? portalFullScale : Vector3.zero;
+        portalVisual.localScale = useSheets ? portalFullScale : Vector3.zero;
 
         GameObject armObject = new GameObject("Arm");
         armObject.transform.SetParent(transform, false);
         armRenderer = armObject.AddComponent<SpriteRenderer>();
-        armRenderer.sprite = sheets ? fistOpen[0] : CrowArt.Arm();
+        armRenderer.sprite = CrowArt.Arm();
         armRenderer.sortingOrder = 11;
+        armRenderer.enabled = !useSheets;
         armVisual = armObject.transform;
-        float armScale = sheets ? 1.35f : 2.4f / Mathf.Max(0.01f, armRenderer.sprite.bounds.size.y);
+        float armScale = 2.4f / Mathf.Max(0.01f, armRenderer.sprite.bounds.size.y);
         armFullScale = new Vector3(armScale, armScale, 1f);
-        armVisual.localScale = sheets ? armFullScale : new Vector3(armFullScale.x, 0f, 1f);
-        if (sheets)
-        {
-            armRenderer.enabled = false;
-            armVisual.localPosition = new Vector3(0f, 0.75f, 0f);
-        }
+        armVisual.localScale = new Vector3(armFullScale.x, 0f, 1f);
 
-        // Zona donde se lo puede golpear / donde pega al emerger
-        float armHeight = 2.4f;
-        strikeBoxSize = new Vector2(1.1f, armHeight);
-        strikeBoxCenterLocal = new Vector2(0f, armHeight * 0.5f);
+        strikeBoxSize = useSheets ? new Vector2(1.5f, 2.1f) : new Vector2(1.1f, 2.4f);
+        strikeBoxCenterLocal = useSheets ? new Vector2(0f, 0.35f) : new Vector2(0f, 1.2f);
 
         hitbox = gameObject.AddComponent<BoxCollider2D>();
         hitbox.isTrigger = true;
@@ -113,41 +100,31 @@ public class CrowArm : MonoBehaviour, IDamageable
 
     private IEnumerator Lifecycle()
     {
-        if (fistOpen != null && fistOpen.Length > 0)
-            yield return Play(portalRenderer, CrowSprites.PortalOpen, tellTime);
+        if (useSheets)
+            yield return Play(portalRenderer, CrowSprites.PortalFistOpen, tellTime);
         else
             yield return Animate(tellTime, k => portalVisual.localScale = portalFullScale * k);
 
         exposed = true;
         hitbox.enabled = true;
         strikeDamageUntil = Time.time + StrikeDamageWindow;
-        armRenderer.enabled = true;
-        if (fistOpen != null && fistOpen.Length > 0)
-            yield return Play(armRenderer, fistOpen, 0.45f);
-        else
+        if (!useSheets)
+        {
+            armRenderer.enabled = true;
             yield return Animate(0.12f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * k, 1f));
+        }
 
-        float idleTime = 0f;
         while (!struck && Time.time < retractAt)
         {
             TryHurtPlayer();
-            if (fistIdle != null && fistIdle.Length > 0)
-            {
-                idleTime += Time.deltaTime;
-                armRenderer.sprite = fistIdle[Mathf.FloorToInt(idleTime * 10f) % fistIdle.Length];
-            }
             yield return null;
         }
 
         exposed = false;
         retracting = true;
         hitbox.enabled = false;
-        if (fistClose != null && fistClose.Length > 0)
-        {
-            yield return Play(armRenderer, fistClose, 0.5f);
-            armRenderer.enabled = false;
-            yield return Play(portalRenderer, CrowSprites.PortalClose, 0.35f);
-        }
+        if (useSheets)
+            yield return Play(portalRenderer, CrowSprites.PortalFistClose, 0.45f);
         else
         {
             yield return Animate(0.15f, k => armVisual.localScale = new Vector3(armFullScale.x, armFullScale.y * (1f - k), 1f));

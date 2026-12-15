@@ -68,6 +68,8 @@ public class QuickAttack : MonoBehaviour, IAttack
     private bool isAttacking = false;
     private int swingIndex = 0;
 
+    public static event System.Action<Vector2, float> Performed;
+
     public bool IsAttacking => isAttacking;
 
     private void Awake()
@@ -178,6 +180,7 @@ public class QuickAttack : MonoBehaviour, IAttack
     private void PerformHit(Vector2 attackDirection)
     {
         Vector2 attackCenter = GetAttackCenter(attackDirection);
+        Performed?.Invoke(attackCenter, Mathf.Max(attackBoxSize.x, attackBoxSize.y) * 0.5f);
 
         // la caja ahora ROTA con la dirección. Antes se intercambiaban X/Y,
         // lo que fallaba con apuntado diagonal (cualquier Y != 0 rotaba la caja).

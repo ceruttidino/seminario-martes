@@ -12,7 +12,7 @@ using UnityEngine;
 /// </summary>
 public class CrowRaven : MonoBehaviour, IDamageable
 {
-    private static readonly Vector2 BodyBoxSize = new Vector2(0.95f, 0.55f);
+    private static readonly Vector2 BodyBoxSize = new Vector2(0.72f, 0.42f);
 
     private SorcererCrowBoss owner;
     private bool isWhite;
@@ -53,7 +53,7 @@ public class CrowRaven : MonoBehaviour, IDamageable
                 go.layer = enemyLayer;
         }
 
-        float scale = white ? 1.3f : 1.2f;
+        float scale = white ? 1.15f : 1.05f;
         go.transform.localScale = Vector3.one * scale;
 
         SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
@@ -168,6 +168,7 @@ public class CrowRaven : MonoBehaviour, IDamageable
             return;
 
         hit = true;
+        EnemySummon.PlayBloodSpray(transform.position, 0.85f);
 
         if (owner != null)
             owner.OnWhiteRavenStruck(damageAmount);

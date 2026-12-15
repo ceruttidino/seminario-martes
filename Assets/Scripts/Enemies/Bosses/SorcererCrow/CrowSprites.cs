@@ -60,8 +60,8 @@ public static class CrowSprites
         FistOpen2 = Slice("Crow/FistOpen2", 7, BodyPpu);
         FistIdle2 = Slice("Crow/FistIdle2", 5, BodyPpu);
         FistClose2 = Slice("Crow/FistClose2", 10, BodyPpu);
-        RavenHurt = Slice("Crow/RavenHurt", 8, BodyPpu);
-        RavenParry = Slice("Crow/RavenParry", 8, BodyPpu);
+        RavenHurt = Slice("Crow/RavenHurt", 10, BodyPpu);
+        RavenParry = Slice("Crow/RavenParry", 10, BodyPpu);
         OrbHurt = Single("Crow/OrbHurt", 50f);
         OrbParry = Single("Crow/OrbParry", 50f);
         PortalIdle = Single("Crow/PortalIdle", BodyPpu);

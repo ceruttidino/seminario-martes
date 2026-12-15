@@ -7,7 +7,7 @@ public class CrowBossVisual : MonoBehaviour
 {
     const float IdleFps = 8f;
     const float ActionFps = 10f;
-    const float BodyScale = 1.7f;
+    const float BodyScale = 2.7f;
 
     SpriteRenderer body;
     Sprite[] frames = System.Array.Empty<Sprite>();
@@ -62,6 +62,22 @@ public class CrowBossVisual : MonoBehaviour
     public float PlayScream()
     {
         return PlayOnce(possessed ? CrowSprites.Scream2 : CrowSprites.Scream1);
+    }
+
+    public float PlayFistOpen()
+    {
+        return PlayOnce(possessed ? CrowSprites.FistOpen2 : CrowSprites.FistOpen1);
+    }
+
+    public void PlayFistIdle()
+    {
+        IsIdle = false;
+        Play(possessed ? CrowSprites.FistIdle2 : CrowSprites.FistIdle1, ActionFps, true);
+    }
+
+    public float PlayFistClose()
+    {
+        return PlayOnce(possessed ? CrowSprites.FistClose2 : CrowSprites.FistClose1);
     }
 
     public float PlayFakeDeath()

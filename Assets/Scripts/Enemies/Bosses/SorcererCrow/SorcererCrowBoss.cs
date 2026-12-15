@@ -12,12 +12,10 @@ using UnityEngine;
 ///   con los mismos ataques pero mas fuertes. Al vencer al Poseido aparece la puerta final.
 /// Ataques:
 ///   1) Orbes espectrales GRANDES: 5 orbes (0.7 s entre cada una). Solo la ULTIMA se puede desviar: hay que apretar el
-///      ATAQUE PESADO (E) en el momento en que la orbe choca con el player (ver CrowOrb). Si vuelve y le pega, el cuervo
+///      golpe ligero o pesado en el momento en que la orbe choca con el player (ver CrowOrb). Si vuelve y le pega, el cuervo
 ///      recibe daño y queda aturdido 2.5 s (ahi se lo golpea).
-///   2) Portal y brazo: se escapa por un portal, abre un portal en el piso donde esta el player (aviso con
-///      temblor) y saca un brazo. Hay 0.7 s para golpear el brazo antes de que se retraiga. NUNCA hay dos portales
-///      abiertos a la vez (el de escape se cierra antes de abrir el del brazo, y ese se cierra antes del de regreso);
-///      al terminar vuelve a la arena por un portal.
+///   2) Portal y brazo: desde donde esta, mete el brazo en un portal y despues ese brazo sale por un portal
+///      en el piso donde esta el player. Hay una ventana para golpear el brazo antes de que se retraiga.
 ///   3) Chillido: desaparece y suelta cuervitos desde los costados que vuelan por el eje X, con 0.6 s entre cada uno.
 ///      Los negros no se pueden golpear; los blancos (versiones chicas del jefe) si, solo pueden aparecer 3 veces por
 ///      ataque y al recibir el golpe desaparecen y dañan al cuervo.
@@ -201,6 +199,7 @@ public class SorcererCrowBoss : BossBase
             if (crowVisual == null)
                 crowVisual = visual.gameObject.AddComponent<CrowBossVisual>();
             crowVisual.Initialize(visualRenderer);
+            FitBodyCollider();
         }
         else if (visualRenderer != null && visualRenderer.sprite == null)
             visualRenderer.sprite = CrowArt.Body(false);
@@ -452,12 +451,19 @@ public class SorcererCrowBoss : BossBase
         AudioManager.PlaySfx(GameSfx.CrowPortal);
         int armCount = possessed ? possessedArmCount : 1;
 
-        // 1) El cuervo se hunde en un portal y espera a que ese portal se CIERRE del todo...
-        yield return EscapeThroughPortal();
-        if (ShouldAbort) yield break;
+        // El cuervo, desde donde esta, mete el brazo en el portal. Recien despues sale el brazo en el portal del jugador.
+        if (crowVisual != null)
+        {
+            yield return Wait(crowVisual.PlayFistOpen());
+            if (ShouldAbort) yield break;
+            crowVisual.PlayFistIdle();
+        }
+        else
+        {
+            yield return EscapeThroughPortal();
+            if (ShouldAbort) yield break;
+        }
 
-        // 2) ...recien despues se abre el portal del brazo (GDD: nunca hay varios portales abiertos a la vez;
-        //    el estado Poseido es la excepcion: ahi abre 5 portales/brazos y quedan todos en la arena).
         yield return Wait(portalGap);
         if (ShouldAbort) yield break;
 
@@ -496,7 +502,16 @@ public class SorcererCrowBoss : BossBase
 
         if (ShouldAbort) yield break;
 
-        yield return ReturnThroughPortal();
+        if (crowVisual != null)
+        {
+            yield return Wait(crowVisual.PlayFistClose());
+            if (!ShouldAbort)
+                crowVisual.PlayIdle(possessed);
+        }
+        else
+        {
+            yield return ReturnThroughPortal();
+        }
     }
 
     private const float ArmSpacing = 1.6f;
@@ -1211,6 +1226,15 @@ public class SorcererCrowBoss : BossBase
             bodyCollider.enabled = value;
 
         RefreshDamageable();
+    }
+
+    private void FitBodyCollider()
+    {
+        if (bodyCollider is not BoxCollider2D box)
+            return;
+
+        box.size = new Vector2(3.1f, 2.35f);
+        box.offset = new Vector2(0f, 0.25f);
     }
 
     private void SetVisualScale(Vector3 multiplier)

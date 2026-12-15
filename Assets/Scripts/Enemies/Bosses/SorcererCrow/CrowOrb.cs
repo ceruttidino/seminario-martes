@@ -2,8 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Orbe espectral del Cuervo. Viaja hacia donde estaba el jugador al dispararse y le hace daño al tocarlo.
-/// La ULTIMA orbe de la tanda es "desviable": si el jugador esta usando el ATAQUE PESADO (E) en el momento en que la
-/// orbe choca con el (GDD: "en el frame exacto en que la pelota y el player colisionan") vuelve disparada hacia el
+/// La ULTIMA orbe de la tanda es "desviable": si el jugador esta pegando (golpe ligero o pesado) en el momento en que la
+/// orbe choca con el, vuelve disparada hacia el
 /// cuervo y lo daña + lo aturde.
 ///
 /// Todas las colisiones se resuelven a mano en cada frame (en pasos cortos, sin depender de los callbacks de trigger ni
@@ -39,6 +39,7 @@ public class CrowOrb : MonoBehaviour
 
     private Collider2D playerCollider;
     private AreaAttack playerHeavyAttack;
+    private QuickAttack playerQuickAttack;
     private ContactFilter2D solidFilter;
     private bool solidFilterReady;
     private readonly Collider2D[] solidBuffer = new Collider2D[16];
@@ -85,12 +86,14 @@ public class CrowOrb : MonoBehaviour
 
     private void OnEnable()
     {
-        AreaAttack.Performed += OnHeavyAttack;
+        AreaAttack.Performed += OnPlayerStrike;
+        QuickAttack.Performed += OnPlayerStrike;
     }
 
     private void OnDisable()
     {
-        AreaAttack.Performed -= OnHeavyAttack;
+        AreaAttack.Performed -= OnPlayerStrike;
+        QuickAttack.Performed -= OnPlayerStrike;
     }
 
     private void Update()
@@ -165,10 +168,10 @@ public class CrowOrb : MonoBehaviour
             return;
         }
 
-        // 1) Jugador: si en este momento esta usando el ataque pesado y la orbe es desviable, la devuelve; si no, le pega.
+        // 1) Jugador: si en este momento esta pegando (ligero o pesado) y la orbe es desviable, la devuelve; si no, le pega.
         if (TouchesPlayer(center, radius))
         {
-            if (deflectable && HeavyAttackActive())
+            if (deflectable && PlayerIsSwinging())
                 Deflect();
             else
                 HitPlayer();
@@ -212,6 +215,9 @@ public class CrowOrb : MonoBehaviour
 
         if (playerHeavyAttack == null)
             playerHeavyAttack = playerObject.GetComponentInChildren<AreaAttack>();
+
+        if (playerQuickAttack == null)
+            playerQuickAttack = playerObject.GetComponentInChildren<QuickAttack>();
     }
 
     private bool TouchesPlayer(Vector2 center, float radius)
@@ -224,10 +230,11 @@ public class CrowOrb : MonoBehaviour
         return (closest - center).sqrMagnitude <= radius * radius;
     }
 
-    private bool HeavyAttackActive()
+    private bool PlayerIsSwinging()
     {
         EnsurePlayer();
-        return playerHeavyAttack != null && playerHeavyAttack.IsAttacking;
+        return (playerHeavyAttack != null && playerHeavyAttack.IsAttacking)
+            || (playerQuickAttack != null && playerQuickAttack.IsAttacking);
     }
 
     private bool HitsSolid(Vector2 center, float radius)
@@ -269,8 +276,8 @@ public class CrowOrb : MonoBehaviour
 
     // ================================================================= resultados
 
-    /// <summary>El jugador apreto el ataque pesado: si la orbe ya esta tocando (o casi) al jugador, se devuelve en ese mismo instante.</summary>
-    private void OnHeavyAttack(Vector2 attackCenter, float attackRadius)
+    /// <summary>El jugador pego (ligero o pesado): si la orbe ya esta tocando (o casi) al jugador, se devuelve en ese mismo instante.</summary>
+    private void OnPlayerStrike(Vector2 attackCenter, float attackRadius)
     {
         if (resolved || reflected || !deflectable)
             return;
