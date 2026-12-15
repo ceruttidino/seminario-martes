@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
   sfxMixGain: 1
   musicMixGain: 0.4
+  crowMusicVolumeMultiplier: 1.15
   menuMusic: {fileID: 8300000, guid: 376a89fc5902e3b46bb09d6d9b3233ae, type: 3}
   dungeonMusic: {fileID: 8300000, guid: 763168525455a874980d1b678164768b, type: 3}
   shopMusic: {fileID: 8300000, guid: a9c3e7b1d4f24608b5e1c0a7d3f9e246, type: 3}
@@ -80,6 +81,7 @@ MonoBehaviour:
   trashBagHit: {fileID: 8300000, guid: fa7e09cc524ee1848bc5aa3dc1eaa37f, type: 3}
   trashBagOpen: {fileID: 8300000, guid: feaef8173e778c54eb95d0d41edcfd06, type: 3}
   ratDefault: {fileID: 8300000, guid: 4a45a1e79bab39c43beeacabc562cff2, type: 3}
+  ratDefaultVolume: 0.6
   snailDefault: {fileID: 8300000, guid: 2023f7c5924361948b062f8a6e5684f2, type: 3}
   moleDefault: {fileID: 8300000, guid: dba644356524bc44384976752729acb9, type: 3}
   antDefault: {fileID: 8300000, guid: 7e71c8d2cc9b6ce43a75a292a1d5a5d3, type: 3}

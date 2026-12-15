@@ -6,6 +6,7 @@ public class AudioLibrary : ScriptableObject
     [Header("Volumen")]
     [Range(0f, 1f)] public float sfxMixGain = 1f;
     [Range(0f, 1f)] public float musicMixGain = 0.4f;
+    [Range(0f, 2f)] public float crowMusicVolumeMultiplier = 1.15f;
 
     [Header("Música — GDD")]
     [Tooltip("Main Menu")]
@@ -140,6 +141,7 @@ public class AudioLibrary : ScriptableObject
 
     [Header("Enemies (sonido predeterminado)")]
     public AudioClip ratDefault;
+    [Range(0f, 1f)] public float ratDefaultVolume = 0.6f;
     public AudioClip snailDefault;
     public AudioClip moleDefault;
     public AudioClip antDefault;
@@ -318,6 +320,11 @@ public class AudioLibrary : ScriptableObject
             case EnemyType.Turtle: return turtleDefault;
             default: return null;
         }
+    }
+
+    public float GetEnemyDefaultSfxVolume(EnemyType enemyType)
+    {
+        return enemyType == EnemyType.Rat ? ratDefaultVolume : 1f;
     }
 
     private static bool IsUpgrade(UpgradeSO upgrade, UpgradeSO reference, params string[] nameParts)

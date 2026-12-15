@@ -92,6 +92,7 @@ public class AudioManager : MonoBehaviour
     private GameMusic currentMusic = GameMusic.None;
     private AudioClip currentMusicClip;
     private Coroutine musicFade;
+    private float currentMusicVolumeMultiplier = 1f;
     private int lastSpiderMelee = -1;
     private int lastLightAir = -1;
     private int lastLightHit = -1;
@@ -246,7 +247,8 @@ public class AudioManager : MonoBehaviour
         if (Instance == null) return;
 
         AudioClip clip = Instance.library != null ? Instance.library.GetEnemyDefaultSfx(enemyType) : null;
-        Instance.PlayClip(clip, 1f, 1f);
+        float volume = Instance.library != null ? Instance.library.GetEnemyDefaultSfxVolume(enemyType) : 1f;
+        Instance.PlayClip(clip, volume, 1f);
     }
 
     public static void PlayEnemyDeath()
@@ -331,7 +333,7 @@ public class AudioManager : MonoBehaviour
         AudioClip clip = Instance.library.crowResurrectionMusic != null
             ? Instance.library.crowResurrectionMusic
             : Instance.library.crowBossMusic;
-        Instance.PlayMusicClip(GameMusic.Boss, clip);
+        Instance.PlayMusicClip(GameMusic.Boss, clip, Instance.library.crowMusicVolumeMultiplier);
     }
 
     private void PlaySfxInternal(GameSfx id, AudioClip fallback)
@@ -372,7 +374,7 @@ public class AudioManager : MonoBehaviour
     {
         if (musicSource == null) return;
         float gain = library != null ? library.musicMixGain : 0.4f;
-        musicSource.volume = Mathf.Clamp01(MusicVolume * gain);
+        musicSource.volume = Mathf.Clamp01(MusicVolume * gain * currentMusicVolumeMultiplier);
     }
 
     private void ApplySfxVolume()
@@ -438,6 +440,7 @@ public class AudioManager : MonoBehaviour
             return false;
 
         AudioClip clip = null;
+        float volumeMultiplier = 1f;
         if (room.GetComponentInChildren<DisgustedToadBoss>(true) != null)
             clip = library.toadBossMusic;
         else
@@ -448,25 +451,37 @@ public class AudioManager : MonoBehaviour
                 clip = crow.UsesResurrectionMusic && library.crowResurrectionMusic != null
                     ? library.crowResurrectionMusic
                     : library.crowBossMusic;
+                volumeMultiplier = library.crowMusicVolumeMultiplier;
             }
         }
 
         if (clip == null)
             return false;
 
-        return PlayMusicClip(GameMusic.Boss, clip);
+        return PlayMusicClip(GameMusic.Boss, clip, volumeMultiplier);
     }
 
-    private bool PlayMusicClip(GameMusic track, AudioClip clip)
+    private bool PlayMusicClip(GameMusic track, AudioClip clip, float volumeMultiplier = 1f)
     {
         if (clip == null)
             return false;
 
-        if (currentMusic == track && currentMusicClip == clip && musicSource.isPlaying)
-            return true;
+        if (currentMusic == track && currentMusicClip == clip)
+        {
+            currentMusicVolumeMultiplier = volumeMultiplier;
+            if (musicFade != null)
+                return true;
+
+            if (musicSource.clip == clip && musicSource.isPlaying)
+            {
+                ApplyMusicVolume();
+                return true;
+            }
+        }
 
         currentMusic = track;
         currentMusicClip = clip;
+        currentMusicVolumeMultiplier = volumeMultiplier;
 
         if (musicFade != null)
             StopCoroutine(musicFade);
@@ -530,7 +545,7 @@ public class AudioManager : MonoBehaviour
 
         float fadeIn = 0f;
         float musicGain = library != null ? library.musicMixGain : 0.4f;
-        float target = Mathf.Clamp01(MusicVolume * musicGain);
+        float target = Mathf.Clamp01(MusicVolume * musicGain * currentMusicVolumeMultiplier);
         while (fadeIn < MusicFadeTime)
         {
             fadeIn += Time.unscaledDeltaTime;
