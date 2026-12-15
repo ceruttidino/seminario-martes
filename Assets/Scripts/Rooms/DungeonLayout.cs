@@ -471,6 +471,27 @@ public class DungeonLayout
         return generatedRooms;
     }
 
+    /// <summary>
+    /// NUEVO: true si la room tiene al menos una puerta del prefab sin usar que da a un lugar VACÍO del mapa.
+    /// Es lo que hace falta para que el nivel pueda seguir creciendo desde esa room.
+    /// </summary>
+    public bool HasFreeDoorSpot(RoomNode node)
+    {
+        if (node == null || node.information == null)
+            return false;
+
+        foreach (DoorDirection dir in node.information.Doors)
+        {
+            if (node.HasNeighbor(dir))
+                continue;
+
+            if (!grid.ContainsKey(node.gridPosition + DirectionToGridOffset(dir)))
+                return true;
+        }
+
+        return false;
+    }
+
     public DungeonLayoutSaveData CaptureState()
     {
         DungeonLayoutSaveData state = new DungeonLayoutSaveData

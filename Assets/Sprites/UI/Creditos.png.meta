@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 0b8907aa59a7d3f4f8aad357c20ae3d5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7175261627662145010
+    second: Creditos_0
+  - first:
+      213: -7215632094254202071
+    second: Creditos_1
+  - first:
+      213: 4704284955362804031
+    second: Creditos_2
+  - first:
+      213: -7493511913175006920
+    second: Creditos_3
+  - first:
+      213: -5036724457337259599
+    second: Creditos_4
+  - first:
+      213: 2517424281377067823
+    second: Creditos_5
+  - first:
+      213: -2409825521296529999
+    second: Creditos_6
+  - first:
+      213: -2413968397909840643
+    second: Creditos_7
+  - first:
+      213: 3180922061629470583
+    second: Creditos_8
+  - first:
+      213: 5344113708819614816
+    second: Creditos_9
+  - first:
+      213: -6148034128059760095
+    second: Creditos_10
+  - first:
+      213: -3033003872044880408
+    second: Creditos_11
+  - first:
+      213: -8274574839496430545
+    second: Creditos_12
+  - first:
+      213: 8873419465402854210
+    second: Creditos_13
+  - first:
+      213: -2373730620273938139
+    second: Creditos_14
+  - first:
+      213: -6030565959992062724
+    second: Creditos_15
+  - first:
+      213: 8984137155892266802
+    second: Creditos_16
+  - first:
+      213: 5809834736497884565
+    second: Creditos_17
+  - first:
+      213: 4490006067480308581
+    second: Creditos_18
+  - first:
+      213: 3103730318104298942
+    second: Creditos_19
+  - first:
+      213: -6030918913699942355
+    second: Creditos_20
+  - first:
+      213: 170421725844003821
+    second: Creditos_21
+  - first:
+      213: 1858947000140041276
+    second: Creditos_22
+  - first:
+      213: -2689798548093481649
+    second: Creditos_23
+  - first:
+      213: -2176650768949599322
+    second: Creditos_24
+  - first:
+      213: -4538408328685171244
+    second: Creditos_25
+  - first:
+      213: -8333733349557896477
+    second: Creditos_26
+  - first:
+      213: 8216898958851412989
+    second: Creditos_27
+  - first:
+      213: 4963725542870959733
+    second: Creditos_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 607
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Creditos_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1087
+        height: 607
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f51b472f66a39360800000000000000
+      internalID: 7175261627662145010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_1
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 352
+        width: 119
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923021027dcecdb90800000000000000
+      internalID: -7215632094254202071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_2
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 479
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f314d961e3af84140800000000000000
+      internalID: 4704284955362804031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_3
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 484
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831cb070e92b10890800000000000000
+      internalID: -7493511913175006920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_4
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 477
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9f3e0bac5f91ab0800000000000000
+      internalID: -5036724457337259599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_5
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 479
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f235c68cb00bfe220800000000000000
+      internalID: 2517424281377067823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_6
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 482
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b52378c4749e8ed0800000000000000
+      internalID: -2409825521296529999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_7
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 483
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfca097288cdf7ed0800000000000000
+      internalID: -2413968397909840643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_8
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 371
+        width: 101
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777b0a503c7e42c20800000000000000
+      internalID: 3180922061629470583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_9
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 326
+        width: 101
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c0d759a1b1a2a40800000000000000
+      internalID: 5344113708819614816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_10
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 424
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1220502c88bcdaaa0800000000000000
+      internalID: -6148034128059760095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_11
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 430
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed61644c0b98e5d0800000000000000
+      internalID: -3033003872044880408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_12
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 429
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c2e68260eca2d80800000000000000
+      internalID: -8274574839496430545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_13
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 180
+        width: 112
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24baf5a8df7b42b70800000000000000
+      internalID: 8873419465402854210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_14
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 240
+        width: 101
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521ba12d390de0fd0800000000000000
+      internalID: -2373730620273938139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_15
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 227
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc4c10f5302f4ca0800000000000000
+      internalID: -6030565959992062724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 226
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237c85ea4211eac70800000000000000
+      internalID: 8984137155892266802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_17
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 232
+        width: 104
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d7ea839eda0a050800000000000000
+      internalID: 5809834736497884565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_18
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 226
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b2383bab4bf4e30800000000000000
+      internalID: 4490006067480308581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_19
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 165
+        width: 114
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb58731b74aa21b20800000000000000
+      internalID: 3103730318104298942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_20
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 226
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20fabf733fdd4ca0800000000000000
+      internalID: -6030918913699942355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_21
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 227
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debd0fe18a57d5200800000000000000
+      internalID: 170421725844003821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_22
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 224
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c00af827e4cc910800000000000000
+      internalID: 1858947000140041276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_23
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 221
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dc68fb87aebaad0800000000000000
+      internalID: -2689798548093481649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_24
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 220
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3ada478abfac1e0800000000000000
+      internalID: -2176650768949599322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_25
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 157
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddcb0baba55401c0800000000000000
+      internalID: -4538408328685171244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_26
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 154
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea76ce2ca1a85c80800000000000000
+      internalID: -8333733349557896477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_27
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 151
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df39d9d611a480270800000000000000
+      internalID: 8216898958851412989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Creditos_28
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 150
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5764b511512b2e440800000000000000
+      internalID: 4963725542870959733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8685e420d67ed3c4c8a9e4f49da0c989
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Creditos_0: 7175261627662145010
+      Creditos_1: -7215632094254202071
+      Creditos_10: -6148034128059760095
+      Creditos_11: -3033003872044880408
+      Creditos_12: -8274574839496430545
+      Creditos_13: 8873419465402854210
+      Creditos_14: -2373730620273938139
+      Creditos_15: -6030565959992062724
+      Creditos_16: 8984137155892266802
+      Creditos_17: 5809834736497884565
+      Creditos_18: 4490006067480308581
+      Creditos_19: 3103730318104298942
+      Creditos_2: 4704284955362804031
+      Creditos_20: -6030918913699942355
+      Creditos_21: 170421725844003821
+      Creditos_22: 1858947000140041276
+      Creditos_23: -2689798548093481649
+      Creditos_24: -2176650768949599322
+      Creditos_25: -4538408328685171244
+      Creditos_26: -8333733349557896477
+      Creditos_27: 8216898958851412989
+      Creditos_28: 4963725542870959733
+      Creditos_3: -7493511913175006920
+      Creditos_4: -5036724457337259599
+      Creditos_5: 2517424281377067823
+      Creditos_6: -2409825521296529999
+      Creditos_7: -2413968397909840643
+      Creditos_8: 3180922061629470583
+      Creditos_9: 5344113708819614816
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

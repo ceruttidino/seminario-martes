@@ -38,6 +38,7 @@ public class DungeonManager : MonoBehaviour
     private RoomNode restoreEncounterNode;
     private bool restoringRunEntry;
     private RunSaveData pendingContinue;
+    private bool isBuildingFloor; // NUEVO: mientras se arma el piso no se revisa si quedó trabado (todavía no terminó)
 
     private DoorDirection? lastEntryDirection;
 
@@ -175,26 +176,37 @@ public class DungeonManager : MonoBehaviour
             node.isCurrentRoom = false;
         currentNode.isCurrentRoom = true;
 
-        if (restoring)
+        isBuildingFloor = true; // NUEVO
+        try
         {
-            lastEntryDirection = pendingContinue.hasEntryDirection
-                ? (DoorDirection?)(DoorDirection)pendingContinue.entryDirection
-                : null;
-            restoreEncounterNode = pendingContinue.restartCurrentRoomEncounter ? currentNode : null;
-            restoringRunEntry = true;
-            EnterRoomSafely(currentNode, lastEntryDirection);
-            restoringRunEntry = false;
-            currentNode.spawnedInstance?.ConfigureDoors(currentNode);
-        }
-        else
-        {
-            RoomNode firstRoom = CreateFirstRoom(config.startRoom);
-            EnterRoomSafely(currentNode, null);
+            if (restoring)
+            {
+                lastEntryDirection = pendingContinue.hasEntryDirection
+                    ? (DoorDirection?)(DoorDirection)pendingContinue.entryDirection
+                    : null;
+                restoreEncounterNode = pendingContinue.restartCurrentRoomEncounter ? currentNode : null;
+                restoringRunEntry = true;
+                EnterRoomSafely(currentNode, lastEntryDirection);
+                restoringRunEntry = false;
+                currentNode.spawnedInstance?.ConfigureDoors(currentNode);
+            }
+            else
+            {
+                RoomNode firstRoom = CreateFirstRoom(config.startRoom);
+                EnterRoomSafely(currentNode, null);
 
-            // La primera room ya deja colgadas Shop, Boss, Challenge y Buff si hay puerta libre.
-            if (firstRoom != null)
-                GenerateConnections(firstRoom);
+                // La primera room ya deja colgadas Shop, Boss, Challenge y Buff si hay puerta libre.
+                if (firstRoom != null)
+                    GenerateConnections(firstRoom);
+            }
         }
+        finally
+        {
+            isBuildingFloor = false; // NUEVO
+        }
+
+        // NUEVO: por si el piso nace sin lugar para crecer (o una partida guardada quedó trabada antes de este arreglo)
+        EnsureLevelCanContinue();
 
         if (currentNode.spawnedInstance != null)
             currentNode.spawnedInstance.ConfigureDoors(currentNode);
@@ -592,6 +604,10 @@ public class DungeonManager : MonoBehaviour
             currentRoomInstance.UnlockDoorsInstant();
         }
 
+        // NUEVO: si ya no queda ninguna room sin visitar desde la que el nivel pueda crecer y el boss
+        // todavía no salió, se fuerza ahora (antes el jugador quedaba con la Shop cerrada como única salida).
+        EnsureLevelCanContinue();
+
         AudioManager.PlayMusicForRoom(node.information.type, currentRoomInstance);
 
         if (currentRoomInstance != null && currentRoomInstance.IsInCombat)
@@ -856,6 +872,64 @@ public class DungeonManager : MonoBehaviour
             Shuffle(hosts);
 
         return hosts;
+    }
+
+    // ---------------- ANTI-TRABA (NUEVO) ----------------
+
+    /// <summary>
+    /// El boss espera a que se generen 'Rooms Before Boss' rooms normales después de la Shop, y las rooms nuevas solo
+    /// nacen al entrar por primera vez a una room con puertas libres. Si las últimas rooms no tienen puertas libres
+    /// (pasillos, puertas que dan contra otras rooms), el nivel deja de crecer, la cuenta nunca llega y el boss no sale:
+    /// el jugador queda con la Shop (callejón sin salida) como única puerta. Acá se detecta eso y se fuerza el boss.
+    /// </summary>
+    private void EnsureLevelCanContinue()
+    {
+        if (isBuildingFloor || dungeonLayout == null || progression.HasSpawnedBoss())
+            return;
+
+        if (LevelCanStillGrow())
+            return;
+
+        DungeonFloorConfig config = CurrentFloorConfig;
+        string floorName = config != null ? config.floorName : $"Nivel {currentFloor}";
+        Debug.LogWarning($"[DungeonManager] {floorName}: el nivel ya no puede crecer y el boss no salió. " +
+                         "Se fuerza el boss ahora para que no quede trabado.", this);
+
+        // Primero se intenta la Shop (si falta); si no entra, ForceBossDue la saltea.
+        if (!progression.HasSpawnedShop())
+            TryAttachEssential(RoomType.Shop, farthestFirst: true);
+
+        progression.ForceBossDue();
+
+        if (TryAttachEssential(RoomType.Boss, farthestFirst: true))
+        {
+            RefreshMinimap();
+            return;
+        }
+
+        Debug.LogError($"[DungeonManager] {floorName}: no hay NINGUNA puerta libre donde colgar el boss. " +
+                       "Revisá que la Boss Room tenga puertas en los 4 lados y que haya rooms normales con 3 o 4 puertas.", this);
+    }
+
+    /// <summary>
+    /// True si queda alguna room sin visitar (que no sea Shop/Boss/Challenge) con una puerta libre hacia un lugar vacío:
+    /// al entrar ahí se van a poder crear rooms nuevas. Las rooms ya visitadas no generan más.
+    /// </summary>
+    private bool LevelCanStillGrow()
+    {
+        foreach (RoomNode node in dungeonLayout.GetAllRooms())
+        {
+            if (node == null || node.information == null)
+                continue;
+
+            if (node.hasBeenVisited || node.isSealed || IsDeadEnd(node))
+                continue;
+
+            if (dungeonLayout.HasFreeDoorSpot(node))
+                return true;
+        }
+
+        return false;
     }
 
     // ---------------- HELPERS ----------------

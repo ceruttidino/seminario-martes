@@ -69,6 +69,19 @@ public class DungeonProgression
         }
     }
 
+    /// <summary>
+    /// NUEVO: el nivel se trabó (no quedan puertas para seguir creciendo) y el boss todavía no salió.
+    /// Se adelanta el boss: deja de esperar las rooms que faltan y, si la Shop no llegó a entrar, se saltea.
+    /// </summary>
+    public void ForceBossDue()
+    {
+        if (bossSpawned)
+            return;
+
+        shopSpawned = true;
+        currentNormalRoomsCount = Mathf.Max(currentNormalRoomsCount, roomsBeforeBoss);
+    }
+
     public bool HasSpawnedShop() => shopSpawned;
     public bool HasSpawnedBoss() => bossSpawned;
 
