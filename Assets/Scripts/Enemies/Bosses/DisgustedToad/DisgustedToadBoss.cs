@@ -12,7 +12,7 @@ using UnityEngine;
 // IMPORTANTE: el prefab ya NO debe tener EnemyAttack (el daño por contacto lo maneja este script).
 public class DisgustedToadBoss : BossBase
 {
-    private enum ToadAttackType { TongueLash, SlimeBurst }
+    private enum ToadAttackType { TongueLash, SlimeBurst, Whirlwind }
 
     [Header("References")]
     [SerializeField] private Transform player;
@@ -52,7 +52,8 @@ public class DisgustedToadBoss : BossBase
 
     [Header("Ataque 2 - Lengua")]
     [SerializeField] private ToadTongue tongue;
-    [SerializeField] private float tongueMinDistanceTiles = 10f;
+    [Tooltip("A partir de esta distancia (en tiles) usa la lengua en vez del escupitajo o el remolino.")]
+    [SerializeField] private float tongueMinDistanceTiles = 4f;
     [SerializeField] private int tongueRepeats = 3;
     [SerializeField] private float tongueTellDuration = 0.9f;
     [SerializeField] private float delayBetweenTongues = 0.6f;
@@ -67,8 +68,14 @@ public class DisgustedToadBoss : BossBase
     [SerializeField] private float slimeFlightTime = 0.8f;
     [SerializeField] private float afterSpitRecovery = 0.6f;
 
+    [Header("Ataque - Remolino")]
+    [SerializeField] private float whirlwindDuration = 1.5f;
+    [SerializeField] private float whirlwindRadiusTiles = 2.2f;
+    [SerializeField] private float whirlwindTick = 0.4f;
+    [SerializeField] private int whirlwindDamage = 1;
+
     [Header("Debug")]
-    [SerializeField] private bool logAttackChoice = true;
+    [SerializeField] private bool logAttackChoice = false;
 
     private Vector3 baseVisualPos = Vector3.zero;
     private Vector3 baseVisualScale = Vector3.one;
@@ -77,10 +84,9 @@ public class DisgustedToadBoss : BossBase
     private RigidbodyType2D storedBodyType;
     private bool isAirborne;
     private readonly HashSet<string> animatorParams = new HashSet<string>();
-    private SlimeBossVisual slimeVisual;
+    private ToadBossVisual toadVisual;
 
-    // Nombre que muestra la barra de vida: el jefe ahora es un Slime (solo cambio visual, mismas habilidades).
-    public override string BarTitle => "Disgusted Slime";
+    public override string BarTitle => "Disgusted Toad";
 
     protected override void Awake()
     {
@@ -105,7 +111,7 @@ public class DisgustedToadBoss : BossBase
         if (rb != null) storedBodyType = rb.bodyType;
 
         CacheAnimatorParams();
-        SetupSlimeVisual();
+        SetupToadVisual();
 
         if (enemyHealth != null)
             enemyHealth.OnDeath += HandleDeath;
@@ -113,22 +119,21 @@ public class DisgustedToadBoss : BossBase
         base.Awake();
     }
 
-    /// <summary>
-    /// Apariencia de Slime: sprites, pupilas y efectos (todo en SlimeBossVisual / SlimeArt). Se arma ANTES de
-    /// base.Awake para que BossBase esconda y muestre tambien las pupilas junto con el resto durante la invocacion.
-    /// </summary>
-    private void SetupSlimeVisual()
+    private void SetupToadVisual()
     {
         if (visual == null || visualRenderer == null)
             return;
 
-        slimeVisual = visual.GetComponent<SlimeBossVisual>();
-        if (slimeVisual == null)
-            slimeVisual = visual.gameObject.AddComponent<SlimeBossVisual>();
+        SlimeBossVisual leftover = visual.GetComponent<SlimeBossVisual>();
+        if (leftover != null)
+            Destroy(leftover);
 
-        slimeVisual.Initialize(visualRenderer, mouthPoint, FindRoomParent());
+        toadVisual = visual.GetComponent<ToadBossVisual>();
+        if (toadVisual == null)
+            toadVisual = visual.gameObject.AddComponent<ToadBossVisual>();
 
-        // Si el Slime te mata, la pantalla de Game Over muestra su cuerpo (y no la sombra del piso).
+        toadVisual.Initialize(visualRenderer, mouthPoint);
+        baseVisualScale = visual.localScale;
         DamagePortrait.Ensure(gameObject, visualRenderer);
     }
 
@@ -151,6 +156,7 @@ public class DisgustedToadBoss : BossBase
         if (tongue != null) tongue.Hide();
 
         FindPlayer();
+        AudioManager.PlayLoop(GameSfx.ToadIdle);
         yield return new WaitForSeconds(1f);
 
         while (!isDead)
@@ -161,10 +167,18 @@ public class DisgustedToadBoss : BossBase
             yield return PauseBetweenAttacks();
             if (isDead) yield break;
 
-            if (ChooseNextAttack() == ToadAttackType.TongueLash)
-                yield return TongueAttack();
-            else
-                yield return SlimeAttack();
+            switch (ChooseNextAttack())
+            {
+                case ToadAttackType.TongueLash:
+                    yield return TongueAttack();
+                    break;
+                case ToadAttackType.Whirlwind:
+                    yield return WhirlwindAttack();
+                    break;
+                default:
+                    yield return SlimeAttack();
+                    break;
+            }
 
             StopMovement();
             yield return PauseBetweenAttacks();
@@ -173,16 +187,16 @@ public class DisgustedToadBoss : BossBase
 
     private ToadAttackType ChooseNextAttack()
     {
-        if (player == null || tongue == null)
-        {
-            if (logAttackChoice)
-                Debug.Log($"[Toad] Baba: {(player == null ? "no encontró al jugador" : "no tiene ToadTongue asignada")}");
+        if (player == null)
             return ToadAttackType.SlimeBurst;
-        }
 
         float distance = Vector2.Distance(rb.position, player.position);
         float threshold = tongueMinDistanceTiles * tileSize;
-        ToadAttackType chosen = distance >= threshold ? ToadAttackType.TongueLash : ToadAttackType.SlimeBurst;
+        ToadAttackType chosen;
+        if (tongue != null && distance >= threshold)
+            chosen = ToadAttackType.TongueLash;
+        else
+            chosen = Random.value < 0.5f ? ToadAttackType.Whirlwind : ToadAttackType.SlimeBurst;
 
         if (logAttackChoice)
             Debug.Log($"[Toad] Distancia: {distance:F1} u ({distance / tileSize:F1} tiles). Lengua desde {threshold:F1} u → {chosen}");
@@ -268,6 +282,7 @@ public class DisgustedToadBoss : BossBase
         SetAirborne(false);
 
         TryLandingDamage(target);
+        AudioManager.PlaySfx(GameSfx.ToadLand);
 
         // Aplaste al caer
         t = 0f;
@@ -395,6 +410,7 @@ public class DisgustedToadBoss : BossBase
         Transform roomParent = FindRoomParent();
 
         AnimTrigger("Spit");
+        AudioManager.PlaySfx(GameSfx.ToadSpit);
         SpawnSlimeWarning(target, radius, roomParent);
 
         Vector3 from = mouthPoint != null ? mouthPoint.position : transform.position;
@@ -406,6 +422,7 @@ public class DisgustedToadBoss : BossBase
         else
         {
             SlimePuddle.Spawn(slimePuddlePrefab, target, radius, roomParent);
+            AudioManager.PlaySfx(GameSfx.ToadSpitPoison);
         }
 
         // Retroceso
@@ -499,8 +516,37 @@ public class DisgustedToadBoss : BossBase
         AnimFloat("MoveX", facing.x);
         AnimFloat("MoveY", facing.y);
 
-        if (flipSpriteHorizontally && visualRenderer != null && facing.x != 0f)
+        if (toadVisual != null)
+            toadVisual.SetFacing(facing);
+        else if (flipSpriteHorizontally && visualRenderer != null && facing.x != 0f)
             visualRenderer.flipX = facing.x < 0f;
+    }
+
+    private IEnumerator WhirlwindAttack()
+    {
+        AnimTrigger("Whirlwind");
+        AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
+        if (toadVisual != null)
+            toadVisual.SetWhirlwind(true);
+
+        float radius = whirlwindRadiusTiles * tileSize;
+        float nextHit = 0f;
+        float t = 0f;
+        while (t < whirlwindDuration && !isDead)
+        {
+            if (t >= nextHit)
+            {
+                nextHit = t + whirlwindTick;
+                if (player != null && Vector2.Distance(rb.position, player.position) <= radius && whirlwindDamage > 0)
+                    BossPlayerUtils.DamagePlayer(player.gameObject, whirlwindDamage);
+            }
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        if (toadVisual != null)
+            toadVisual.SetWhirlwind(false);
     }
 
     private static void ScaleSpriteToDiameter(Transform root, SpriteRenderer sr, float diameter)
@@ -522,13 +568,13 @@ public class DisgustedToadBoss : BossBase
 
     private void AnimTrigger(string n)
     {
-        if (slimeVisual != null) slimeVisual.OnAnimTrigger(n);
+        if (toadVisual != null) toadVisual.OnAnimTrigger(n);
         if (animator != null && animatorParams.Contains(n)) animator.SetTrigger(n);
     }
 
     private void AnimBool(string n, bool v)
     {
-        if (slimeVisual != null) slimeVisual.OnAnimBool(n, v);
+        if (toadVisual != null) toadVisual.OnAnimBool(n, v);
         if (animator != null && animatorParams.Contains(n)) animator.SetBool(n, v);
     }
 
@@ -555,8 +601,8 @@ public class DisgustedToadBoss : BossBase
         AnimBool("MouthWiggle", false);
         AnimBool("TongueOut", false);
 
-        // El jefe se destruye apenas muere: el derretido lo reproduce un efecto aparte.
-        if (slimeVisual != null) slimeVisual.PlayDeath();
+        if (toadVisual != null) toadVisual.PlayDeath();
+        AudioManager.StopLoop();
 
         OpenRoomAfterDefeat();
     }

@@ -45,18 +45,30 @@ public class AudioLibrary : ScriptableObject
     public AudioClip defaultUpgradePickup;
 
     [Header("Player")]
-    public AudioClip quickAttack;
-    [Range(0.1f, 3f)] public float quickAttackPitch = 2f;
-    [Range(0f, 1f)] public float quickAttackVolume = 0.095f;
-    public AudioClip quickAttackSecond;
-    [Range(0.1f, 3f)] public float quickAttackSecondPitch = 2f;
-    [Range(0f, 1f)] public float quickAttackSecondVolume = 0.095f;
-    public AudioClip areaAttack;
-    [Range(0f, 1f)] public float areaAttackVolume = 0.095f;
     public AudioClip dash;
     [Range(0f, 1f)] public float dashVolume = 1f;
     public AudioClip playerHit;
     [Range(0f, 1f)] public float playerHitVolume = 0.095f;
+    [Tooltip("Muerte del jugador")]
+    public AudioClip playerDeath;
+    [Tooltip("Cavar")]
+    public AudioClip dig;
+
+    [Header("Golpe al aire")]
+    [Tooltip("Golpe ligero al aire, variante 1")]
+    public AudioClip lightAirHit1;
+    [Tooltip("Golpe ligero al aire, variante 2")]
+    public AudioClip lightAirHit2;
+    [Tooltip("Golpe pesado al aire")]
+    public AudioClip heavyAirHit;
+
+    [Header("Golpe a enemigos")]
+    [Tooltip("Golpe ligero a un enemigo, variante 1")]
+    public AudioClip lightEnemyHit1;
+    [Tooltip("Golpe ligero a un enemigo, variante 2")]
+    public AudioClip lightEnemyHit2;
+    [Tooltip("Golpe pesado a un enemigo")]
+    public AudioClip heavyEnemyHit;
 
     [Header("Enemies (hurt)")]
     public AudioClip ratHurt;
@@ -74,6 +86,30 @@ public class AudioLibrary : ScriptableObject
     [Header("Doors")]
     public AudioClip doorUnlock;
     public AudioClip shopLockpick;
+
+    [Header("Boss — Sapo")]
+    [Tooltip("Idle del sapo")]
+    public AudioClip toadIdle;
+    [Tooltip("Caída del salto")]
+    public AudioClip toadLand;
+    [Tooltip("Escupitajo")]
+    public AudioClip toadSpit;
+    [Tooltip("Veneno del escupitajo")]
+    public AudioClip toadSpitPoison;
+    [Tooltip("Remolino")]
+    public AudioClip toadWhirlwind;
+
+    [Header("Boss — Cuervo")]
+    [Tooltip("Idle del cuervo")]
+    public AudioClip crowIdle;
+    [Tooltip("Portales")]
+    public AudioClip crowPortal;
+    [Tooltip("Palomas")]
+    public AudioClip crowPigeons;
+    [Tooltip("Proyectiles")]
+    public AudioClip crowProjectile;
+    [Tooltip("Resurrección")]
+    public AudioClip crowResurrection;
 
     [Header("Boss — Mutant Spider")]
     public AudioClip spiderMelee1;
@@ -149,11 +185,16 @@ public class AudioLibrary : ScriptableObject
             case GameSfx.BoxingGlovePickup: return boxingGlovePickup;
             case GameSfx.SneakersPickup: return sneakersPickup;
             case GameSfx.UpgradePickup: return defaultUpgradePickup;
-            case GameSfx.QuickAttack: return quickAttack;
-            case GameSfx.QuickAttackSecond: return quickAttackSecond;
-            case GameSfx.AreaAttack: return areaAttack;
             case GameSfx.Dash: return dash;
             case GameSfx.PlayerHit: return playerHit;
+            case GameSfx.PlayerDeath: return playerDeath;
+            case GameSfx.Dig: return dig;
+            case GameSfx.LightAirHit1: return lightAirHit1;
+            case GameSfx.LightAirHit2: return lightAirHit2;
+            case GameSfx.HeavyAirHit: return heavyAirHit;
+            case GameSfx.LightEnemyHit1: return lightEnemyHit1;
+            case GameSfx.LightEnemyHit2: return lightEnemyHit2;
+            case GameSfx.HeavyEnemyHit: return heavyEnemyHit;
             case GameSfx.RatHurt: return ratHurt;
             case GameSfx.AntHurt: return antHurt;
             case GameSfx.SnailHurt: return snailHurt;
@@ -165,6 +206,16 @@ public class AudioLibrary : ScriptableObject
             case GameSfx.BossHurt: return bossHurt;
             case GameSfx.DoorUnlock: return doorUnlock;
             case GameSfx.ShopLockpick: return shopLockpick;
+            case GameSfx.ToadIdle: return toadIdle;
+            case GameSfx.ToadLand: return toadLand;
+            case GameSfx.ToadSpit: return toadSpit;
+            case GameSfx.ToadSpitPoison: return toadSpitPoison;
+            case GameSfx.ToadWhirlwind: return toadWhirlwind;
+            case GameSfx.CrowIdle: return crowIdle;
+            case GameSfx.CrowPortal: return crowPortal;
+            case GameSfx.CrowPigeons: return crowPigeons;
+            case GameSfx.CrowProjectile: return crowProjectile;
+            case GameSfx.CrowResurrection: return crowResurrection;
             case GameSfx.SpiderMelee1: return spiderMelee1;
             case GameSfx.SpiderMelee2: return spiderMelee2;
             case GameSfx.SpiderWebShot: return spiderWebShot;
@@ -188,21 +239,13 @@ public class AudioLibrary : ScriptableObject
 
     public float GetSfxPitch(GameSfx id)
     {
-        switch (id)
-        {
-            case GameSfx.QuickAttack: return quickAttackPitch;
-            case GameSfx.QuickAttackSecond: return quickAttackSecondPitch;
-            default: return 1f;
-        }
+        return 1f;
     }
 
     public float GetSfxVolume(GameSfx id)
     {
         switch (id)
         {
-            case GameSfx.QuickAttack: return quickAttackVolume;
-            case GameSfx.QuickAttackSecond: return quickAttackSecondVolume;
-            case GameSfx.AreaAttack: return areaAttackVolume;
             case GameSfx.Dash: return dashVolume;
             case GameSfx.PlayerHit: return playerHitVolume;
             case GameSfx.SpiderWalk: return spiderWalkVolume;

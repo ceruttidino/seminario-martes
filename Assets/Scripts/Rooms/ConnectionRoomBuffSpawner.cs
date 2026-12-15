@@ -15,7 +15,7 @@ public class ConnectionRoomBuffSpawner : MonoBehaviour
              "Must be an object in the room hierarchy, NOT the prefab asset from the Project window.")]
     [SerializeField] private GameObject existingPickup;
 
-    [SerializeField] private bool debugLogs = true;
+    [SerializeField] private bool debugLogs = false;
 
     private bool spawned;
 
@@ -72,9 +72,6 @@ public class ConnectionRoomBuffSpawner : MonoBehaviour
             SpriteRenderer sr = pickup.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.sprite = chosen.icon;
         }
-
-        if (debugLogs)
-            Debug.Log($"[BuffSpawner] {name}: spawned '{chosen.name}' at {spawnPos} (parent: {roomParent.name})", this);
     }
 
     private void Warn(string msg)

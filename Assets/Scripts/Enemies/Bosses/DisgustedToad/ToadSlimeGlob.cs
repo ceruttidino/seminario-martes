@@ -14,7 +14,13 @@ public class ToadSlimeGlob : MonoBehaviour
     {
         // Aspecto de baba del jefe Slime. Solo visual: el vuelo y el charco que deja no cambian.
         SpriteRenderer renderer = visual != null ? visual.GetComponentInChildren<SpriteRenderer>() : null;
-        if (renderer != null)
+        ToadSprites.Ensure();
+        if (renderer != null && ToadSprites.Vomit != null)
+        {
+            renderer.sprite = ToadSprites.Vomit;
+            renderer.color = Color.white;
+        }
+        else if (renderer != null)
         {
             renderer.sprite = SlimeArt.Glob();
             renderer.color = Color.white;
@@ -55,6 +61,7 @@ public class ToadSlimeGlob : MonoBehaviour
 
         transform.position = to;
         SlimePuddle.Spawn(puddlePrefab, to, puddleRadius, puddleParent);
+        AudioManager.PlaySfx(GameSfx.ToadSpitPoison);
 
         // Salpicadura al caer (efecto visual).
         GooFx.Droplets(to, puddleParent, 12, 2f, 4.6f, 0.5f, 9f, SlimeArt.Light, SlimeArt.Base, 0.09f, 0.2f);

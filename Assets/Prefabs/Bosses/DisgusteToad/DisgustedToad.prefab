@@ -557,7 +557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisgustedToadBoss
   pauseBetweenAttacks: 2
-  logAttackChoice: 1
+  logAttackChoice: 0
   player: {fileID: 0}
   rb: {fileID: 0}
   bodyCollider: {fileID: 0}
@@ -583,7 +583,7 @@ MonoBehaviour:
   landingDamage: 1
   invulnerableInAir: 1
   tongue: {fileID: 1255942926480227811}
-  tongueMinDistanceTiles: 10
+  tongueMinDistanceTiles: 4
   tongueRepeats: 3
   tongueTellDuration: 0.9
   delayBetweenTongues: 0.6

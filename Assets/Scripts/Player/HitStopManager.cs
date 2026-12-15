@@ -112,10 +112,7 @@ public class HitStopManager : MonoBehaviour
     {
 #if UNITY_EDITOR
         if (Keyboard.current != null && Keyboard.current[TestKey].wasPressedThisFrame)
-        {
-            Debug.Log("[HitStop] Prueba con la tecla " + TestKey);
             Begin(TestDuration, TestDuration);
-        }
 #endif
 
         if (!active) return;

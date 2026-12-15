@@ -10,11 +10,16 @@ public enum GameSfx
     BoxingGlovePickup,
     SneakersPickup,
     UpgradePickup,
-    QuickAttack,
-    QuickAttackSecond,
-    AreaAttack,
     Dash,
     PlayerHit,
+    PlayerDeath,
+    Dig,
+    LightAirHit1,
+    LightAirHit2,
+    HeavyAirHit,
+    LightEnemyHit1,
+    LightEnemyHit2,
+    HeavyEnemyHit,
     RatHurt,
     AntHurt,
     SnailHurt,
@@ -26,6 +31,16 @@ public enum GameSfx
     BossHurt,
     DoorUnlock,
     ShopLockpick,
+    ToadIdle,
+    ToadLand,
+    ToadSpit,
+    ToadSpitPoison,
+    ToadWhirlwind,
+    CrowIdle,
+    CrowPortal,
+    CrowPigeons,
+    CrowProjectile,
+    CrowResurrection,
     SpiderMelee1,
     SpiderMelee2,
     SpiderWebShot,
@@ -65,7 +80,6 @@ public class AudioManager : MonoBehaviour
     private const string MusicPref = "audio.musicVolume";
     private const string SfxPref = "audio.sfxVolume";
     private const float MusicFadeTime = 0.35f;
-    private const float SecondSwingDelay = 0.12f;
     private const int SfxVoiceCount = 8;
 
     private AudioLibrary library;
@@ -76,6 +90,8 @@ public class AudioManager : MonoBehaviour
     private AudioClip currentMusicClip;
     private Coroutine musicFade;
     private int lastSpiderMelee = -1;
+    private int lastLightAir = -1;
+    private int lastLightHit = -1;
     private float loopClipGain = 1f;
 
     public float MasterVolume
@@ -194,12 +210,24 @@ public class AudioManager : MonoBehaviour
         Instance.PlayClip(clip, 1f, 1f);
     }
 
-    public static void PlayQuickAttack(AudioClip fallback = null)
+    public static void PlayLightStrike(bool hitEnemy)
     {
         if (Instance == null) return;
 
-        Instance.PlaySfxInternal(GameSfx.QuickAttack, fallback);
-        Instance.StartCoroutine(Instance.PlaySecondSwing(fallback));
+        if (hitEnemy)
+        {
+            Instance.lastLightHit = Instance.lastLightHit == 0 ? 1 : 0;
+            PlaySfx(Instance.lastLightHit == 0 ? GameSfx.LightEnemyHit1 : GameSfx.LightEnemyHit2);
+            return;
+        }
+
+        Instance.lastLightAir = Instance.lastLightAir == 0 ? 1 : 0;
+        PlaySfx(Instance.lastLightAir == 0 ? GameSfx.LightAirHit1 : GameSfx.LightAirHit2);
+    }
+
+    public static void PlayHeavyStrike(bool hitEnemy)
+    {
+        PlaySfx(hitEnemy ? GameSfx.HeavyEnemyHit : GameSfx.HeavyAirHit);
     }
 
     public static void PlayEnemyHurt(EnemyType enemyType)
@@ -285,18 +313,6 @@ public class AudioManager : MonoBehaviour
             return;
 
         Instance.PlayMusicInternal(track, fallbackToDungeon: true);
-    }
-
-    private IEnumerator PlaySecondSwing(AudioClip fallback)
-    {
-        yield return new WaitForSecondsRealtime(SecondSwingDelay);
-
-        AudioClip first = library != null ? library.GetSfx(GameSfx.QuickAttack) : fallback;
-        AudioClip second = library != null ? library.GetSfx(GameSfx.QuickAttackSecond) : null;
-        if (second == null || second == first)
-            yield break;
-
-        PlaySfxInternal(GameSfx.QuickAttackSecond, null);
     }
 
     private void PlaySfxInternal(GameSfx id, AudioClip fallback)

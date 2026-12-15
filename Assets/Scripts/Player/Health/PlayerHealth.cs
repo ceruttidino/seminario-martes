@@ -105,8 +105,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         // Un golpe sin source deja null a propósito: si no sabemos quién fue, no mostramos al anterior.
         LastDamageSource = DamageSourceInfo.From(source);
 
-        AudioManager.PlaySfx(GameSfx.PlayerHit, sfxSource != null ? sfxSource.clip : null);
-
         float iFrames = invulTime;
         if (damageFlash != null)
             iFrames = Mathf.Max(iFrames, damageFlash.TotalFlashDuration);
@@ -126,6 +124,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         // hace hit stop + shake + knockback + parpadeo (y no se sacude la cámara dos veces).
         // Se llama ANTES de Die() para que el feedback de muerte salga antes de desactivar los controles.
         bool lethal = playerHealth <= 0;
+        if (lethal)
+            AudioManager.PlaySfx(GameSfx.PlayerDeath);
+        else
+            AudioManager.PlaySfx(GameSfx.PlayerHit, sfxSource != null ? sfxSource.clip : null);
         if (hurtFeedback != null)
             hurtFeedback.Play(iFrames, lethal);
         else

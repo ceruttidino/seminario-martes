@@ -57,8 +57,8 @@ public class MutantSpiderBoss : BossBase
 
     [Header("Melee")]
     [SerializeField] private EnemyAttack enemyAttack;
-    [Tooltip("Pausa quieta mirando al jugador ANTES de que arranque la animacion de ataque (aviso para el jugador). 0 = ataca apenas entra en rango.")]
-    [SerializeField] private float meleeTelegraph = 0.35f;
+    [Tooltip("Pausa quieta mirando al jugador ANTES de que arranque la animacion de ataque. No cambia la velocidad del golpe.")]
+    [SerializeField] private float meleeTelegraph = 0.1f;
     [Tooltip("Tiempo entre que arranca la animacion de ataque y el golpe real. Ajustar al frame de impacto del clip (frame / sample rate).")]
     [SerializeField] private float meleeWindup = 0.25f;
     [Tooltip("Tiempo quieta despues del golpe antes de volver a moverse.")]

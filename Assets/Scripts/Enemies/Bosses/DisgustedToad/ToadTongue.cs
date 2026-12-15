@@ -49,6 +49,10 @@ public class ToadTongue : MonoBehaviour
     private LineRenderer shineLine;
     private Vector3[] positions;
     private Vector3[] shinePositions;
+    private SpriteRenderer tongueSprite;
+    private Sprite[] tongueFrames;
+    private bool useToadArt;
+    private float tongueFrameTime;
 
     public bool IsOut { get; private set; }
 
@@ -59,7 +63,13 @@ public class ToadTongue : MonoBehaviour
         line.useWorldSpace = true;
         hitbox.isTrigger = true;
         if (origin == null) origin = transform.parent;
-        SetupSlimeLook();
+        ToadSprites.Ensure();
+        tongueFrames = ToadSprites.Tongue;
+        useToadArt = tongueFrames != null && tongueFrames.Length > 0;
+        if (useToadArt)
+            SetupToadTongue();
+        else
+            SetupSlimeLook();
         Hide();
     }
 
@@ -71,11 +81,35 @@ public class ToadTongue : MonoBehaviour
         if (line != null) line.enabled = false;
         if (outlineLine != null) outlineLine.enabled = false;
         if (shineLine != null) shineLine.enabled = false;
+        if (tongueSprite != null) tongueSprite.enabled = false;
         if (hitbox != null) hitbox.enabled = false;
         if (tip != null) tip.gameObject.SetActive(false);
     }
 
-    // ───── Aspecto: tentáculo de baba (la lógica de la lengua no cambia) ─────
+    private void SetupToadTongue()
+    {
+        GameObject spriteObject = new GameObject("TongueSprite");
+        spriteObject.transform.SetParent(transform, false);
+        tongueSprite = spriteObject.AddComponent<SpriteRenderer>();
+        tongueSprite.sprite = tongueFrames[0];
+        tongueSprite.sortingOrder = 12;
+        if (line != null) line.enabled = false;
+    }
+
+    private void DrawToadTongue(float length)
+    {
+        if (tongueSprite == null)
+            return;
+
+        tongueFrameTime += Time.deltaTime * 12f;
+        tongueSprite.sprite = tongueFrames[Mathf.FloorToInt(tongueFrameTime) % tongueFrames.Length];
+        tongueSprite.enabled = length > 0.05f;
+
+        float width = tongueSprite.sprite != null ? tongueSprite.sprite.bounds.size.x : 1f;
+        tongueSprite.transform.localPosition = Vector3.zero;
+        tongueSprite.transform.localRotation = Quaternion.identity;
+        tongueSprite.transform.localScale = new Vector3(width > 0.01f ? length / width : 1f, 1.15f, 1f);
+    }
 
     private void SetupSlimeLook()
     {
@@ -132,6 +166,11 @@ public class ToadTongue : MonoBehaviour
     /// <summary>Dibuja la lengua ondulando entre la boca y la punta (los extremos quedan fijos).</summary>
     private void DrawVisual(Vector2 start, Vector2 dir, float length)
     {
+        if (useToadArt)
+        {
+            DrawToadTongue(length);
+            return;
+        }
         Vector2 perp = new Vector2(-dir.y, dir.x);
         Vector2 shineSide = perp.y >= 0f ? perp : -perp;
         float amplitude = waveAmplitude * Mathf.Clamp01(length / 2f);
@@ -232,11 +271,18 @@ public class ToadTongue : MonoBehaviour
     private void Show()
     {
         IsOut = true;
-        line.enabled = true;
-        if (outlineLine != null) outlineLine.enabled = true;
-        if (shineLine != null) shineLine.enabled = true;
+        if (useToadArt)
+        {
+            if (tongueSprite != null) tongueSprite.enabled = true;
+        }
+        else
+        {
+            line.enabled = true;
+            if (outlineLine != null) outlineLine.enabled = true;
+            if (shineLine != null) shineLine.enabled = true;
+            if (tip != null) tip.gameObject.SetActive(true);
+        }
         hitbox.enabled = true;
-        if (tip != null) tip.gameObject.SetActive(true);
     }
 
     private void SetShape(Vector2 dir, float length)

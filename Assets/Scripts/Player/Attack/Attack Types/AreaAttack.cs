@@ -102,7 +102,6 @@ public class AreaAttack : MonoBehaviour, IAttack
         CancelInvoke(nameof(EndAttackWindow));
         Invoke(nameof(EndAttackWindow), attackActiveDuration);
 
-        AudioManager.PlaySfx(GameSfx.AreaAttack, sfxSource != null ? sfxSource.clip : null);
         GameMetrics.AbilityUsed("area");
 
         if (animator != null)
@@ -132,6 +131,7 @@ public class AreaAttack : MonoBehaviour, IAttack
         AttackHitResolver.HitResult result = AttackHitResolver.Resolve(
             hits, origin, damage, knockbackForce,
             c => (Vector2)c.transform.position - origin);
+        AudioManager.PlayHeavyStrike(result.enemiesHit > 0);
 
         // feedback
         CombatFeedback fx = CombatFeedback.Instance;

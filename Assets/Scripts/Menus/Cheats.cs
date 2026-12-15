@@ -46,7 +46,6 @@ public class Cheats : MonoBehaviour
     public void ReadCheat(string s)
     {
         cheatString = s;
-        Debug.Log(cheatString);
         command = cheatString.Split(' ');
 
         switch (command[0])
@@ -116,7 +115,6 @@ public class Cheats : MonoBehaviour
                     if (int.TryParse(command[1], out int Amount))
                     {
                         player.GetComponent<PlayerHealth>().PlayerHeal(Amount);
-                        Debug.Log("Healing " + Amount + " hearts of healt");
                         consoleText.GetComponent<TextMeshProUGUI>().text = "Healing " + Amount + " hearts of healt";
                     }
                     else { consoleText.GetComponent<TextMeshProUGUI>().text = "Invalid amount specified"; }
@@ -144,8 +142,6 @@ public class Cheats : MonoBehaviour
                 else { consoleText.GetComponent<TextMeshProUGUI>().text = "no specified ammount"; }
                 break;
             case "SkipLevel":
-                Debug.Log("Skipping level");
-
                 StopCheating();
 
                 VictoryManager victoryManager = FindFirstObjectByType<VictoryManager>();

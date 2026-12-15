@@ -1502,7 +1502,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0cd3857cb66cb204d9801ca2c531bbd9, type: 2}
   buffPickupPrefab: {fileID: 3775639117897162198, guid: 9472fbc88cdc96141a1c1a9bef4f25f2, type: 3}
   existingPickup: {fileID: 0}
-  debugLogs: 1
+  debugLogs: 0
 --- !u!1 &5413412434907751617
 GameObject:
   m_ObjectHideFlags: 0

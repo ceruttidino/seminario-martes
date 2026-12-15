@@ -252,6 +252,7 @@ public class SorcererCrowBoss : BossBase
     protected override IEnumerator BossRoutine()
     {
         FindPlayer();
+        AudioManager.PlayLoop(GameSfx.CrowIdle);
         yield return new WaitForSeconds(1f);
 
         while (!isDead)
@@ -321,6 +322,7 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator OrbAttack()
     {
+        AudioManager.PlaySfx(GameSfx.CrowProjectile);
         int count = possessed ? possessedOrbCount : orbCount;
         float delay = possessed ? possessedOrbDelay : orbDelay;
         float speed = possessed ? orbSpeed * possessedOrbSpeedMultiplier : orbSpeed;
@@ -424,6 +426,7 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator ArmAttack()
     {
+        AudioManager.PlaySfx(GameSfx.CrowPortal);
         int armCount = possessed ? possessedArmCount : 1;
 
         // 1) El cuervo se hunde en un portal y espera a que ese portal se CIERRE del todo...
@@ -596,6 +599,7 @@ public class SorcererCrowBoss : BossBase
 
     private IEnumerator RavenAttack()
     {
+        AudioManager.PlaySfx(GameSfx.CrowPigeons);
         float duration = possessed ? possessedRavenDuration : ravenDuration;
         float interval = possessed ? possessedRavenInterval : ravenInterval;
         float speed = possessed ? ravenSpeed * possessedRavenSpeedMultiplier : ravenSpeed;
@@ -881,6 +885,7 @@ public class SorcererCrowBoss : BossBase
     /// </summary>
     private IEnumerator PossessionTransition()
     {
+        AudioManager.PlaySfx(GameSfx.CrowResurrection);
         ClearHazards();
         stunned = false;
         pendingRavenLaunches = 0;
@@ -1121,6 +1126,7 @@ public class SorcererCrowBoss : BossBase
     private void HandleDeath()
     {
         StopBoss();
+        AudioManager.StopLoop();
         ClearHazards();
         stunned = false;
 

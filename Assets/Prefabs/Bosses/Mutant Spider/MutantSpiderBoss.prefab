@@ -312,7 +312,7 @@ MonoBehaviour:
   doorRotLeft: 90
   doorRotRight: -90
   enemyAttack: {fileID: 3878652755879115746}
-  meleeTelegraph: 0.35
+  meleeTelegraph: 0.1
   meleeWindup: 0.8
   meleeRecovery: 0.3
 --- !u!114 &3878652755879115746

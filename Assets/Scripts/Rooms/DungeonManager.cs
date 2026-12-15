@@ -105,8 +105,6 @@ public class DungeonManager : MonoBehaviour
 
         // rooms conectoras (sin enemigos). Se sortea cuántas salen en este nivel, entre el mínimo y el máximo.
         dungeonLayout.SetConnectorRooms(config.connectorRooms, config.RollConnectorCount(), config.minConnectorRooms, config.ExpectedNormalRooms);
-        Debug.Log($"[DungeonManager] {config.floorName}: van a salir {dungeonLayout.ConnectorTarget} room(s) conectora(s) " +
-                  $"(mín {config.minConnectorRooms}, máx {config.maxConnectorRooms}).", config);
 
         currentNode = dungeonLayout.StartNode;
         currentNode.isCurrentRoom = true;

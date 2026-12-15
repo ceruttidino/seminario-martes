@@ -138,7 +138,6 @@ public class QuickAttack : MonoBehaviour, IAttack
         CancelInvoke(nameof(EndAttackWindow));
         Invoke(nameof(EndAttackWindow), attackActiveDuration);
 
-        AudioManager.PlayQuickAttack(sfxSource != null ? sfxSource.clip : null);
         GameMetrics.AbilityUsed("quick");
 
         if (animator != null)
@@ -192,6 +191,7 @@ public class QuickAttack : MonoBehaviour, IAttack
         // la resolución del impacto ahora es compartida (y no golpea dos veces al mismo enemigo)
         AttackHitResolver.HitResult result = AttackHitResolver.Resolve(
             hits, transform.position, damage, knockbackForce, _ => attackDirection);
+        AudioManager.PlayLightStrike(result.enemiesHit > 0);
 
         // lunge del player (más corto si conectó)
         if (playerMovement != null)

@@ -472,6 +472,7 @@ public class PlayerMovement : MonoBehaviour
 
         isDigging = true;
         digLockUntil = Time.unscaledTime + 1.8f;
+        AudioManager.PlaySfx(GameSfx.Dig);
 
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
