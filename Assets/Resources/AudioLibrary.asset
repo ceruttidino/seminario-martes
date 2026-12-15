@@ -20,10 +20,10 @@ MonoBehaviour:
   upgradeRoomMusic: {fileID: 0}
   bossMusicByFloor:
   - {fileID: 8300000, guid: 6f1da446eec11974a95327107d01d559, type: 3}
-  toadBossMusic: {fileID: 0}
-  crowBossMusic: {fileID: 0}
+  toadBossMusic: {fileID: 8300000, guid: 0752c6c2f49aa0d4fb2bc798b3417ee5, type: 3}
+  crowBossMusic: {fileID: 8300000, guid: 7d23252e6998de646a308a807609ca63, type: 3}
   victoryMusic: {fileID: 0}
-  gameOverMusic: {fileID: 0}
+  gameOverMusic: {fileID: 8300000, guid: bebc0917e3338bf43b763f58c510c6f3, type: 3}
   healPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
   scrapPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
   keyPickup: {fileID: 8300000, guid: f1456b57e19a50e4aabb95d5d94cf1ff, type: 3}
@@ -32,47 +32,57 @@ MonoBehaviour:
   sneakersPickup: {fileID: 0}
   sneakersUpgrade: {fileID: 11400000, guid: aebf8a7492942e44b95ff2fa5c20d2c6, type: 2}
   defaultUpgradePickup: {fileID: 8300000, guid: abed21376994ebf47a1d16d7beefa28a, type: 3}
-  quickAttack: {fileID: 8300000, guid: 8a9a2642778a22d4580d363b556eb296, type: 3}
-  quickAttackPitch: 2
-  quickAttackVolume: 0.095
-  quickAttackSecond: {fileID: 0}
-  quickAttackSecondPitch: 2
-  quickAttackSecondVolume: 0.095
-  areaAttack: {fileID: 8300000, guid: bf0947dce2a4f02468b5e844e14a76cd, type: 3}
-  areaAttackVolume: 0.095
   dash: {fileID: 8300000, guid: 9356e93bee8a72143a1dd57325be9a6e, type: 3}
   dashVolume: 1
   playerHit: {fileID: 8300000, guid: 268af91c918fb8743a22d74193ccd242, type: 3}
   playerHitVolume: 1
-  ratHurt: {fileID: 0}
-  antHurt: {fileID: 0}
-  snailHurt: {fileID: 0}
-  moleHurt: {fileID: 0}
-  hedgehogHurt: {fileID: 0}
-  turtleHurt: {fileID: 0}
-  snakeHurt: {fileID: 0}
-  owlHurt: {fileID: 0}
+  playerDeath: {fileID: 8300000, guid: d37c9baa1f7d4344ba8a4749f47abbdb, type: 3}
+  dig: {fileID: 8300000, guid: 26b7b0e8e490f5041a918960794595d0, type: 3}
+  lightAirHit1: {fileID: 8300000, guid: 59ded910617a2ca4d9e45fa7c563fb1d, type: 3}
+  lightAirHit2: {fileID: 8300000, guid: 55a1befde3569814780bb18efe0c4e77, type: 3}
+  heavyAirHit: {fileID: 8300000, guid: a27f2bca6d4094841b21cd4c045320d9, type: 3}
+  lightEnemyHit1: {fileID: 8300000, guid: 4b2601422cd8de94890a1c73dc01f094, type: 3}
+  lightEnemyHit2: {fileID: 8300000, guid: bbc1c6d0d9ec2f94697ff18e5447b13a, type: 3}
+  heavyEnemyHit: {fileID: 8300000, guid: 69118b3938e4ecc438105da26cb898f8, type: 3}
+  ratHurt: {fileID: 8300000, guid: 4a45a1e79bab39c43beeacabc562cff2, type: 3}
+  antHurt: {fileID: 8300000, guid: 7e71c8d2cc9b6ce43a75a292a1d5a5d3, type: 3}
+  snailHurt: {fileID: 8300000, guid: 2023f7c5924361948b062f8a6e5684f2, type: 3}
+  moleHurt: {fileID: 8300000, guid: dba644356524bc44384976752729acb9, type: 3}
+  hedgehogHurt: {fileID: 8300000, guid: 4181059fdd06c864a97efbe4b185a8ab, type: 3}
+  turtleHurt: {fileID: 8300000, guid: f05eaf3c6c3df5649be468c81ea6d4f7, type: 3}
+  snakeHurt: {fileID: 8300000, guid: 1d24c27c7ab33494e9bf3e6d9e72ddd4, type: 3}
+  owlHurt: {fileID: 8300000, guid: 8a714fe887038054b9f69f371fbfb903, type: 3}
   bossHurt: {fileID: 0}
   doorUnlock: {fileID: 8300000, guid: 99a81f68d9f3efb4d88879547d12a55f, type: 3}
   shopLockpick: {fileID: 8300000, guid: 3214c6758d8feb5489c87b515f2ca2f3, type: 3}
+  toadIdle: {fileID: 8300000, guid: 0c79831389cb06e4f9178dbd59d7d089, type: 3}
+  toadLand: {fileID: 8300000, guid: 9012c12bc0b2a894c876cc1d7bb4e6aa, type: 3}
+  toadSpit: {fileID: 8300000, guid: 4c4d2b441eea76c4ea63ccecf583f364, type: 3}
+  toadSpitPoison: {fileID: 8300000, guid: dc07a3321eb38ec4b9096e9544431eb0, type: 3}
+  toadWhirlwind: {fileID: 0}
+  toadDeath: {fileID: 0}
+  crowIdle: {fileID: 0}
+  crowPortal: {fileID: 0}
+  crowPigeons: {fileID: 0}
+  crowProjectile: {fileID: 0}
+  crowResurrection: {fileID: 0}
+  crowDeath: {fileID: 0}
   spiderMelee1: {fileID: 8300000, guid: 3f552cd1401e8bc4e94d9ef8f7211810, type: 3}
   spiderMelee2: {fileID: 8300000, guid: 4bc25f5f03fddff4bbc6f802c5b2050d, type: 3}
   spiderWebShot: {fileID: 8300000, guid: 5bd66d3d598d744448a7cddc9b9dbbb2, type: 3}
   spiderWalk: {fileID: 8300000, guid: 183fa353c9265ed4a8eae95a765dfb5f, type: 3}
   spiderWalkVolume: 0.35
   spiderPoisonFloor: {fileID: 8300000, guid: dc07a3321eb38ec4b9096e9544431eb0, type: 3}
-  containerHit: {fileID: 0}
-  containerOpen: {fileID: 0}
-  trashBagHit: {fileID: 0}
-  trashBagOpen: {fileID: 0}
-  ratDefault: {fileID: 0}
-  snailDefault: {fileID: 0}
-  moleDefault: {fileID: 0}
-  antDefault: {fileID: 0}
-  snakeDefault: {fileID: 0}
-  hedgehogDefault: {fileID: 0}
-  turtleDefault: {fileID: 0}
-  enemyDeath: {fileID: 0}
-  toadDeath: {fileID: 0}
-  crowDeath: {fileID: 0}
   spiderDeath: {fileID: 0}
+  containerHit: {fileID: 8300000, guid: d1d47c7928b69f0408943be8ab0bec50, type: 3}
+  containerOpen: {fileID: 8300000, guid: feaef8173e778c54eb95d0d41edcfd06, type: 3}
+  trashBagHit: {fileID: 8300000, guid: fa7e09cc524ee1848bc5aa3dc1eaa37f, type: 3}
+  trashBagOpen: {fileID: 8300000, guid: feaef8173e778c54eb95d0d41edcfd06, type: 3}
+  ratDefault: {fileID: 8300000, guid: 4a45a1e79bab39c43beeacabc562cff2, type: 3}
+  snailDefault: {fileID: 8300000, guid: 2023f7c5924361948b062f8a6e5684f2, type: 3}
+  moleDefault: {fileID: 8300000, guid: dba644356524bc44384976752729acb9, type: 3}
+  antDefault: {fileID: 8300000, guid: 7e71c8d2cc9b6ce43a75a292a1d5a5d3, type: 3}
+  snakeDefault: {fileID: 8300000, guid: 1d24c27c7ab33494e9bf3e6d9e72ddd4, type: 3}
+  hedgehogDefault: {fileID: 8300000, guid: 4181059fdd06c864a97efbe4b185a8ab, type: 3}
+  turtleDefault: {fileID: 8300000, guid: f05eaf3c6c3df5649be468c81ea6d4f7, type: 3}
+  enemyDeath: {fileID: 8300000, guid: 1bf3c8b55486235438c518fca4307052, type: 3}
