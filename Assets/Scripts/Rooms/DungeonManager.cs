@@ -34,6 +34,10 @@ public class DungeonManager : MonoBehaviour
     private int currentFloor = 1;
     private bool challengeSpawned;
     private bool buffRoomSpawned;
+    private RoomInformation currentFloorBoss;
+    private RoomNode restoreEncounterNode;
+    private bool restoringRunEntry;
+    private RunSaveData pendingContinue;
 
     private DoorDirection? lastEntryDirection;
 
@@ -57,13 +61,21 @@ public class DungeonManager : MonoBehaviour
         }
 
         Instance = this;
-        BuffPool.Reset();
-        ChallengeRunState.Reset();
+        pendingContinue = RunSaveSystem.ConsumePendingContinue();
+        if (pendingContinue == null)
+        {
+            RunSaveSystem.EnableSaving();
+            BuffPool.Reset();
+            ChallengeRunState.Reset();
+        }
         DungeonNavMesh.Ensure();
     }
 
     private void Start()
     {
+        if (pendingContinue != null)
+            RestorePlayerRunState(pendingContinue);
+
         InitializeDungeon();
     }
 
@@ -79,9 +91,28 @@ public class DungeonManager : MonoBehaviour
 
     private void BuildNewDungeon()
     {
-        challengeSpawned = false;
-        buffRoomSpawned = false;
-        ChallengeRunState.Reset();
+        bool restoring = pendingContinue != null;
+        if (restoring)
+        {
+            currentFloor = pendingContinue.currentFloor;
+            usedBosses.Clear();
+            foreach (string usedBossID in pendingContinue.usedBossIDs)
+            {
+                RoomInformation usedBoss = ResolveRoomInformation(usedBossID);
+                if (usedBoss != null && !usedBosses.Contains(usedBoss))
+                    usedBosses.Add(usedBoss);
+            }
+
+            challengeSpawned = pendingContinue.challengeSpawned;
+            buffRoomSpawned = pendingContinue.buffRoomSpawned;
+            ChallengeRunState.RestoreState(pendingContinue.completedChallenges);
+        }
+        else
+        {
+            challengeSpawned = false;
+            buffRoomSpawned = false;
+            ChallengeRunState.Reset();
+        }
 
         DungeonFloorConfig config = CurrentFloorConfig;
         if (config == null)
@@ -96,29 +127,188 @@ public class DungeonManager : MonoBehaviour
         if (config.startRoom == null)
             return;
 
-        progression.Configure(config.roomsBeforeShop, config.roomsBeforeBoss, config.shopRoom != null, config.extraRoomsAfterBoss);
+        if (restoring)
+            progression.RestoreState(pendingContinue.progression);
+        else
+            progression.Configure(config.roomsBeforeShop, config.roomsBeforeBoss, config.shopRoom != null, config.extraRoomsAfterBoss);
 
-        RoomInformation boss = PickBoss(config);
+        RoomInformation boss = restoring
+            ? ResolveRoomInformation(pendingContinue.selectedBossRoomID)
+            : PickBoss(config);
+        if (restoring && boss == null)
+        {
+            Debug.LogError($"[DungeonManager] No se pudo recuperar el boss guardado '{pendingContinue.selectedBossRoomID}'.", this);
+            return;
+        }
+        currentFloorBoss = boss;
 
         dungeonLayout = new DungeonLayout();
         dungeonLayout.Build(config.startRoom, config.normalRooms, config.shopRoom, boss, config.challengeRooms, config.buffRoom);
 
         // rooms conectoras (sin enemigos). Se sortea cuántas salen en este nivel, entre el mínimo y el máximo.
-        dungeonLayout.SetConnectorRooms(config.connectorRooms, config.RollConnectorCount(), config.minConnectorRooms, config.ExpectedNormalRooms);
+        int connectorTarget = restoring ? pendingContinue.layout.connectorTarget : config.RollConnectorCount();
+        dungeonLayout.SetConnectorRooms(config.connectorRooms, connectorTarget, config.minConnectorRooms, config.ExpectedNormalRooms);
 
-        currentNode = dungeonLayout.StartNode;
+        if (restoring && !dungeonLayout.RestoreState(pendingContinue.layout, ResolveRoomInformation))
+        {
+            Debug.LogError("[DungeonManager] No se pudo reconstruir el mapa de la partida guardada.", this);
+            return;
+        }
+
+        currentNode = restoring
+            ? FindNode(pendingContinue.currentNodeID)
+            : dungeonLayout.StartNode;
+        if (currentNode == null)
+        {
+            Debug.LogError($"[DungeonManager] No se encontró la habitación guardada '{pendingContinue.currentNodeID}'.", this);
+            return;
+        }
+
+        if (restoring && pendingContinue.hasEntryDirection &&
+            !System.Enum.IsDefined(typeof(DoorDirection), pendingContinue.entryDirection))
+        {
+            Debug.LogError("[DungeonManager] La dirección de entrada de la partida guardada no es válida.", this);
+            return;
+        }
+
+        foreach (RoomNode node in dungeonLayout.GetAllRooms())
+            node.isCurrentRoom = false;
         currentNode.isCurrentRoom = true;
 
-        RoomNode firstRoom = CreateFirstRoom(config.startRoom);
+        if (restoring)
+        {
+            lastEntryDirection = pendingContinue.hasEntryDirection
+                ? (DoorDirection?)(DoorDirection)pendingContinue.entryDirection
+                : null;
+            restoreEncounterNode = pendingContinue.restartCurrentRoomEncounter ? currentNode : null;
+            restoringRunEntry = true;
+            EnterRoomSafely(currentNode, lastEntryDirection);
+            restoringRunEntry = false;
+            currentNode.spawnedInstance?.ConfigureDoors(currentNode);
+        }
+        else
+        {
+            RoomNode firstRoom = CreateFirstRoom(config.startRoom);
+            EnterRoomSafely(currentNode, null);
 
-        EnterRoomSafely(currentNode, null);
-
-        // La primera room ya deja colgadas Shop, Boss, Challenge y Buff si hay puerta libre.
-        if (firstRoom != null)
-            GenerateConnections(firstRoom);
+            // La primera room ya deja colgadas Shop, Boss, Challenge y Buff si hay puerta libre.
+            if (firstRoom != null)
+                GenerateConnections(firstRoom);
+        }
 
         if (currentNode.spawnedInstance != null)
             currentNode.spawnedInstance.ConfigureDoors(currentNode);
+
+        SaveCurrentRun();
+        pendingContinue = null;
+    }
+
+    private void RestorePlayerRunState(RunSaveData save)
+    {
+        UpgradeRegistry.ResetRun();
+
+        PlayerUpgradeManager upgradeManager = player != null
+            ? player.GetComponent<PlayerUpgradeManager>()
+            : FindFirstObjectByType<PlayerUpgradeManager>();
+        if (upgradeManager != null)
+        {
+            List<UpgradeSO> upgrades = new List<UpgradeSO>();
+            UpgradeSO[] loadedUpgrades = Resources.FindObjectsOfTypeAll<UpgradeSO>();
+            foreach (string upgradeID in save.collectedUpgradeIDs)
+            {
+                UpgradeSO match = null;
+                foreach (UpgradeSO upgrade in loadedUpgrades)
+                {
+                    if (upgrade != null && upgrade.name == upgradeID)
+                    {
+                        match = upgrade;
+                        break;
+                    }
+                }
+
+                if (match == null)
+                    Debug.LogWarning($"[DungeonManager] No se encontró la mejora guardada '{upgradeID}'.", this);
+                else
+                    upgrades.Add(match);
+            }
+            upgradeManager.RestoreForContinue(upgrades);
+        }
+        else if (save.collectedUpgradeIDs.Count > 0)
+        {
+            Debug.LogError("[DungeonManager] La partida tiene mejoras guardadas, pero no se encontró PlayerUpgradeManager.", this);
+        }
+
+        PlayerHealth health = player != null
+            ? player.GetComponent<PlayerHealth>()
+            : FindFirstObjectByType<PlayerHealth>();
+        if (health != null)
+            health.RestoreForContinue(save.health, save.maxHealth);
+        else
+            Debug.LogError("[DungeonManager] No se encontró PlayerHealth para restaurar la partida.", this);
+
+        PlayerScrap scrap = player != null ? player.GetComponent<PlayerScrap>() : FindFirstObjectByType<PlayerScrap>();
+        scrap?.RestoreForContinue(save.scrap);
+
+        PlayerKeys keys = player != null ? player.GetComponent<PlayerKeys>() : FindFirstObjectByType<PlayerKeys>();
+        keys?.RestoreForContinue(save.keys);
+
+        PlayerPoisonStatus poison = player != null
+            ? player.GetComponent<PlayerPoisonStatus>()
+            : FindFirstObjectByType<PlayerPoisonStatus>();
+        poison?.RestoreForContinue(save.poisoned, save.poisonRoomsSinceTick);
+    }
+
+    private RoomInformation ResolveRoomInformation(string roomID)
+    {
+        if (string.IsNullOrEmpty(roomID) || floors == null)
+            return null;
+
+        foreach (DungeonFloorConfig floor in floors)
+        {
+            if (floor == null) continue;
+
+            RoomInformation found = MatchRoom(floor.startRoom, roomID);
+            if (found != null) return found;
+            found = MatchRoom(floor.shopRoom, roomID);
+            if (found != null) return found;
+            found = MatchRoom(floor.buffRoom, roomID);
+            if (found != null) return found;
+
+            found = MatchRoomList(floor.normalRooms, roomID);
+            if (found != null) return found;
+            found = MatchRoomList(floor.bossRooms, roomID);
+            if (found != null) return found;
+            found = MatchRoomList(floor.challengeRooms, roomID);
+            if (found != null) return found;
+            found = MatchRoomList(floor.connectorRooms, roomID);
+            if (found != null) return found;
+        }
+
+        return null;
+    }
+
+    private static RoomInformation MatchRoom(RoomInformation room, string roomID)
+    {
+        return room != null && room.SaveID == roomID ? room : null;
+    }
+
+    private static RoomInformation MatchRoomList(List<RoomInformation> rooms, string roomID)
+    {
+        if (rooms == null) return null;
+        foreach (RoomInformation room in rooms)
+        {
+            RoomInformation match = MatchRoom(room, roomID);
+            if (match != null) return match;
+        }
+        return null;
+    }
+
+    private RoomNode FindNode(string nodeID)
+    {
+        if (dungeonLayout == null) return null;
+        foreach (RoomNode node in dungeonLayout.GetAllRooms())
+            if (node.uniqueNodeID == nodeID) return node;
+        return null;
     }
 
     // la tiene y si no, cualquier otra puerta de la start room.
@@ -291,6 +481,7 @@ public class DungeonManager : MonoBehaviour
                 previousNode.spawnedInstance.ConfigureDoors(previousNode);
 
             RefreshMinimap();
+            SaveCurrentRun(showFeedback: true);
 
             if (screenFader != null)
                 yield return StartCoroutine(screenFader.FadeIn());
@@ -356,15 +547,18 @@ public class DungeonManager : MonoBehaviour
         }
 
         currentRoomInstance = node.spawnedInstance;
+        bool restoringCurrentEncounter = node == restoreEncounterNode;
+        bool restoringSavedRoom = restoringRunEntry && node == currentNode;
 
         MovePlayerToCorrectSpawn(entryDirection);
 
         PlayerHealth playerHealth = player != null ? player.GetComponent<PlayerHealth>() : null;
         if (playerHealth == null)
             playerHealth = FindFirstObjectByType<PlayerHealth>();
-        playerHealth?.GetComponent<PlayerPoisonStatus>()?.NotifyRoomEntered();
+        if (!restoringSavedRoom)
+            playerHealth?.GetComponent<PlayerPoisonStatus>()?.NotifyRoomEntered();
 
-        bool firstVisit = !node.hasBeenVisited;
+        bool firstVisit = !node.hasBeenVisited || restoringCurrentEncounter;
 
         if (firstVisit)
         {
@@ -390,7 +584,7 @@ public class DungeonManager : MonoBehaviour
 
             node.hasBeenVisited = true;
 
-            if (node.uniqueNodeID != "Start")
+            if (node.uniqueNodeID != "Start" && !restoringCurrentEncounter)
                 GenerateConnections(node);
         }
         else
@@ -405,6 +599,9 @@ public class DungeonManager : MonoBehaviour
 
         DungeonNavMesh.Ensure().RequestBake(currentRoomInstance);
         GameMetrics.RoomEntered(node, currentRoomInstance != null && currentRoomInstance.IsInCombat);
+
+        if (restoringCurrentEncounter)
+            restoreEncounterNode = null;
     }
 
     private void MovePlayerToCorrectSpawn(DoorDirection? entryDirection)
@@ -760,6 +957,7 @@ public class DungeonManager : MonoBehaviour
             EnterRoomSafely(currentNode, entryDirection);
             RefreshDoors(currentNode);
             RefreshMinimap();
+            SaveCurrentRun(showFeedback: true);
 
             if (screenFader != null)
                 yield return StartCoroutine(screenFader.FadeIn());
@@ -776,5 +974,79 @@ public class DungeonManager : MonoBehaviour
             return new List<RoomNode>();
 
         return dungeonLayout.GetAllRooms();
+    }
+
+    public bool SaveCurrentRun(bool showFeedback = false)
+    {
+        if (dungeonLayout == null || currentNode == null || currentNode.information == null ||
+            currentRoomInstance == null || currentNode.spawnedInstance != currentRoomInstance)
+            return false;
+
+        PlayerHealth health = player != null
+            ? player.GetComponent<PlayerHealth>()
+            : FindFirstObjectByType<PlayerHealth>();
+        if (health == null)
+        {
+            Debug.LogError("[DungeonManager] No se encontró PlayerHealth para guardar la partida.", this);
+            return false;
+        }
+
+        PlayerScrap scrap = player != null ? player.GetComponent<PlayerScrap>() : FindFirstObjectByType<PlayerScrap>();
+        PlayerKeys keys = player != null ? player.GetComponent<PlayerKeys>() : FindFirstObjectByType<PlayerKeys>();
+        PlayerPoisonStatus poison = player != null
+            ? player.GetComponent<PlayerPoisonStatus>()
+            : FindFirstObjectByType<PlayerPoisonStatus>();
+        PlayerUpgradeManager upgrades = player != null
+            ? player.GetComponent<PlayerUpgradeManager>()
+            : FindFirstObjectByType<PlayerUpgradeManager>();
+
+        RunSaveData save = new RunSaveData
+        {
+            currentFloor = currentFloor,
+            currentNodeID = currentNode.uniqueNodeID,
+            hasEntryDirection = lastEntryDirection.HasValue,
+            entryDirection = lastEntryDirection.HasValue ? (int)lastEntryDirection.Value : 0,
+            selectedBossRoomID = currentFloorBoss != null ? currentFloorBoss.SaveID : string.Empty,
+            challengeSpawned = challengeSpawned,
+            buffRoomSpawned = buffRoomSpawned,
+            restartCurrentRoomEncounter = currentRoomInstance.IsInCombat,
+            health = health.CurrentHealth,
+            maxHealth = health.MaxHealth,
+            scrap = scrap != null ? scrap.CurrentScrap : 0,
+            keys = keys != null ? keys.CurrentKeys : 0,
+            poisoned = poison != null && poison.IsPoisoned,
+            poisonRoomsSinceTick = poison != null ? poison.RoomsSinceTick : 0,
+            progression = progression.CaptureState(),
+            layout = dungeonLayout.CaptureState(),
+            usedBossIDs = new List<string>(),
+            completedChallenges = ChallengeRunState.CaptureState(),
+            collectedUpgradeIDs = new List<string>()
+        };
+
+        foreach (RoomInformation usedBoss in usedBosses)
+            if (usedBoss != null) save.usedBossIDs.Add(usedBoss.SaveID);
+
+        if (upgrades != null)
+        {
+            foreach (UpgradeSO upgrade in upgrades.GetCollectedUpgrades())
+                if (upgrade != null) save.collectedUpgradeIDs.Add(upgrade.name);
+        }
+
+        bool saved = RunSaveSystem.Save(save);
+        if (saved && showFeedback && TabMenuUI.Instance != null)
+            TabMenuUI.Instance.ShowPickup(null, "Game saved");
+
+        return saved;
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused)
+            SaveCurrentRun();
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveCurrentRun();
     }
 }

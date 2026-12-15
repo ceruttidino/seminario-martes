@@ -25,4 +25,20 @@ public static class ChallengeRunState
     {
         completed.Clear();
     }
+
+    public static List<string> CaptureState()
+    {
+        return new List<string>(completed);
+    }
+
+    public static void RestoreState(IEnumerable<string> challengeIds)
+    {
+        completed.Clear();
+        if (challengeIds == null)
+            return;
+
+        foreach (string challengeId in challengeIds)
+            if (!string.IsNullOrEmpty(challengeId))
+                completed.Add(challengeId);
+    }
 }

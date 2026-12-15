@@ -10,6 +10,12 @@ public class PlayerKeys : MonoBehaviour
 
     public event Action<int> OnKeysChanged;
 
+    public void RestoreForContinue(int amount)
+    {
+        currentKeys = Mathf.Clamp(amount, 0, MaxKeys);
+        OnKeysChanged?.Invoke(currentKeys);
+    }
+
     private void Start()
     {
         OnKeysChanged?.Invoke(currentKeys);

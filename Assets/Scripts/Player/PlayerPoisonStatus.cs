@@ -14,6 +14,16 @@ public class PlayerPoisonStatus : MonoBehaviour
     public bool IsPoisoned { get; private set; }
     public event Action<bool> PoisonChanged;
 
+    public int RoomsSinceTick => roomsSinceTick;
+
+    public void RestoreForContinue(bool poisoned, int rooms)
+    {
+        IsPoisoned = poisoned;
+        roomsSinceTick = Mathf.Clamp(rooms, 0, RoomsPerTick - 1);
+        ApplyVisuals(poisoned);
+        PoisonChanged?.Invoke(poisoned);
+    }
+
     private void Awake()
     {
         damageFlash = GetComponent<DamageFlash>();

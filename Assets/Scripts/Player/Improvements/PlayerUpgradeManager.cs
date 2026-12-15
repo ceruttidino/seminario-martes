@@ -64,4 +64,27 @@ public class PlayerUpgradeManager : MonoBehaviour
     }
 
     public List<UpgradeSO> GetCollectedUpgrades() => collectedUpgrades;
+
+    public void RestoreForContinue(IEnumerable<UpgradeSO> upgrades)
+    {
+        playerMovement = playerMovement != null ? playerMovement : GetComponent<PlayerMovement>();
+        playerHealth = playerHealth != null ? playerHealth : GetComponent<PlayerHealth>();
+        quickAttack = quickAttack != null ? quickAttack : GetComponent<QuickAttack>();
+        areaAttack = areaAttack != null ? areaAttack : GetComponent<AreaAttack>();
+        collectedUpgrades.Clear();
+
+        if (upgrades == null)
+            return;
+
+        foreach (UpgradeSO upgrade in upgrades)
+        {
+            UpgradeSO real = UpgradeRegistry.Resolve(upgrade);
+            if (real == null || collectedUpgrades.Contains(real))
+                continue;
+
+            collectedUpgrades.Add(real);
+            UpgradeRegistry.MarkOwned(real);
+            real.Apply(this);
+        }
+    }
 }

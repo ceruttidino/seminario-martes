@@ -71,4 +71,29 @@ public class DungeonProgression
 
     public bool HasSpawnedShop() => shopSpawned;
     public bool HasSpawnedBoss() => bossSpawned;
+
+    public DungeonProgressionSaveData CaptureState()
+    {
+        return new DungeonProgressionSaveData
+        {
+            currentNormalRoomsCount = currentNormalRoomsCount,
+            shopSpawned = shopSpawned,
+            bossSpawned = bossSpawned,
+            roomsBeforeShop = roomsBeforeShop,
+            roomsBeforeBoss = roomsBeforeBoss,
+            extraRoomsAfterBoss = extraRoomsAfterBoss,
+            normalRoomsAfterBoss = normalRoomsAfterBoss
+        };
+    }
+
+    public void RestoreState(DungeonProgressionSaveData state)
+    {
+        currentNormalRoomsCount = state.currentNormalRoomsCount;
+        shopSpawned = state.shopSpawned;
+        bossSpawned = state.bossSpawned;
+        roomsBeforeShop = state.roomsBeforeShop;
+        roomsBeforeBoss = state.roomsBeforeBoss;
+        extraRoomsAfterBoss = state.extraRoomsAfterBoss;
+        normalRoomsAfterBoss = state.normalRoomsAfterBoss;
+    }
 }

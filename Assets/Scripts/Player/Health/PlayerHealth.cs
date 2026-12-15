@@ -82,7 +82,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
         UpdateHearts(playerHealth);
 
         if (poisonStatus != null)
+        {
             poisonStatus.PoisonChanged += HandlePoisonChanged;
+            if (poisonStatus.IsPoisoned)
+                HandlePoisonChanged(true);
+        }
     }
 
     private void OnDestroy()
@@ -149,6 +153,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
     private void Die()
     {
         CancelInvoke(nameof(DesInvul));
+        RunSaveSystem.Clear();
         canGetHurt = false;
         invulnerableUntil = float.PositiveInfinity;
         string source = LastDamageSource != null ? LastDamageSource.Name : "unknown";
@@ -356,6 +361,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable, ISourcedDamageable
     public int MaxHealth => playerMaxHealth;
     public bool IsDead => playerHealth <= 0;
     public bool IsHealthFull => playerHealth >= playerMaxHealth;
+
+    public void RestoreForContinue(int health, int maxHealth)
+    {
+        playerMaxHealth = Mathf.Clamp(maxHealth, 0, playerHealthCap);
+        playerHealth = Mathf.Clamp(health, 0, playerMaxHealth);
+        UpdateMaxHearts();
+        UpdateHearts(playerHealth);
+    }
 
     public void TakePoisonTick()
     {

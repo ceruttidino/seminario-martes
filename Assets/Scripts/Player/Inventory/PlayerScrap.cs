@@ -11,6 +11,12 @@ public class PlayerScrap : MonoBehaviour
 
     public event Action<int> OnScrapChanged;
 
+    public void RestoreForContinue(int amount)
+    {
+        currentScrap = Mathf.Clamp(amount, 0, MaxScrap);
+        OnScrapChanged?.Invoke(currentScrap);
+    }
+
     private void Start()
     {
         OnScrapChanged?.Invoke(currentScrap);

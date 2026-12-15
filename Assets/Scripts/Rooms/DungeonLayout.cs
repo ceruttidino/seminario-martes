@@ -470,4 +470,138 @@ public class DungeonLayout
     {
         return generatedRooms;
     }
+
+    public DungeonLayoutSaveData CaptureState()
+    {
+        DungeonLayoutSaveData state = new DungeonLayoutSaveData
+        {
+            shopAlreadyGenerated = shopAlreadyGenerated,
+            bossAlreadyGenerated = bossAlreadyGenerated,
+            challengeAlreadyGenerated = challengeAlreadyGenerated,
+            buffAlreadyGenerated = buffAlreadyGenerated,
+            preferRoomsWithSpareDoors = preferRoomsWithSpareDoor,
+            connectorTarget = connectorTarget,
+            connectorMinimum = connectorMinimum,
+            connectorsGenerated = connectorsGenerated,
+            normalRoomsCreated = normalRoomsCreated,
+            expectedNormalRooms = expectedNormalRooms
+        };
+
+        foreach (RoomInformation room in remainingNormalRooms)
+            if (room != null) state.remainingNormalRoomIDs.Add(room.SaveID);
+
+        foreach (RoomInformation room in remainingConnectorRooms)
+            if (room != null) state.remainingConnectorRoomIDs.Add(room.SaveID);
+
+        foreach (RoomNode node in generatedRooms)
+        {
+            SavedRoomNode savedNode = new SavedRoomNode
+            {
+                nodeID = node.uniqueNodeID,
+                roomID = node.information != null ? node.information.SaveID : string.Empty,
+                gridX = node.gridPosition.x,
+                gridY = node.gridPosition.y,
+                hasBeenVisited = node.hasBeenVisited,
+                isShopUnlocked = node.isShopUnlocked,
+                isSealed = node.isSealed
+            };
+
+            foreach (KeyValuePair<DoorDirection, RoomNode> link in node.neighboors)
+            {
+                if (link.Value == null) continue;
+                savedNode.links.Add(new SavedRoomLink
+                {
+                    direction = (int)link.Key,
+                    targetNodeID = link.Value.uniqueNodeID
+                });
+            }
+
+            state.rooms.Add(savedNode);
+        }
+
+        return state;
+    }
+
+    public bool RestoreState(DungeonLayoutSaveData state, System.Func<string, RoomInformation> resolveRoom)
+    {
+        if (state == null || state.rooms == null || resolveRoom == null)
+            return false;
+
+        generatedRooms.Clear();
+        grid.Clear();
+        Dictionary<string, RoomNode> nodesByID = new Dictionary<string, RoomNode>();
+
+        foreach (SavedRoomNode savedNode in state.rooms)
+        {
+            if (savedNode == null || string.IsNullOrEmpty(savedNode.nodeID) || nodesByID.ContainsKey(savedNode.nodeID))
+                return false;
+
+            RoomInformation information = resolveRoom(savedNode.roomID);
+            if (information == null || information.prefab == null)
+            {
+                Debug.LogError($"[DungeonLayout] No se pudo resolver la room guardada '{savedNode.roomID}'.");
+                return false;
+            }
+
+            RoomNode node = new RoomNode(savedNode.nodeID, information)
+            {
+                gridPosition = new Vector2Int(savedNode.gridX, savedNode.gridY),
+                hasBeenVisited = savedNode.hasBeenVisited,
+                isShopUnlocked = savedNode.isShopUnlocked,
+                isSealed = savedNode.isSealed
+            };
+
+            nodesByID.Add(node.uniqueNodeID, node);
+            generatedRooms.Add(node);
+            grid.Add(node.gridPosition, node);
+        }
+
+        foreach (SavedRoomNode savedNode in state.rooms)
+        {
+            RoomNode node = nodesByID[savedNode.nodeID];
+            foreach (SavedRoomLink link in savedNode.links)
+            {
+                if (link == null || !System.Enum.IsDefined(typeof(DoorDirection), link.direction))
+                    return false;
+                if (!nodesByID.TryGetValue(link.targetNodeID, out RoomNode target))
+                    return false;
+
+                node.SetNeighbor((DoorDirection)link.direction, target);
+            }
+        }
+
+        if (!nodesByID.TryGetValue("Start", out RoomNode startNode))
+            return false;
+        StartNode = startNode;
+
+        remainingNormalRooms.Clear();
+        foreach (string roomID in state.remainingNormalRoomIDs)
+        {
+            RoomInformation room = resolveRoom(roomID);
+            if (room == null) return false;
+            remainingNormalRooms.Add(room);
+        }
+
+        remainingConnectorRooms.Clear();
+        foreach (string roomID in state.remainingConnectorRoomIDs)
+        {
+            RoomInformation room = resolveRoom(roomID);
+            if (room == null) return false;
+            remainingConnectorRooms.Add(room);
+        }
+
+        shopAlreadyGenerated = state.shopAlreadyGenerated;
+        bossAlreadyGenerated = state.bossAlreadyGenerated;
+        challengeAlreadyGenerated = state.challengeAlreadyGenerated;
+        buffAlreadyGenerated = state.buffAlreadyGenerated;
+        preferRoomsWithSpareDoor = state.preferRoomsWithSpareDoors;
+        connectorTarget = state.connectorTarget;
+        connectorMinimum = state.connectorMinimum;
+        connectorsGenerated = state.connectorsGenerated;
+        normalRoomsCreated = state.normalRoomsCreated;
+        expectedNormalRooms = Mathf.Max(1, state.expectedNormalRooms);
+        forceConnectorNext = false;
+        forcedSelection = null;
+        return true;
+    }
 }

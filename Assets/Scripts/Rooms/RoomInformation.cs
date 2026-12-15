@@ -53,6 +53,7 @@ public class RoomInformation : ScriptableObject
 
     /// <summary>Nombre para logs: el roomID, o el nombre del asset si está vacío.</summary>
     public string ID => string.IsNullOrEmpty(roomID) ? name : roomID;
+    public string SaveID => $"{name}|{ID}|{(prefab != null ? prefab.name : string.Empty)}";
 
     /// <summary>Puertas que puede usar el generador.</summary>
     public IReadOnlyList<DoorDirection> Doors => GetDoors();

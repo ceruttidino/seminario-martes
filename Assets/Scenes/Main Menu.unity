@@ -1214,6 +1214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   menuCanvas: {fileID: 1663458073}
   settingsCanvas: {fileID: 67960011}
+  continueButton: {fileID: 920806112}
 --- !u!4 &562911767
 Transform:
   m_ObjectHideFlags: 0

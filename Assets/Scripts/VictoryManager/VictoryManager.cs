@@ -78,6 +78,8 @@ public class VictoryManager : MonoBehaviour
         bool isFinalFloor = DungeonManager.Instance != null && DungeonManager.Instance.IsFinalFloor;
 
         GameMetrics.FloorCleared(isFinalFloor);
+        if (isFinalFloor)
+            RunSaveSystem.Clear();
 
         // Si es el último piso y hay panel final, se usa ese; si no, el normal.
         GameObject screenToShow = (isFinalFloor && finalVictoryScreen != null)
@@ -152,6 +154,11 @@ public class VictoryManager : MonoBehaviour
 
         HideCredits();
         CloseVictoryHold();
+        DungeonManager dungeon = DungeonManager.Instance;
+        if (dungeon != null && dungeon.IsFinalFloor)
+            RunSaveSystem.Clear();
+        else
+            dungeon?.SaveCurrentRun();
         GameMetrics.QuitRun("quit");
         SceneManager.LoadScene(mainMenuSceneName);
     }
@@ -160,6 +167,7 @@ public class VictoryManager : MonoBehaviour
     {
         HideCredits();
         CloseVictoryHold();
+        RunSaveSystem.Clear();
         GameMetrics.MarkRestart();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

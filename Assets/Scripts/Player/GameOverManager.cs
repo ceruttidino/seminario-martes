@@ -162,6 +162,7 @@ public class GameOverManager : MonoBehaviour
     {
         IsOpen = false;
         GamePause.SetPaused(false);
+        RunSaveSystem.Clear();
         GameMetrics.MarkRestart();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -183,6 +184,7 @@ public class GameOverManager : MonoBehaviour
         // Despausar antes de cargar: si no, el menú arranca con timeScale = 0.
         IsOpen = false;
         GamePause.SetPaused(false);
+        RunSaveSystem.Clear();
         GameMetrics.QuitRun("quit");
         SceneManager.LoadScene(mainMenuSceneName);
     }

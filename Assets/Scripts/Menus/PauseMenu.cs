@@ -82,6 +82,7 @@ public class PauseMenu : MonoBehaviour
 
     public void QuitToMenu()
     {
+        DungeonManager.Instance?.SaveCurrentRun();
         GamePause.SetPaused(false);
         GameMetrics.QuitRun("pause_exit");
         SceneManager.LoadScene("Main Menu");
