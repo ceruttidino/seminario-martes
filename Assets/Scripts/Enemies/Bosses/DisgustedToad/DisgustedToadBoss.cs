@@ -511,6 +511,41 @@ public class DisgustedToadBoss : BossBase
             visualRenderer.flipX = facing.x < 0f;
     }
 
+    private bool centerPinned;
+    private RigidbodyType2D bodyTypeBeforePin;
+
+    private void PinToCenter(Vector2 center)
+    {
+        if (rb == null)
+            return;
+
+        bodyTypeBeforePin = rb.bodyType;
+        centerPinned = true;
+        rb.linearVelocity = Vector2.zero;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        HoldCenterPin(center);
+    }
+
+    private void HoldCenterPin(Vector2 center)
+    {
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.position = center;
+        }
+
+        transform.position = center;
+    }
+
+    private void ReleaseCenterPin()
+    {
+        if (!centerPinned || rb == null)
+            return;
+
+        centerPinned = false;
+        rb.bodyType = bodyTypeBeforePin;
+        rb.linearVelocity = Vector2.zero;
+    }
     private void PlaceShadowUnderFeet()
     {
         if (shadow == null || visual == null)
@@ -534,18 +569,25 @@ public class DisgustedToadBoss : BossBase
         if (isDead) yield break;
 
         float intro = toadVisual != null ? toadVisual.PlayTornadoIntro() : 0.5f;
+        PinToCenter(center);
         float waited = 0f;
         while (waited < intro && !isDead)
         {
+            HoldCenterPin(center);
+            TryContactDamage();
             waited += Time.deltaTime;
             yield return null;
         }
-        if (isDead) yield break;
+        if (isDead)
+        {
+            ReleaseCenterPin();
+            yield break;
+        }
 
         if (toadVisual != null)
             toadVisual.PlayTornadoLoop();
 
-        Vector2 origin = visual != null ? (Vector2)visual.position : rb.position;
+        Vector2 origin = center;
         Vector2 toPlayer = player != null ? (Vector2)player.position - origin : Vector2.right;
         if (toPlayer.sqrMagnitude < 0.01f)
             toPlayer = Vector2.right;
@@ -560,9 +602,9 @@ public class DisgustedToadBoss : BossBase
             spinSign = side >= 0f ? 1f : -1f;
         }
 
-        // La punta se mueve un poco más rápido que la caminata base (5).
-        const float tipSpeed = 5f * 1.15f;
-        float omega = tipSpeed / Mathf.Max(1f, reach);
+        // Una vuelta en poco más de un segundo: si va a la velocidad de caminar, se esquiva sin dash.
+        const float secondsPerTurn = 1.15f;
+        float omega = (Mathf.PI * 2f) / secondsPerTurn;
         float spun = 0f;
         const float fullSpin = Mathf.PI * 2f * 3f;
         AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
@@ -572,19 +614,23 @@ public class DisgustedToadBoss : BossBase
 
         while (spun < fullSpin && !isDead)
         {
+            HoldCenterPin(center);
+            TryContactDamage();
+
             float step = omega * Time.deltaTime;
             spun += step;
             angle += step * spinSign;
-            origin = visual != null ? (Vector2)visual.position : rb.position;
             if (tongue != null)
             {
-                tongue.Place(origin, angle, reach);
+                tongue.Place(center, angle, reach);
                 if (player != null)
                     tongue.TryDamage(player.position, 0.45f, 1);
             }
 
             yield return null;
         }
+
+        ReleaseCenterPin();
 
         if (tongue != null)
             tongue.Hide();
