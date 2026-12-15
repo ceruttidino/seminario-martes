@@ -1,23 +1,21 @@
 using UnityEngine;
 
 /// <summary>
-/// Corta los sprites del sapo (Resources/Toad) una sola vez. Las hojas se parten en cuadros del mismo tamaño.
+/// Hojas del sapo en Resources/Toad. El idle es de 128 px; el resto de las hojas de ataque son de 64 px.
 /// </summary>
 public static class ToadSprites
 {
-    const float PixelsPerUnit = 128f;
-
     public static Sprite[] Idle { get; private set; }
-    public static Sprite Back { get; private set; }
-    public static Sprite Left { get; private set; }
-    public static Sprite Right { get; private set; }
-    public static Sprite JumpAir { get; private set; }
-    public static Sprite JumpLand { get; private set; }
-    public static Sprite VomitPrep { get; private set; }
-    public static Sprite VomitOpen { get; private set; }
+    public static Sprite[] JumpFront { get; private set; }
+    public static Sprite[] JumpBack { get; private set; }
+    public static Sprite[] JumpLeft { get; private set; }
+    public static Sprite[] JumpRight { get; private set; }
+    public static Sprite[] VomitBody { get; private set; }
+    public static Sprite[] TornadoIntro { get; private set; }
+    public static Sprite[] Tornado { get; private set; }
     public static Sprite[] Tongue { get; private set; }
-    public static Sprite Tornado { get; private set; }
-    public static Sprite Vomit { get; private set; }
+    public static Sprite[] Projectile { get; private set; }
+    public static Sprite[] Splash { get; private set; }
 
     static bool ready;
 
@@ -26,21 +24,33 @@ public static class ToadSprites
         if (ready)
             return;
 
-        Idle = Slice("Toad/Idle", 128, 128, new Vector2(0.5f, 0.5f));
-        Back = Single("Toad/Back");
-        Left = Single("Toad/Left");
-        Right = Single("Toad/Right");
-        JumpAir = Single("Toad/JumpAir");
-        JumpLand = Single("Toad/JumpLand");
-        VomitPrep = Single("Toad/VomitPrep");
-        VomitOpen = Single("Toad/VomitOpen");
-        Tongue = Slice("Toad/Tongue", 100, 100, new Vector2(0f, 0.5f));
-        Tornado = Single("Toad/Tornado");
-        Vomit = Single("Toad/Vomit");
+        Idle = Slice("Toad/Idle", 128, 128, 128f, new Vector2(0.5f, 0.5f));
+        JumpFront = Slice("Toad/JumpFront", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        JumpBack = Slice("Toad/JumpBack", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        JumpLeft = Slice("Toad/JumpLeft", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        JumpRight = Slice("Toad/JumpRight", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        VomitBody = Slice("Toad/VomitBody", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        TornadoIntro = Slice("Toad/TornadoIntro", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        Tornado = Slice("Toad/Tornado", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        Tongue = Slice("Toad/Tongue", 100, 100, 128f, new Vector2(0f, 0.5f));
+        Projectile = new[]
+        {
+            Single("Toad/Proj1", 64f),
+            Single("Toad/Proj2", 64f),
+            Single("Toad/Proj3", 64f),
+            Single("Toad/Proj4", 64f)
+        };
+        Splash = new[]
+        {
+            Single("Toad/Splash1", 64f),
+            Single("Toad/Splash2", 64f),
+            Single("Toad/Splash3", 64f),
+            Single("Toad/Splash4", 64f)
+        };
         ready = Idle != null && Idle.Length > 0;
     }
 
-    static Sprite Single(string path)
+    static Sprite Single(string path, float pixelsPerUnit)
     {
         Texture2D texture = Resources.Load<Texture2D>(path);
         if (texture == null)
@@ -50,26 +60,27 @@ public static class ToadSprites
             texture,
             new Rect(0f, 0f, texture.width, texture.height),
             new Vector2(0.5f, 0.5f),
-            PixelsPerUnit,
+            pixelsPerUnit,
             0,
             SpriteMeshType.FullRect);
     }
 
-    static Sprite[] Slice(string path, int frameWidth, int frameHeight, Vector2 pivot)
+    static Sprite[] Slice(string path, int frameWidth, int frameHeight, float pixelsPerUnit, Vector2 pivot)
     {
         Texture2D texture = Resources.Load<Texture2D>(path);
         if (texture == null || frameWidth <= 0)
             return System.Array.Empty<Sprite>();
 
         int count = Mathf.Max(1, texture.width / frameWidth);
+        int height = Mathf.Min(frameHeight, texture.height);
         Sprite[] frames = new Sprite[count];
         for (int i = 0; i < count; i++)
         {
             frames[i] = Sprite.Create(
                 texture,
-                new Rect(i * frameWidth, 0f, frameWidth, frameHeight),
+                new Rect(i * frameWidth, texture.height - height, frameWidth, height),
                 pivot,
-                PixelsPerUnit,
+                pixelsPerUnit,
                 0,
                 SpriteMeshType.FullRect);
         }

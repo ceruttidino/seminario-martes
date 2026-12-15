@@ -68,12 +68,6 @@ public class DisgustedToadBoss : BossBase
     [SerializeField] private float slimeFlightTime = 0.8f;
     [SerializeField] private float afterSpitRecovery = 0.6f;
 
-    [Header("Ataque - Remolino")]
-    [SerializeField] private float whirlwindDuration = 1.5f;
-    [SerializeField] private float whirlwindRadiusTiles = 2.2f;
-    [SerializeField] private float whirlwindTick = 0.4f;
-    [SerializeField] private int whirlwindDamage = 1;
-
     [Header("Debug")]
     [SerializeField] private bool logAttackChoice = false;
 
@@ -134,6 +128,7 @@ public class DisgustedToadBoss : BossBase
 
         toadVisual.Initialize(visualRenderer, mouthPoint);
         baseVisualScale = visual.localScale;
+        PlaceShadowUnderFeet();
         DamagePortrait.Ensure(gameObject, visualRenderer);
     }
 
@@ -162,26 +157,16 @@ public class DisgustedToadBoss : BossBase
         while (!isDead)
         {
             yield return HopChase();
-            StopMovement();
-
-            yield return PauseBetweenAttacks();
             if (isDead) yield break;
 
-            switch (ChooseNextAttack())
-            {
-                case ToadAttackType.TongueLash:
-                    yield return TongueAttack();
-                    break;
-                case ToadAttackType.Whirlwind:
-                    yield return WhirlwindAttack();
-                    break;
-                default:
-                    yield return SlimeAttack();
-                    break;
-            }
+            yield return TongueSpinAttack();
+            if (isDead) yield break;
 
-            StopMovement();
-            yield return PauseBetweenAttacks();
+            yield return HopChase();
+            if (isDead) yield break;
+
+            yield return SlimeAttack();
+            if (isDead) yield break;
         }
     }
 
@@ -237,38 +222,37 @@ public class DisgustedToadBoss : BossBase
             : (Vector2)player.position;
 
         Face(toPlayer);
+        float hopTime = hopWindup + hopAirTime + 0.12f;
+        if (toadVisual != null)
+            toadVisual.PlayHop(toPlayer, hopTime);
 
-        // Se agacha
-        AnimTrigger("HopPrep");
         float t = 0f;
         while (t < hopWindup && !isDead)
         {
-            float k = t / hopWindup;
-            SetVisualScale(new Vector3(1f + 0.25f * k, 1f - 0.25f * k, 1f));
             t += Time.deltaTime;
             yield return null;
         }
         if (isDead) yield break;
 
-        // En el aire: sin collider, el jugador pasa por abajo
         SetAirborne(true);
-        AnimBool("InAir", true);
 
         t = 0f;
         while (t < hopAirTime && !isDead)
         {
             float k = t / hopAirTime;
-            float height = 4f * hopHeight * k * (1f - k);
-
             rb.MovePosition(Vector2.Lerp(start, target, k));
 
-            if (visual != null)
+            if (toadVisual == null && visual != null)
             {
+                float height = 4f * hopHeight * k * (1f - k);
                 visual.localPosition = baseVisualPos + Vector3.up * height;
                 SetVisualScale(new Vector3(0.85f, 1.2f, 1f));
             }
             if (shadow != null)
+            {
+                float height = 4f * hopHeight * k * (1f - k);
                 shadow.localScale = baseShadowScale * Mathf.Lerp(1f, 0.6f, hopHeight > 0f ? height / hopHeight : 0f);
+            }
 
             t += Time.deltaTime;
             yield return null;
@@ -277,24 +261,26 @@ public class DisgustedToadBoss : BossBase
         rb.position = target;
         transform.position = target;
         ResetVisual();
-        AnimBool("InAir", false);
-        AnimTrigger("Land");
         SetAirborne(false);
+        if (toadVisual != null)
+            toadVisual.PlayIdle();
 
         TryLandingDamage(target);
         AudioManager.PlaySfx(GameSfx.ToadLand);
 
-        // Aplaste al caer
-        t = 0f;
-        const float squashTime = 0.12f;
-        while (t < squashTime && !isDead)
+        if (toadVisual == null)
         {
-            float k = 1f - t / squashTime;
-            SetVisualScale(new Vector3(1f + 0.3f * k, 1f - 0.3f * k, 1f));
-            t += Time.deltaTime;
-            yield return null;
+            t = 0f;
+            const float squashTime = 0.12f;
+            while (t < squashTime && !isDead)
+            {
+                float k = 1f - t / squashTime;
+                SetVisualScale(new Vector3(1f + 0.3f * k, 1f - 0.3f * k, 1f));
+                t += Time.deltaTime;
+                yield return null;
+            }
+            ResetVisual();
         }
-        ResetVisual();
     }
 
     private void SetAirborne(bool airborne)
@@ -400,8 +386,9 @@ public class DisgustedToadBoss : BossBase
     {
         if (player == null) yield break;
         Face((Vector2)player.position - rb.position);
+        if (toadVisual != null)
+            toadVisual.PlayVomit();
 
-        AnimTrigger("SlimeTell");
         yield return MouthTell(slimeTellDuration, jerky: true);
         if (isDead || player == null) yield break;
 
@@ -425,17 +412,19 @@ public class DisgustedToadBoss : BossBase
             AudioManager.PlaySfx(GameSfx.ToadSpitPoison);
         }
 
-        // Retroceso
-        float t = 0f;
-        const float recoilTime = 0.18f;
-        while (t < recoilTime && !isDead)
+        if (toadVisual == null)
         {
-            float k = 1f - t / recoilTime;
-            SetVisualScale(new Vector3(1f - 0.2f * k, 1f + 0.25f * k, 1f));
-            t += Time.deltaTime;
-            yield return null;
+            float t = 0f;
+            const float recoilTime = 0.18f;
+            while (t < recoilTime && !isDead)
+            {
+                float k = 1f - t / recoilTime;
+                SetVisualScale(new Vector3(1f - 0.2f * k, 1f + 0.25f * k, 1f));
+                t += Time.deltaTime;
+                yield return null;
+            }
+            ResetVisual();
         }
-        ResetVisual();
 
         yield return new WaitForSeconds(afterSpitRecovery);
     }
@@ -464,7 +453,7 @@ public class DisgustedToadBoss : BossBase
 
         while (t < duration && !isDead)
         {
-            if (visual != null)
+            if (visual != null && toadVisual == null)
             {
                 if (jerky)
                 {
@@ -522,31 +511,158 @@ public class DisgustedToadBoss : BossBase
             visualRenderer.flipX = facing.x < 0f;
     }
 
-    private IEnumerator WhirlwindAttack()
+    private void PlaceShadowUnderFeet()
     {
-        AnimTrigger("Whirlwind");
-        AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
-        if (toadVisual != null)
-            toadVisual.SetWhirlwind(true);
+        if (shadow == null || visual == null)
+            return;
 
-        float radius = whirlwindRadiusTiles * tileSize;
-        float nextHit = 0f;
-        float t = 0f;
-        while (t < whirlwindDuration && !isDead)
+        // Los pies del sprite quedan un poco debajo del centro del cuadro.
+        float feet = 0.36f * Mathf.Abs(visual.localScale.y);
+        Vector3 shadowPos = shadow.localPosition;
+        shadowPos.y = visual.localPosition.y - feet;
+        shadow.localPosition = shadowPos;
+
+        SpriteRenderer shadowRenderer = shadow.GetComponent<SpriteRenderer>();
+        if (shadowRenderer != null && visualRenderer != null)
+            shadowRenderer.sortingOrder = visualRenderer.sortingOrder - 2;
+    }
+
+    private IEnumerator TongueSpinAttack()
+    {
+        Vector2 center = RoomCenter(out float reach);
+        yield return LeapTo(center);
+        if (isDead) yield break;
+
+        float intro = toadVisual != null ? toadVisual.PlayTornadoIntro() : 0.5f;
+        float waited = 0f;
+        while (waited < intro && !isDead)
         {
-            if (t >= nextHit)
+            waited += Time.deltaTime;
+            yield return null;
+        }
+        if (isDead) yield break;
+
+        if (toadVisual != null)
+            toadVisual.PlayTornadoLoop();
+
+        Vector2 origin = visual != null ? (Vector2)visual.position : rb.position;
+        Vector2 toPlayer = player != null ? (Vector2)player.position - origin : Vector2.right;
+        if (toPlayer.sqrMagnitude < 0.01f)
+            toPlayer = Vector2.right;
+
+        float angle = Mathf.Atan2(toPlayer.y, toPlayer.x);
+        float spinSign = 1f;
+        Rigidbody2D playerBody = player != null ? player.GetComponent<Rigidbody2D>() : null;
+        if (playerBody != null && playerBody.linearVelocity.sqrMagnitude > 0.2f)
+        {
+            Vector2 velocity = playerBody.linearVelocity;
+            float side = toPlayer.x * velocity.y - toPlayer.y * velocity.x;
+            spinSign = side >= 0f ? 1f : -1f;
+        }
+
+        // La punta se mueve un poco más rápido que la caminata base (5).
+        const float tipSpeed = 5f * 1.15f;
+        float omega = tipSpeed / Mathf.Max(1f, reach);
+        float spun = 0f;
+        const float fullSpin = Mathf.PI * 2f * 3f;
+        AudioManager.PlaySfx(GameSfx.ToadWhirlwind);
+
+        if (tongue != null)
+            tongue.Place(origin, angle, reach);
+
+        while (spun < fullSpin && !isDead)
+        {
+            float step = omega * Time.deltaTime;
+            spun += step;
+            angle += step * spinSign;
+            origin = visual != null ? (Vector2)visual.position : rb.position;
+            if (tongue != null)
             {
-                nextHit = t + whirlwindTick;
-                if (player != null && Vector2.Distance(rb.position, player.position) <= radius && whirlwindDamage > 0)
-                    BossPlayerUtils.DamagePlayer(player.gameObject, whirlwindDamage);
+                tongue.Place(origin, angle, reach);
+                if (player != null)
+                    tongue.TryDamage(player.position, 0.45f, 1);
             }
 
+            yield return null;
+        }
+
+        if (tongue != null)
+            tongue.Hide();
+
+        if (toadVisual != null)
+            toadVisual.PlayIdle();
+
+        float stun = 0f;
+        while (stun < 5f && !isDead)
+        {
+            if (visual != null)
+                visual.localRotation = baseVisualRot * Quaternion.Euler(0f, 0f, Mathf.Sin(stun * 10f) * 10f);
+            stun += Time.deltaTime;
+            yield return null;
+        }
+
+        if (visual != null)
+            visual.localRotation = baseVisualRot;
+    }
+
+    private IEnumerator LeapTo(Vector2 target)
+    {
+        Vector2 start = rb.position;
+        Vector2 delta = target - start;
+        Face(delta);
+        const float hopTime = 0.85f;
+        if (toadVisual != null)
+            toadVisual.PlayHop(delta, hopTime);
+
+        SetAirborne(true);
+        float t = 0f;
+        while (t < hopTime && !isDead)
+        {
+            rb.MovePosition(Vector2.Lerp(start, target, t / hopTime));
             t += Time.deltaTime;
             yield return null;
         }
 
+        rb.position = target;
+        transform.position = target;
+        SetAirborne(false);
+        AudioManager.PlaySfx(GameSfx.ToadLand);
         if (toadVisual != null)
-            toadVisual.SetWhirlwind(false);
+            toadVisual.PlayIdle();
+    }
+
+    private Vector2 RoomCenter(out float reach)
+    {
+        reach = 8f;
+        RoomInstance room = GetComponentInParent<RoomInstance>();
+        if (room == null)
+            return rb != null ? rb.position : (Vector2)transform.position;
+
+        bool any = false;
+        Bounds bounds = new Bounds(room.transform.position, Vector3.zero);
+        Renderer[] renderers = room.GetComponentsInChildren<Renderer>();
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] == null || renderers[i].transform.IsChildOf(transform))
+                continue;
+
+            if (!any)
+            {
+                bounds = renderers[i].bounds;
+                any = true;
+            }
+            else
+            {
+                bounds.Encapsulate(renderers[i].bounds);
+            }
+        }
+
+        if (!any)
+            return rb != null ? rb.position : (Vector2)transform.position;
+
+        Vector2 center = bounds.center;
+        reach = Mathf.Clamp(bounds.extents.magnitude, 6f, 16f);
+        return center;
     }
 
     private static void ScaleSpriteToDiameter(Transform root, SpriteRenderer sr, float diameter)
@@ -568,13 +684,11 @@ public class DisgustedToadBoss : BossBase
 
     private void AnimTrigger(string n)
     {
-        if (toadVisual != null) toadVisual.OnAnimTrigger(n);
         if (animator != null && animatorParams.Contains(n)) animator.SetTrigger(n);
     }
 
     private void AnimBool(string n, bool v)
     {
-        if (toadVisual != null) toadVisual.OnAnimBool(n, v);
         if (animator != null && animatorParams.Contains(n)) animator.SetBool(n, v);
     }
 

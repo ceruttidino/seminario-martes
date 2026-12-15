@@ -590,7 +590,7 @@ MonoBehaviour:
   slimeGlobPrefab: {fileID: 6196335744934281555, guid: 75a5a5a02a2a84b42b7da04c5ba460ed, type: 3}
   slimePuddlePrefab: {fileID: 5894826678845421500, guid: 1a24434d60c22004abeacf74a15877a2, type: 3}
   slimeWarningPrefab: {fileID: 7136811832591738850, guid: 8343d40153de76c439530253d8b9f5bd, type: 3}
-  slimeRadiusTiles: 2
+  slimeRadiusTiles: 5
   slimeTellDuration: 0.7
   slimeFlightTime: 0.8
   afterSpitRecovery: 0.6

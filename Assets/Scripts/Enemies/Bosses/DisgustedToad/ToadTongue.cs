@@ -78,6 +78,7 @@ public class ToadTongue : MonoBehaviour
     public void Hide()
     {
         IsOut = false;
+        usePole = false;
         if (line != null) line.enabled = false;
         if (outlineLine != null) outlineLine.enabled = false;
         if (shineLine != null) shineLine.enabled = false;
@@ -108,7 +109,7 @@ public class ToadTongue : MonoBehaviour
         float width = tongueSprite.sprite != null ? tongueSprite.sprite.bounds.size.x : 1f;
         tongueSprite.transform.localPosition = Vector3.zero;
         tongueSprite.transform.localRotation = Quaternion.identity;
-        tongueSprite.transform.localScale = new Vector3(width > 0.01f ? length / width : 1f, 1.15f, 1f);
+        tongueSprite.transform.localScale = new Vector3(width > 0.01f ? length / width : 1f, length > 3f ? 1.8f : 1.15f, 1f);
     }
 
     private void SetupSlimeLook()
@@ -195,8 +196,36 @@ public class ToadTongue : MonoBehaviour
         if (shineLine != null) shineLine.SetPositions(shinePositions);
     }
 
+    bool usePole;
+    Vector2 poleOrigin;
+
+    public void Place(Vector2 worldOrigin, float angleRad, float length)
+    {
+        usePole = true;
+        poleOrigin = worldOrigin;
+        Vector2 direction = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad));
+        Show();
+        SetShape(direction, length);
+    }
+
+    public void TryDamage(Vector2 point, float extraRadius, int damage)
+    {
+        Vector2 start = usePole ? poleOrigin : (origin != null ? (Vector2)origin.position : (Vector2)transform.position);
+        if (DistancePointToSegment(point, start, currentTip) > hitboxThickness * 0.5f + extraRadius)
+            return;
+
+        BossPlayerUtils.DamagePlayer(playerObject(point), damage);
+    }
+
+    static GameObject playerObject(Vector2 point)
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        return player;
+    }
+
     public void ForceRelease()
     {
+        usePole = false;
         ReleasePlayer();
         Hide();
     }
@@ -287,7 +316,7 @@ public class ToadTongue : MonoBehaviour
 
     private void SetShape(Vector2 dir, float length)
     {
-        Vector2 o = origin.position;
+        Vector2 o = usePole ? poleOrigin : (Vector2)origin.position;
         currentTip = o + dir * length;
 
         DrawVisual(o, dir, length);
