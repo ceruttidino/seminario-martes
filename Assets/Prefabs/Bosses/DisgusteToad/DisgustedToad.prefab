@@ -204,8 +204,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToadTongue
   origin: {fileID: 7056185985271876634}
   tip: {fileID: 0}
-  extendSpeed: 16
-  retractSpeed: 12
+  extendSpeed: 15
+  retractSpeed: 11
   pullSpeed: 13
   lingerTime: 0.8
   overshoot: 1

@@ -98,6 +98,8 @@ public class AudioLibrary : ScriptableObject
     public AudioClip toadSpitPoison;
     [Tooltip("Remolino")]
     public AudioClip toadWhirlwind;
+    [Tooltip("Muerte del sapo")]
+    public AudioClip toadDeath;
 
     [Header("Boss — Cuervo")]
     [Tooltip("Idle del cuervo")]
@@ -110,6 +112,8 @@ public class AudioLibrary : ScriptableObject
     public AudioClip crowProjectile;
     [Tooltip("Resurrección")]
     public AudioClip crowResurrection;
+    [Tooltip("Muerte del cuervo")]
+    public AudioClip crowDeath;
 
     [Header("Boss — Mutant Spider")]
     public AudioClip spiderMelee1;
@@ -118,6 +122,8 @@ public class AudioLibrary : ScriptableObject
     public AudioClip spiderWalk;
     [Range(0f, 1f)] public float spiderWalkVolume = 0.35f;
     public AudioClip spiderPoisonFloor;
+    [Tooltip("Muerte de la araña")]
+    public AudioClip spiderDeath;
 
     [Header("Contenedor y basura")]
     [Tooltip("Contenedor golpeado")]
@@ -211,16 +217,19 @@ public class AudioLibrary : ScriptableObject
             case GameSfx.ToadSpit: return toadSpit;
             case GameSfx.ToadSpitPoison: return toadSpitPoison;
             case GameSfx.ToadWhirlwind: return toadWhirlwind;
+            case GameSfx.ToadDeath: return toadDeath;
             case GameSfx.CrowIdle: return crowIdle;
             case GameSfx.CrowPortal: return crowPortal;
             case GameSfx.CrowPigeons: return crowPigeons;
             case GameSfx.CrowProjectile: return crowProjectile;
             case GameSfx.CrowResurrection: return crowResurrection;
+            case GameSfx.CrowDeath: return crowDeath;
             case GameSfx.SpiderMelee1: return spiderMelee1;
             case GameSfx.SpiderMelee2: return spiderMelee2;
             case GameSfx.SpiderWebShot: return spiderWebShot;
             case GameSfx.SpiderWalk: return spiderWalk;
             case GameSfx.SpiderPoisonFloor: return spiderPoisonFloor;
+            case GameSfx.SpiderDeath: return spiderDeath;
             case GameSfx.ContainerHit: return containerHit;
             case GameSfx.ContainerOpen: return containerOpen;
             case GameSfx.TrashBagHit: return trashBagHit;

@@ -313,17 +313,27 @@ public class DisgustedToadBoss : BossBase
 
     private void TryLandingDamage(Vector2 landPosition)
     {
-        SpawnLandingShockwave(landPosition);
+        Vector2 feet = FeetPosition(landPosition);
+        SpawnLandingShockwave(feet);
 
         if (player == null) return;
 
-        float distance = Vector2.Distance(landPosition, player.position);
+        float distance = Vector2.Distance(feet, player.position);
         if (distance > landingDamageRadiusTiles * tileSize) return;
 
         if (landingDamage > 0)
             BossPlayerUtils.DamagePlayer(player.gameObject, landingDamage);
 
-        PushPlayerOut(landPosition);
+        PushPlayerOut(feet);
+    }
+
+    private Vector2 FeetPosition(Vector2 bodyPosition)
+    {
+        if (shadow != null)
+            return shadow.position;
+
+        float drop = visual != null ? 0.36f * Mathf.Abs(visual.localScale.y) : 0.8f;
+        return bodyPosition + (Vector2)baseVisualPos + Vector2.down * drop;
     }
 
     private void TryContactDamage()
@@ -610,6 +620,12 @@ public class DisgustedToadBoss : BossBase
     private Vector2 savedBodyOffset;
     private bool bodyOffsetSaved;
 
+    private void SetBodyDamageable(bool value)
+    {
+        if (enemyHealth != null)
+            enemyHealth.SetDamageable(value);
+    }
+
     private void AlignBodyCollider(bool toSprite)
     {
         if (bodyCollider is not CircleCollider2D circle || visual == null)
@@ -708,8 +724,9 @@ public class DisgustedToadBoss : BossBase
         PinToCenter(anchor);
         if (toadVisual != null)
             toadVisual.PlayTornadoLoop();
+        SetBodyDamageable(false);
 
-        const float secondsPerTurn = 3.6f;
+        const float secondsPerTurn = 3.9f;
         float omega = (Mathf.PI * 2f) / secondsPerTurn;
         float spun = 0f;
         const float fullSpin = Mathf.PI * 2f * 3f;
@@ -737,6 +754,7 @@ public class DisgustedToadBoss : BossBase
         }
 
         ReleaseCenterPin();
+        SetBodyDamageable(true);
 
         if (tongue != null)
             tongue.Hide();

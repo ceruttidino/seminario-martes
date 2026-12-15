@@ -73,3 +73,6 @@ MonoBehaviour:
   hedgehogDefault: {fileID: 0}
   turtleDefault: {fileID: 0}
   enemyDeath: {fileID: 0}
+  toadDeath: {fileID: 0}
+  crowDeath: {fileID: 0}
+  spiderDeath: {fileID: 0}

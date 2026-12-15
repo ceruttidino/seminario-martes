@@ -57,7 +57,10 @@ public enum GameSfx
     SnakeDefault,
     HedgehogDefault,
     TurtleDefault,
-    EnemyDeath
+    EnemyDeath,
+    ToadDeath,
+    CrowDeath,
+    SpiderDeath
 }
 
 public enum GameMusic

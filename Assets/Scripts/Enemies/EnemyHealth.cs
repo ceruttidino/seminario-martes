@@ -158,7 +158,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
 
         isDead = true;
-        AudioManager.PlayEnemyDeath();
+        PlayDeathSfx();
         if (!WillLeaveCorpse())
             BloodPool.Spawn(transform.position, GetComponentInParent<RoomInstance>()?.transform);
         OnDeath?.Invoke();
@@ -181,6 +181,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public void SetDamageable(bool value)
     {
         canTakeDamage = value;
+    }
+
+    private void PlayDeathSfx()
+    {
+        if (GetComponent<DisgustedToadBoss>() != null)
+            AudioManager.PlaySfx(GameSfx.ToadDeath);
+        else if (GetComponent<SorcererCrowBoss>() != null)
+            AudioManager.PlaySfx(GameSfx.CrowDeath);
+        else if (GetComponent<MutantSpiderBoss>() != null)
+            AudioManager.PlaySfx(GameSfx.SpiderDeath);
+        else
+            AudioManager.PlayEnemyDeath();
     }
 
     private void PlayHurtSfx()

@@ -11,8 +11,8 @@ public class ToadTongue : MonoBehaviour
     [SerializeField] private Transform tip;
 
     [Header("Velocidades")]
-    [SerializeField] private float extendSpeed = 16f;
-    [SerializeField] private float retractSpeed = 12f;
+    [SerializeField] private float extendSpeed = 15f;
+    [SerializeField] private float retractSpeed = 11f;
     [SerializeField] private float pullSpeed = 13f;
     [Tooltip("Tiempo estirada si no agarró al jugador: ventana para pegarle.")]
     [SerializeField] private float lingerTime = 0.8f;
