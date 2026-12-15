@@ -763,7 +763,7 @@ public class DisgustedToadBoss : BossBase
             toadVisual.PlayIdle();
 
         float stun = 0f;
-        while (stun < 5f && !isDead)
+        while (stun < 3f && !isDead)
         {
             if (visual != null)
                 visual.localRotation = baseVisualRot * Quaternion.Euler(0f, 0f, Mathf.Sin(stun * 10f) * 10f);
