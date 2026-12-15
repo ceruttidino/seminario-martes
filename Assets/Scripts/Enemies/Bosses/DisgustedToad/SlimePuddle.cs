@@ -49,7 +49,11 @@ public class SlimePuddle : MonoBehaviour
         // Aspecto de baba del jefe Slime (brillos, burbujas). Solo visual: el area de dano se calcula igual que antes.
         if (visual != null)
         {
-            visual.sprite = SlimeArt.Puddle();
+            ToadSprites.Ensure();
+            Sprite splash = ToadSprites.Splash != null && ToadSprites.Splash.Length > 0
+                ? ToadSprites.Splash[ToadSprites.Splash.Length - 1]
+                : null;
+            visual.sprite = splash != null ? splash : SlimeArt.Puddle();
             visual.color = Color.white;
         }
 

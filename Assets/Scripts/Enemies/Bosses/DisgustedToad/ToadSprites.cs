@@ -29,7 +29,7 @@ public static class ToadSprites
         JumpBack = Slice("Toad/JumpBack", 64, 64, 64f, new Vector2(0.5f, 0.5f));
         JumpLeft = Slice("Toad/JumpLeft", 64, 64, 64f, new Vector2(0.5f, 0.5f));
         JumpRight = Slice("Toad/JumpRight", 64, 64, 64f, new Vector2(0.5f, 0.5f));
-        VomitBody = Slice("Toad/VomitBody", 64, 64, 64f, new Vector2(0.5f, 0.5f));
+        VomitBody = SliceCount("Toad/VomitBody", 35, 64f, new Vector2(0.5f, 0.5f));
         TornadoIntro = Slice("Toad/TornadoIntro", 64, 64, 64f, new Vector2(0.5f, 0.5f));
         Tornado = Slice("Toad/Tornado", 64, 64, 64f, new Vector2(0.5f, 0.5f));
         Tongue = Slice("Toad/Tongue", 100, 100, 128f, new Vector2(0f, 0.5f));
@@ -79,6 +79,30 @@ public static class ToadSprites
             frames[i] = Sprite.Create(
                 texture,
                 new Rect(i * frameWidth, texture.height - height, frameWidth, height),
+                pivot,
+                pixelsPerUnit,
+                0,
+                SpriteMeshType.FullRect);
+        }
+
+        return frames;
+    }
+
+    static Sprite[] SliceCount(string path, int frameCount, float pixelsPerUnit, Vector2 pivot)
+    {
+        Texture2D texture = Resources.Load<Texture2D>(path);
+        if (texture == null || frameCount <= 0)
+            return System.Array.Empty<Sprite>();
+
+        Sprite[] frames = new Sprite[frameCount];
+        for (int i = 0; i < frameCount; i++)
+        {
+            int x = Mathf.RoundToInt(i * texture.width / (float)frameCount);
+            int next = Mathf.RoundToInt((i + 1) * texture.width / (float)frameCount);
+            int width = Mathf.Max(1, next - x);
+            frames[i] = Sprite.Create(
+                texture,
+                new Rect(x, 0f, width, texture.height),
                 pivot,
                 pixelsPerUnit,
                 0,

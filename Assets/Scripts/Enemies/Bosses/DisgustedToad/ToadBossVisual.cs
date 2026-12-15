@@ -9,7 +9,7 @@ public class ToadBossVisual : MonoBehaviour
     const float IdleFps = 8f;
     const float BossScale = 2.4f;
     const float VomitFps = 12f;
-    const float TornadoIntroFps = 12f;
+    const float TornadoIntroFps = 8f;
     const float TornadoFps = 10f;
 
     SpriteRenderer body;
